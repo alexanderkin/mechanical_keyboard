@@ -51,6 +51,3 @@ build/
 Thumbs.db
 desktop.ini
 .DS_Store
-
-# ===== 数据手册（有版权、体积大，只放本地） =====
-docs/datasheets/
