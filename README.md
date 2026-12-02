@@ -1,6 +1,6 @@
 # 60% 机械键盘项目 (Rev A)
 
-60% ANSI 有线机械键盘：PCB 外形同 Wooting 60HE v2，装进 Alumaze60 结构的镂空铝壳；MX 热插拔（南向）；每键一颗 RGB（南侧）；AT32F408 + USB HS（目标 8K 回报率）。
+60% ANSI 有线机械键盘：GH60 规格 PCB（284.7 × 94.2 mm），装进 GH60 托盘式外壳，配 GH60 标准定位板；MX 热插拔；每键一颗 RGB（北侧）；AT32F408 + USB HS（目标 8K 回报率）。
 
 原理图和 PCB 由作者在 KiCad 中绘制，设计参考见 `docs/09` 起的设计文档。
 
@@ -8,10 +8,11 @@
 
 ```
 docs/        工程文档（需求、方案、设计、评审记录、测试报告）
-docs/datasheets/  AT32F408 数据手册、参考手册、勘误手册
-tools/       辅助脚本（STEP 解析、单键封装检查）
+docs/datasheets/  本设计所用器件的数据手册（reference/ 为评估过但未采用的器件）
+tools/       辅助脚本：单键 / 全板机械检查、摆放坐标生成、背面空余区域分析、KiCad PCB 数据提取
+hardware/placement/  61 键的座子、二极管、灯的摆放坐标（脚本生成）
 hardware/    KiCad 工程（原理图、PCB、封装库，作者绘制）
-mechanical/  定位板、外壳相关 DXF/STEP
+mechanical/  机械数据（GH60 键位坐标）、单键 / 全板检查结果图
 firmware/    QMK 键盘定义 & 自研固件
 production/  Gerber、BOM、坐标文件（按版本存放）
 ```

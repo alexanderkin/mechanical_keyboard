@@ -7,13 +7,13 @@
   docs/14_设计_键盘矩阵.md   GEN:MATRIX_TABLE 标记之间的矩阵分配表
 
 坐标: PCB 坐标, 原点左上角, X 右 Y 下, 单位 mm (和 KiCad 一致)。
-单键布局 (南向, 见 docs/07): 座子焊盘 1 (-7.085,-2.54) / 焊盘 2 (5.842,-5.08);
-灯中心 (0,+5.08); 二极管中心 (0,+3.00)。所有元件在背面。
+单键布局 (见 docs/07): 灯在北, 中心 (0,-5.08); 二极管中心 (0,-3.00), 水平;
+热插拔座在南 (库封装旋转 180°): 焊盘 1 (7.085, 2.54) / 焊盘 2 (-5.842, 5.08)。所有元件在背面。
 """
 import csv, json, os
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-keys = json.load(open(os.path.join(ROOT, 'mechanical', 'wooting_60he_v2', 'keys_ansi60.json'),
+keys = json.load(open(os.path.join(ROOT, 'mechanical', 'gh60', 'keys_ansi60.json'),
                       encoding='utf-8'))['keys']
 
 # ---------- 按键矩阵: 5 行 x 14 列 ----------
@@ -71,17 +71,16 @@ os.makedirs(out_dir, exist_ok=True)
 with open(os.path.join(out_dir, 'key_cell_placement.csv'), 'w', newline='', encoding='utf-8') as f:
     w = csv.writer(f)
     w.writerow(['key', 'width_u', 'row', 'col', 'key_x', 'key_y',
-                'socket_ref', 'socket_x', 'socket_y', 'socket_footprint',
+                'socket_ref', 'socket_x', 'socket_y', 'socket_rot',
                 'diode_ref', 'diode_x', 'diode_y', 'diode_rot',
                 'led_ref', 'led_x', 'led_y', 'led_hole_dia',
                 'led_sw', 'led_cs_r', 'led_cs_g', 'led_cs_b'])
     for k in order:
         x, y = k['x_mm'], k['y_mm']
-        fp = 'MX_Hotswap_Kailh_Esc_TrimPad1' if k['name'] == 'Esc' else 'MX_Hotswap_Kailh'
         w.writerow([k['name'], k['w_u'], f"ROW{k['row']}", f"COL{k['col']}", f'{x:.3f}', f'{y:.3f}',
-                    k['ref_k'], f'{x:.3f}', f'{y:.3f}', fp,
-                    k['ref_d'], f'{x:.3f}', f'{y + 3.00:.3f}', 0,
-                    k['ref_led'], f'{x:.3f}', f'{y + 5.08:.3f}', 2.1,
+                    k['ref_k'], f'{x:.3f}', f'{y:.3f}', 180,
+                    k['ref_d'], f'{x:.3f}', f'{y - 3.00:.3f}', 0,
+                    k['ref_led'], f'{x:.3f}', f'{y - 5.08:.3f}', 2.1,
                     k['sw'], f"CS{k['cs_r']}", f"CS{k['cs_g']}", f"CS{k['cs_b']}"])
 
 # ---------- 文档表格 ----------
@@ -97,7 +96,7 @@ def md_matrix():
     lines.append('| 位号 | 键 | 行 | 列 | 键中心 X | 键中心 Y | 二极管 | 二极管中心 (X, Y) |')
     lines.append('|---|---|---|---|---|---|---|---|')
     for k in order:
-        lines.append(f"| {k['ref_k']} | `{k['name']}` | ROW{k['row']} | COL{k['col']} | {k['x_mm']:.3f} | {k['y_mm']:.3f} | {k['ref_d']} | ({k['x_mm']:.3f}, {k['y_mm'] + 3.0:.3f}) |")
+        lines.append(f"| {k['ref_k']} | `{k['name']}` | ROW{k['row']} | COL{k['col']} | {k['x_mm']:.3f} | {k['y_mm']:.3f} | {k['ref_d']} | ({k['x_mm']:.3f}, {k['y_mm'] - 3.0:.3f}) |")
     return '\n'.join(lines)
 
 def md_led():
@@ -118,7 +117,7 @@ def md_led():
     for k in order:
         n = int(k['sw'][2:])
         q = f"{{0, SW{n}_CS{k['cs_r']}, SW{n}_CS{k['cs_g']}, SW{n}_CS{k['cs_b']}}}"
-        lines.append(f"| {k['ref_led']} | `{k['name']}` | ({k['x_mm']:.3f}, {k['y_mm'] + 5.08:.3f}) | `LED_{k['sw']}` | `LED_CS{k['cs_r']}` | `LED_CS{k['cs_g']}` | `LED_CS{k['cs_b']}` | `{q}` |")
+        lines.append(f"| {k['ref_led']} | `{k['name']}` | ({k['x_mm']:.3f}, {k['y_mm'] - 5.08:.3f}) | `LED_{k['sw']}` | `LED_CS{k['cs_r']}` | `LED_CS{k['cs_g']}` | `LED_CS{k['cs_b']}` | `{q}` |")
     return '\n'.join(lines)
 
 def fill(doc, tag, body):
