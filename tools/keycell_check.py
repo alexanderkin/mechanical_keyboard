@@ -54,6 +54,10 @@ LIGHT_HALF = 6.8        # 开孔(透光部分)必须在 14x14 轴体范围内, �
 # 二极管 SOD-323 (1N4148WS) 外包 (含焊盘)
 DIODE = (3.6, 1.5)
 
+# 背面器件高度 (mm), 用于和外壳凸台的间隙比较
+PART_HEIGHT = {'socket': 1.85, 'socket_pads': 1.85, 'diode': 1.1,
+               'led_win_pads': 0.6, 'led_pocket_pads': 0.6}
+
 def rect(w, h, cx, cy, rot=0):
     r = box(cx - w / 2, cy - h / 2, cx + w / 2, cy + h / 2)
     return rotate(r, rot, origin=(cx, cy)) if rot else r
@@ -163,15 +167,18 @@ def keepouts(case):
         k.append(('M2 螺丝头 Ø4 (背面)', Point(x, y).buffer(2.0), 'bottom'))
     for x, y in LOC_PIN:
         k.append(('定位销 Ø3.2 (双面)', Point(x, y).buffer(1.6), 'both'))
-    for x, y in STAB_SMALL:
-        k.append(('卫星轴螺丝头 Ø4.5 (背面)', Point(x, y).buffer(2.25), 'bottom'))
+    for x, y in STAB_SMALL:   # 卫星轴装在定位板上: 保留 PCB 孔(给卫星轴脚让位), 背面没有螺丝头
         k.append(('卫星轴小孔 Ø3.0', Point(x, y).buffer(1.5), 'both'))
     for x, y in STAB_LARGE:
         k.append(('卫星轴大孔 Ø4.0', Point(x, y).buffer(2.0), 'both'))
-    if case == 'stock':
+    if case in ('stock', 'both'):
         for x, y in PLUG:
             k.append(('硅胶塞 Ø7 (双面)', Point(x, y).buffer(3.5), 'both'))
-    else:  # alumaze: 螺丝从正面穿过 PCB 长条孔/缺口拧进底壳柱子
+        feats = json.load(open(os.path.join(ROOT, 'mechanical', 'wooting_60he_v2', 'stock_case_keepouts.json'),
+                               encoding='utf-8'))['features']
+        for f in feats:
+            k.append((f'原厂底壳凸台 (背面, 间隙 {f["gap_mm"]} mm)', Polygon(f['polygon']), ('gap', f['gap_mm'])))
+    if case in ('alumaze', 'both'):  # alumaze: 螺丝从正面穿过 PCB 长条孔/缺口拧进底壳柱子
         for (x, y), gap in ALU_POST_GAP.items():
             k.append(('Alumaze60 螺丝头 Ø4 (正面)', Point(x, y).buffer(2.0), 'top'))
             k.append(('Alumaze60 螺丝杆 Ø2.8 (背面)', Point(x, y).buffer(1.4), 'bottom'))
@@ -189,7 +196,7 @@ def main():
     ap.add_argument('--pocket-led', default=None, help='座子侧灯 开孔宽,开孔高,焊盘外包宽,焊盘外包高 (mm)')
     ap.add_argument('--flip', default='', help='单独旋转 180° 的键, 逗号分隔, 如 Esc')
     ap.add_argument('--leds', type=int, default=2, choices=[1, 2], help='每键灯数: 1 = 只放灯窗侧')
-    ap.add_argument('--case', default='alumaze', choices=['alumaze', 'stock'],
+    ap.add_argument('--case', default='both', choices=['alumaze', 'stock', 'both'],
                     help='alumaze: 用户的镂空铝壳(Alumaze60 结构); stock: 原厂 60HE v2 底壳(硅胶塞 + 边缘凸台)')
     a = ap.parse_args()
     global SOCKET_TYPE, SINGLE_LED
@@ -226,7 +233,8 @@ def main():
     # ---- 全板检查 ----
     keys = json.load(open(os.path.join(ROOT, 'mechanical', 'wooting_60he_v2', 'keys_ansi60.json'), encoding='utf-8'))['keys']
     kos = keepouts(a.case)
-    rep.append(f'外壳: {"Alumaze60 结构(用户的镂空铝壳)" if a.case == "alumaze" else "原厂 60HE v2 底壳"}')
+    rep.append('外壳: ' + {'alumaze': 'Alumaze60 结构(用户的镂空铝壳)', 'stock': '原厂 60HE v2 底壳',
+                            'both': '同时兼容原厂 60HE v2 底壳 和 Alumaze60 结构'}[a.case])
     edge = box(0, 0, 283.0, 94.0)
     edge_band = edge.difference(box(3, 3, 280, 91))
     bottom_parts = ['socket', 'socket_pads', 'led_win_pads', 'led_pocket_pads', 'diode']
@@ -243,12 +251,14 @@ def main():
         for name, shp, side in kos:
             for pn in bottom_parts + through_parts:
                 if pn not in g: continue
-                if side == 'top' and pn in bottom_parts: continue
+                if isinstance(side, tuple):          # 外壳凸台: 只有器件比间隙高才算冲突
+                    if pn not in PART_HEIGHT or PART_HEIGHT[pn] + 0.2 <= side[1]:
+                        continue
+                elif side == 'top' and pn in bottom_parts:
+                    continue
                 if g[pn].distance(shp) < CLR:
-                    conflicts.append(f'{k["name"]:>7}: {pn} 碰到 {name}')
+                    conflicts.append(f'{k["name"]:>7}: {pn}(高 {PART_HEIGHT.get(pn, "孔")}) 碰到 {name}')
         for pn in ['socket', 'socket_pads', 'diode']:
-            if a.case == 'stock' and pn in g and g[pn].intersects(edge_band):
-                conflicts.append(f'{k["name"]:>7}: {pn} 进入板边 3 mm 限高区 (≤0.8 mm), 需确认高度')
             if pn in g and not edge.contains(g[pn]):
                 conflicts.append(f'{k["name"]:>7}: {pn} 超出 PCB 外形!')
     rep.append('')
@@ -291,7 +301,7 @@ def main():
                 ax.fill(xs, ys, color=style[n][0], alpha=0.7, lw=0)
     for name, shp, side in kos:
         xs, ys = shp.exterior.xy
-        ax.plot(xs, ys, color='red' if side != 'top' else 'magenta', lw=0.8)
+        ax.plot(xs, ys, color='magenta' if side == 'top' else ('orange' if isinstance(side, tuple) else 'red'), lw=0.8)
     ax.set_xlim(-2, 285); ax.set_ylim(96, -2); ax.set_aspect('equal')
     ax.set_title(f'全板机械干涉检查 朝向={a.orient}  红=背面/双面禁布  品红=正面禁布  冲突 {len(conflicts)} 处')
     fig.tight_layout(); fig.savefig(os.path.join(a.out, f'board_{tag}.png'), dpi=110); plt.close(fig)
