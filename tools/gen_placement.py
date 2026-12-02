@@ -71,14 +71,14 @@ os.makedirs(out_dir, exist_ok=True)
 with open(os.path.join(out_dir, 'key_cell_placement.csv'), 'w', newline='', encoding='utf-8') as f:
     w = csv.writer(f)
     w.writerow(['key', 'width_u', 'row', 'col', 'key_x', 'key_y',
-                'socket_ref', 'socket_x', 'socket_y', 'socket_rot',
+                'socket_ref', 'socket_x', 'socket_y', 'socket_rot', 'socket_variant',
                 'diode_ref', 'diode_x', 'diode_y', 'diode_rot',
                 'led_ref', 'led_x', 'led_y', 'led_hole_dia',
                 'led_sw', 'led_cs_r', 'led_cs_g', 'led_cs_b'])
     for k in order:
         x, y = k['x_mm'], k['y_mm']
         w.writerow([k['name'], k['w_u'], f"ROW{k['row']}", f"COL{k['col']}", f'{x:.3f}', f'{y:.3f}',
-                    k['ref_k'], f'{x:.3f}', f'{y:.3f}', 180,
+                    k['ref_k'], f'{x:.3f}', f'{y:.3f}', 180, 'pad1_chamfer_1.25' if k['name'] == 'G' else '',
                     k['ref_d'], f'{x:.3f}', f'{y - 3.00:.3f}', 0,
                     k['ref_led'], f'{x:.3f}', f'{y - 5.08:.3f}', 2.1,
                     k['sw'], f"CS{k['cs_r']}", f"CS{k['cs_g']}", f"CS{k['cs_b']}"])

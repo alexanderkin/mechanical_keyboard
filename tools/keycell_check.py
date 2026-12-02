@@ -49,9 +49,8 @@ PART_HEIGHT = {'socket': 1.85, 'socket_pads': 1.85, 'diode': 1.1, 'led_pads': 0.
 BOTTOM_PARTS = ['socket', 'socket_pads', 'led_pads', 'diode']
 
 # ---------- GH60 机械数据 (见 docs/06) ----------
-# GH60 托盘螺丝孔: 椭圆孔 5.0 x 2.5 (水平)。GH60 的第 5 个孔在 G 键轴心下 (128.062, 46.8),
-# 和 G 键的热插拔座冲突 (螺柱 Ø5 压到座子), 本设计不开这个孔, 外壳对应的螺柱需拆除 (见 docs/06)
-TRAY_SLOTS = [(25.05, 27.7), (190.35, 85.0), (259.9, 27.7)]
+# GH60 托盘螺丝孔: 椭圆孔 5.0 x 2.5 (水平), 共 4 个; (128.062, 46.8) 在 G 和 H 两键之间
+TRAY_SLOTS = [(25.05, 27.7), (128.062, 46.8), (190.35, 85.0), (259.9, 27.7)]
 SIDE_NOTCH_Y = 56.3                                                              # 两侧 U 形缺口, 宽 2.5
 STAB_KEYS = {'Bksp': 11.938, 'Enter': 11.938, 'LShift': 11.938, 'RShift': 11.938, 'Space': 50.0}
 USB_ORIGIN = (18.05, 2.0)
@@ -90,11 +89,26 @@ def keepouts(keys):
 def load_keys():
     return json.load(open(os.path.join(ROOT, 'mechanical', 'gh60', 'keys_ansi60.json'), encoding='utf-8'))['keys']
 
-def place(keys, flips=()):
+def standoffs():
+    """外壳螺柱 (背面), 在各托盘孔 / 侧边缺口中心"""
+    pts = list(TRAY_SLOTS) + [(2.0, SIDE_NOTCH_Y), (W - 2.0, SIDE_NOTCH_Y)]
+    return [Point(x, y).buffer(STANDOFF_R) for x, y in pts]
+
+RELIEF = []     # 记录切角的焊盘: (键名, 切掉面积, 剩余比例)
+
+def place(keys, flips=(), relief=True):
+    """摆放 61 个键; relief=True 时, 座子焊盘碰到外壳螺柱的, 按螺柱 + 0.2 mm 切掉一个圆弧角"""
     out = []
+    RELIEF.clear()
+    cut = unary_union([c.buffer(CLR + 0.05) for c in standoffs()])   # 螺柱 + 0.25 mm
     for k in keys:
         src = {n: rotate(p, 180, origin=(0, 0)) for n, p in CELL.items()} if k['name'] in flips else CELL
-        out.append((k, {n: translate(p, k['x_mm'], k['y_mm']) for n, p in src.items()}))
+        g = {n: translate(p, k['x_mm'], k['y_mm']) for n, p in src.items()}
+        if relief and g['socket_pads'].intersects(cut):
+            before = g['socket_pads']
+            g['socket_pads'] = before.difference(cut)
+            RELIEF.append((k['name'], before.area - g['socket_pads'].area, g['socket_pads'].area / before.area))
+        out.append((k, g))
     return out
 
 def check(keys, placed):
@@ -173,8 +187,8 @@ def main():
     keys = load_keys()
     placed = place(keys, {x for x in a.flip.split(',') if x})
     conflicts, kos = check(keys, placed)
-    rep = ['外壳: GH60 托盘式 + GH60 标准定位板',
-           '朝向: 灯在北 (0, -5.08)、热插拔座在南、二极管 (0, -3.00)',
+    rep = ['外壳: GH60 托盘式 + GH60 标准定位板 (托盘孔 4 个 + 两侧缺口, 螺柱按 Ø5 计)',
+           '朝向: 灯在北 (0, -5.08)、热插拔座在南、二极管 (0, -3.00)'] +           [f'{n}: 座子焊盘切角 {a:.2f} mm² 避让外壳螺柱 (剩余 {r * 100:.0f}%)' for n, a, r in RELIEF] + [
            f'全板检查: {len(keys)} 个键, {len(conflicts)} 处冲突'] + ['  ' + c for c in conflicts]
     txt = '\n'.join(rep)
     open(os.path.join(a.out, 'report.txt'), 'w', encoding='utf-8').write(txt + '\n')
