@@ -1,9 +1,10 @@
 朝向: 灯窗朝南, 热插拔座在北
 窗口侧灯 (2.1,) 开孔, 焊盘外包 (3.9, 1.8): 放得下
-座子侧灯 (2.1,): 单键内找不到不干涉的位置!
+座子侧灯: 不放 (每键单灯)
 二极管 SOD-323 外包 (3.6, 1.5): 位置 (+0.00, +3.00) 旋转 0°
+外壳: 原厂 60HE v2 底壳
 
-全板检查: 61 个键, 44 处冲突
+全板检查: 61 个键, 40 处冲突
       Esc: socket 进入板边 3 mm 限高区 (≤0.8 mm), 需确认高度
       Esc: socket_pads 进入板边 3 mm 限高区 (≤0.8 mm), 需确认高度
       Esc: socket_pads 超出 PCB 外形!
@@ -42,9 +43,5 @@
         =: socket_pads 进入板边 3 mm 限高区 (≤0.8 mm), 需确认高度
      Bksp: socket 进入板边 3 mm 限高区 (≤0.8 mm), 需确认高度
      Bksp: socket_pads 进入板边 3 mm 限高区 (≤0.8 mm), 需确认高度
-        \: socket_pads 碰到 Alumaze60 螺丝柱 Ø7 (背面)
      Caps: socket_pads 碰到 硅胶塞 Ø7 (双面)
-        H: socket 碰到 Alumaze60 螺丝柱 Ø7 (背面)
-        H: socket_pads 碰到 Alumaze60 螺丝柱 Ø7 (背面)
     LCtrl: socket_pads 进入板边 3 mm 限高区 (≤0.8 mm), 需确认高度
-     RAlt: socket_pads 碰到 Alumaze60 螺丝柱 Ø7 (背面)

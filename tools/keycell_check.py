@@ -121,7 +121,7 @@ def build_cell():
     blockers_b = [sock] + pads + list(HOLES.values())
     win_hole, win_pads = led_shapes(LED_WIN, *WIN_POS)
     ok_win = all(win_pads.union(win_hole).distance(b) >= CLR for b in blockers_b)
-    pocket = find_pocket(LED_POCKET, blockers_b + [win_pads, win_hole])
+    pocket = None if SINGLE_LED else find_pocket(LED_POCKET, blockers_b + [win_pads, win_hole])
     parts = {'socket': sock, 'socket_pads': unary_union(pads) if pads else Point(0, 0).buffer(0.001),
              'holes': unary_union(list(HOLES.values())),
              'led_win_hole': win_hole, 'led_win_pads': win_pads}
@@ -143,18 +143,41 @@ PLATE_SCREW = [(3.000, 19.000), (132.000, 18.000), (259.049, 21.500), (65.300, 3
 ALU_POST = [(24.199, 27.599), (259.049, 27.599), (127.209, 47.000), (189.499, 84.899),
             (2.813, 56.199), (280.254, 56.198)]
 LOC_PIN = [(141.500, 37.300), (2.999, 37.299)]
+# PCB 螺丝卫星轴: 小孔 Ø3.0 (背面拧螺丝, 螺丝头约 Ø4.5) / 大孔 Ø4.0 (卫星轴本体定位柱, 正面)
+STAB_SMALL = [(253.423, 1.897), (277.223, 1.897), (251.042, 39.999), (274.842, 39.999),
+              (8.154, 59.047), (31.954, 59.047), (246.279, 59.047), (270.079, 59.047),
+              (79.594, 92.097), (179.593, 92.097)]
+STAB_LARGE = [(253.423, 17.247), (277.223, 17.247), (251.042, 55.349), (274.842, 55.349),
+              (8.154, 74.397), (31.954, 74.397), (246.279, 74.397), (270.079, 74.397),
+              (79.594, 76.747), (179.593, 76.747)]
 
-def keepouts():
+# Alumaze60 螺丝柱: 柱顶到 PCB 底面的间隙 (mm)。热插拔座高 1.8 mm, 间隙 < 2.0 时座子不能压在柱顶上方
+ALU_POST_GAP = {(24.199, 27.599): 1.5, (259.049, 27.599): 1.5, (127.209, 47.000): 4.5,
+                (189.499, 84.899): 4.5, (2.813, 56.199): 1.4, (280.254, 56.198): 1.5}
+ALU_LEFT_BLOCK = box(0.0, 47.35, 4.0, 65.05)   # 左侧螺丝柱旁的凸台, 距 PCB 底面 1.5 mm
+
+def keepouts(case):
     k = []
-    for x, y in PLUG:
-        k.append(('硅胶塞 Ø7 (双面)', Point(x, y).buffer(3.5), 'both'))
     for x, y in PLATE_SCREW:
         k.append(('定位板螺柱 Ø4 (正面)', Point(x, y).buffer(2.0), 'top'))
         k.append(('M2 螺丝头 Ø4 (背面)', Point(x, y).buffer(2.0), 'bottom'))
-    for x, y in ALU_POST:
-        k.append(('Alumaze60 螺丝柱 Ø7 (背面)', Point(x, y).buffer(3.5), 'bottom'))
     for x, y in LOC_PIN:
         k.append(('定位销 Ø3.2 (双面)', Point(x, y).buffer(1.6), 'both'))
+    for x, y in STAB_SMALL:
+        k.append(('卫星轴螺丝头 Ø4.5 (背面)', Point(x, y).buffer(2.25), 'bottom'))
+        k.append(('卫星轴小孔 Ø3.0', Point(x, y).buffer(1.5), 'both'))
+    for x, y in STAB_LARGE:
+        k.append(('卫星轴大孔 Ø4.0', Point(x, y).buffer(2.0), 'both'))
+    if case == 'stock':
+        for x, y in PLUG:
+            k.append(('硅胶塞 Ø7 (双面)', Point(x, y).buffer(3.5), 'both'))
+    else:  # alumaze: 螺丝从正面穿过 PCB 长条孔/缺口拧进底壳柱子
+        for (x, y), gap in ALU_POST_GAP.items():
+            k.append(('Alumaze60 螺丝头 Ø4 (正面)', Point(x, y).buffer(2.0), 'top'))
+            k.append(('Alumaze60 螺丝杆 Ø2.8 (背面)', Point(x, y).buffer(1.4), 'bottom'))
+            if gap < 2.0:
+                k.append((f'Alumaze60 柱顶 Ø4.4 (背面, 间隙 {gap} mm)', Point(x, y).buffer(2.2), 'bottom'))
+        k.append(('Alumaze60 左侧凸台 (背面, 间隙 1.5 mm)', ALU_LEFT_BLOCK, 'bottom'))
     return k
 
 def main():
@@ -164,13 +187,18 @@ def main():
     ap.add_argument('--out', default=os.path.join(ROOT, 'mechanical', 'footprint_check'))
     ap.add_argument('--socket', default='kailh', choices=['kailh', 'pillar'])
     ap.add_argument('--pocket-led', default=None, help='座子侧灯 开孔宽,开孔高,焊盘外包宽,焊盘外包高 (mm)')
+    ap.add_argument('--flip', default='', help='单独旋转 180° 的键, 逗号分隔, 如 Esc')
+    ap.add_argument('--leds', type=int, default=2, choices=[1, 2], help='每键灯数: 1 = 只放灯窗侧')
+    ap.add_argument('--case', default='alumaze', choices=['alumaze', 'stock'],
+                    help='alumaze: 用户的镂空铝壳(Alumaze60 结构); stock: 原厂 60HE v2 底壳(硅胶塞 + 边缘凸台)')
     a = ap.parse_args()
-    global SOCKET_TYPE
+    global SOCKET_TYPE, SINGLE_LED
     SOCKET_TYPE = a.socket
+    SINGLE_LED = a.leds == 1
     if a.pocket_led:
         v = [float(x) for x in a.pocket_led.split(',')]
         LED_POCKET['hole'] = (v[0], v[1]); LED_POCKET['pads_extent'] = (v[2], v[3])
-    tag = f'{a.orient}_{a.socket}'
+    tag = f'{a.orient}_{a.socket}_{a.leds}led_{a.case}' + ('_flip-' + a.flip.replace(',', '-') if a.flip else '')
     os.makedirs(a.out, exist_ok=True)
     parts, ok_win, pocket, dio = build_cell()
     rot = 180 if a.orient == 'N' else 0
@@ -180,7 +208,9 @@ def main():
     rep = []
     rep.append(f'朝向: {"灯窗朝南, 热插拔座在北" if a.orient == "S" else "灯窗朝北, 热插拔座在南"}')
     rep.append(f'窗口侧灯 {LED_WIN["hole"]} 开孔, 焊盘外包 {LED_WIN["pads_extent"]}: {"放得下" if ok_win else "与座子/孔干涉!"}')
-    if pocket:
+    if SINGLE_LED:
+        rep.append('座子侧灯: 不放 (每键单灯)')
+    elif pocket:
         _, px, py, prot = pocket
         if rot: px, py = -px, -py
         rep.append(f'座子侧灯 {LED_POCKET["hole"]} 开孔, 焊盘外包 {LED_POCKET["pads_extent"]}: 最佳位置 ({px:+.2f}, {py:+.2f}) 旋转 {prot}°, 离理想位置 {pocket[0]:.2f} mm')
@@ -195,15 +225,20 @@ def main():
 
     # ---- 全板检查 ----
     keys = json.load(open(os.path.join(ROOT, 'mechanical', 'wooting_60he_v2', 'keys_ansi60.json'), encoding='utf-8'))['keys']
-    kos = keepouts()
+    kos = keepouts(a.case)
+    rep.append(f'外壳: {"Alumaze60 结构(用户的镂空铝壳)" if a.case == "alumaze" else "原厂 60HE v2 底壳"}')
     edge = box(0, 0, 283.0, 94.0)
     edge_band = edge.difference(box(3, 3, 280, 91))
     bottom_parts = ['socket', 'socket_pads', 'led_win_pads', 'led_pocket_pads', 'diode']
     through_parts = ['led_win_hole', 'led_pocket_hole']
     conflicts = []
     placed = []
+    flips = {x for x in a.flip.split(',') if x}
+    if flips:
+        rep.append(f'单独旋转 180° 的键: {", ".join(sorted(flips))}')
     for k in keys:
-        g = {n: translate(p, k['x_mm'], k['y_mm']) for n, p in parts.items()}
+        src = {n: rotate(p, 180, origin=(0, 0)) for n, p in parts.items()} if k['name'] in flips else parts
+        g = {n: translate(p, k['x_mm'], k['y_mm']) for n, p in src.items()}
         placed.append((k, g))
         for name, shp, side in kos:
             for pn in bottom_parts + through_parts:
@@ -212,7 +247,7 @@ def main():
                 if g[pn].distance(shp) < CLR:
                     conflicts.append(f'{k["name"]:>7}: {pn} 碰到 {name}')
         for pn in ['socket', 'socket_pads', 'diode']:
-            if pn in g and g[pn].intersects(edge_band):
+            if a.case == 'stock' and pn in g and g[pn].intersects(edge_band):
                 conflicts.append(f'{k["name"]:>7}: {pn} 进入板边 3 mm 限高区 (≤0.8 mm), 需确认高度')
             if pn in g and not edge.contains(g[pn]):
                 conflicts.append(f'{k["name"]:>7}: {pn} 超出 PCB 外形!')
