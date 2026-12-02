@@ -1,0 +1,53 @@
+# ===== KiCad =====
+# 备份与缓存
+*-backups/
+*.bak
+*.bck
+*.kicad_pcb-bak
+*.kicad_sch-bak
+*-bak
+*~
+_autosave-*
+\#auto_saved_files#
+fp-info-cache
+*.lck
+~*.lck
+# 本地界面状态（窗口布局、图层显隐等，个人设置不入库）
+*.kicad_prl
+# 生成的中间文件
+*.net
+*.dsn
+*.ses
+*.xml
+*-rescue.kicad_sym
+
+# Gerber 等制造输出只在 production/ 下按版本归档，其他位置不入库
+/hardware/**/gerber/
+/hardware/**/*.gbr
+/hardware/**/*.drl
+/hardware/**/*.zip
+
+# ===== 固件 =====
+build/
+.build/
+*.o
+*.elf
+*.map
+*.hex
+*.bin
+*.uf2
+!production/**/*.bin
+!production/**/*.hex
+!production/**/*.uf2
+
+# ===== 机械 =====
+# FreeCAD / SolidWorks 临时文件
+*.FCStd1
+~$*
+
+# ===== 编辑器/系统 =====
+.vscode/
+.idea/
+Thumbs.db
+desktop.ini
+.DS_Store

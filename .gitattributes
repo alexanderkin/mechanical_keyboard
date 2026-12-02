@@ -1,0 +1,21 @@
+# 文本文件统一 LF
+* text=auto eol=lf
+
+# KiCad 文件是文本，按文本处理以便 diff
+*.kicad_pro   text eol=lf
+*.kicad_sch   text eol=lf
+*.kicad_pcb   text eol=lf
+*.kicad_sym   text eol=lf
+*.kicad_mod   text eol=lf
+*.kicad_dru   text eol=lf
+
+# 二进制
+*.png  binary
+*.jpg  binary
+*.pdf  binary
+*.step binary
+*.stp  binary
+*.zip  binary
+*.bin  binary
+*.uf2  binary
+*.xlsx binary
