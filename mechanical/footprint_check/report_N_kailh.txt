@@ -1,0 +1,26 @@
+朝向: 灯窗朝北, 热插拔座在南
+窗口侧灯 (3.4, 1.5) 开孔, 焊盘外包 (5.2, 1.9): 放得下
+座子侧灯 (1.7, 1.5): 单键内找不到不干涉的位置!
+二极管 SOD-323 外包 (3.6, 1.5): 位置 (-0.00, -3.00) 旋转 0°
+
+全板检查: 61 个键, 20 处冲突
+      Esc: socket_pads 进入板边 3 mm 限高区 (≤0.8 mm), 需确认高度
+      Tab: socket_pads 碰到 Alumaze60 螺丝柱 Ø7 (背面)
+        G: socket 碰到 Alumaze60 螺丝柱 Ø7 (背面)
+        G: socket_pads 碰到 Alumaze60 螺丝柱 Ø7 (背面)
+    LCtrl: socket 进入板边 3 mm 限高区 (≤0.8 mm), 需确认高度
+    LCtrl: socket_pads 进入板边 3 mm 限高区 (≤0.8 mm), 需确认高度
+     LWin: socket 进入板边 3 mm 限高区 (≤0.8 mm), 需确认高度
+     LWin: socket_pads 进入板边 3 mm 限高区 (≤0.8 mm), 需确认高度
+     LAlt: socket 进入板边 3 mm 限高区 (≤0.8 mm), 需确认高度
+     LAlt: socket_pads 进入板边 3 mm 限高区 (≤0.8 mm), 需确认高度
+    Space: socket 进入板边 3 mm 限高区 (≤0.8 mm), 需确认高度
+    Space: socket_pads 进入板边 3 mm 限高区 (≤0.8 mm), 需确认高度
+     RAlt: socket 进入板边 3 mm 限高区 (≤0.8 mm), 需确认高度
+     RAlt: socket_pads 进入板边 3 mm 限高区 (≤0.8 mm), 需确认高度
+     RWin: socket 进入板边 3 mm 限高区 (≤0.8 mm), 需确认高度
+     RWin: socket_pads 进入板边 3 mm 限高区 (≤0.8 mm), 需确认高度
+     Menu: socket 进入板边 3 mm 限高区 (≤0.8 mm), 需确认高度
+     Menu: socket_pads 进入板边 3 mm 限高区 (≤0.8 mm), 需确认高度
+    RCtrl: socket 进入板边 3 mm 限高区 (≤0.8 mm), 需确认高度
+    RCtrl: socket_pads 进入板边 3 mm 限高区 (≤0.8 mm), 需确认高度

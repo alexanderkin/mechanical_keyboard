@@ -1,0 +1,50 @@
+朝向: 灯窗朝南, 热插拔座在北
+窗口侧灯 (3.4, 1.5) 开孔, 焊盘外包 (5.2, 1.9): 放得下
+座子侧灯 (1.7, 1.5): 单键内找不到不干涉的位置!
+二极管 SOD-323 外包 (3.6, 1.5): 位置 (+0.00, +3.00) 旋转 0°
+
+全板检查: 61 个键, 44 处冲突
+      Esc: socket 进入板边 3 mm 限高区 (≤0.8 mm), 需确认高度
+      Esc: socket_pads 进入板边 3 mm 限高区 (≤0.8 mm), 需确认高度
+      Esc: socket_pads 超出 PCB 外形!
+        1: socket 进入板边 3 mm 限高区 (≤0.8 mm), 需确认高度
+        1: socket_pads 进入板边 3 mm 限高区 (≤0.8 mm), 需确认高度
+        2: socket 进入板边 3 mm 限高区 (≤0.8 mm), 需确认高度
+        2: socket_pads 进入板边 3 mm 限高区 (≤0.8 mm), 需确认高度
+        3: socket_pads 碰到 硅胶塞 Ø7 (双面)
+        3: socket 进入板边 3 mm 限高区 (≤0.8 mm), 需确认高度
+        3: socket_pads 进入板边 3 mm 限高区 (≤0.8 mm), 需确认高度
+        4: socket 碰到 硅胶塞 Ø7 (双面)
+        4: socket_pads 碰到 硅胶塞 Ø7 (双面)
+        4: socket 进入板边 3 mm 限高区 (≤0.8 mm), 需确认高度
+        4: socket_pads 进入板边 3 mm 限高区 (≤0.8 mm), 需确认高度
+        5: socket 进入板边 3 mm 限高区 (≤0.8 mm), 需确认高度
+        5: socket_pads 进入板边 3 mm 限高区 (≤0.8 mm), 需确认高度
+        6: socket 进入板边 3 mm 限高区 (≤0.8 mm), 需确认高度
+        6: socket_pads 进入板边 3 mm 限高区 (≤0.8 mm), 需确认高度
+        7: socket_pads 碰到 硅胶塞 Ø7 (双面)
+        7: socket 进入板边 3 mm 限高区 (≤0.8 mm), 需确认高度
+        7: socket_pads 进入板边 3 mm 限高区 (≤0.8 mm), 需确认高度
+        8: socket 碰到 硅胶塞 Ø7 (双面)
+        8: socket_pads 碰到 硅胶塞 Ø7 (双面)
+        8: socket 进入板边 3 mm 限高区 (≤0.8 mm), 需确认高度
+        8: socket_pads 进入板边 3 mm 限高区 (≤0.8 mm), 需确认高度
+        9: socket 进入板边 3 mm 限高区 (≤0.8 mm), 需确认高度
+        9: socket_pads 进入板边 3 mm 限高区 (≤0.8 mm), 需确认高度
+        0: socket_pads 碰到 硅胶塞 Ø7 (双面)
+        0: socket 进入板边 3 mm 限高区 (≤0.8 mm), 需确认高度
+        0: socket_pads 进入板边 3 mm 限高区 (≤0.8 mm), 需确认高度
+        -: socket 碰到 硅胶塞 Ø7 (双面)
+        -: socket_pads 碰到 硅胶塞 Ø7 (双面)
+        -: socket 进入板边 3 mm 限高区 (≤0.8 mm), 需确认高度
+        -: socket_pads 进入板边 3 mm 限高区 (≤0.8 mm), 需确认高度
+        =: socket 进入板边 3 mm 限高区 (≤0.8 mm), 需确认高度
+        =: socket_pads 进入板边 3 mm 限高区 (≤0.8 mm), 需确认高度
+     Bksp: socket 进入板边 3 mm 限高区 (≤0.8 mm), 需确认高度
+     Bksp: socket_pads 进入板边 3 mm 限高区 (≤0.8 mm), 需确认高度
+        \: socket_pads 碰到 Alumaze60 螺丝柱 Ø7 (背面)
+     Caps: socket_pads 碰到 硅胶塞 Ø7 (双面)
+        H: socket 碰到 Alumaze60 螺丝柱 Ø7 (背面)
+        H: socket_pads 碰到 Alumaze60 螺丝柱 Ø7 (背面)
+    LCtrl: socket_pads 进入板边 3 mm 限高区 (≤0.8 mm), 需确认高度
+     RAlt: socket_pads 碰到 Alumaze60 螺丝柱 Ø7 (背面)
