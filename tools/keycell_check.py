@@ -195,6 +195,8 @@ def main():
     ap.add_argument('--socket', default='kailh', choices=['kailh', 'pillar'])
     ap.add_argument('--pocket-led', default=None, help='座子侧灯 开孔宽,开孔高,焊盘外包宽,焊盘外包高 (mm)')
     ap.add_argument('--flip', default='', help='单独旋转 180° 的键, 逗号分隔, 如 Esc')
+    ap.add_argument('--trim-edge', action='store_true',
+                    help='靠 PCB 边缘的座子焊盘削到离板边 0.3 mm (板厂铜皮到板边最小距离)')
     ap.add_argument('--leds', type=int, default=2, choices=[1, 2], help='每键灯数: 1 = 只放灯窗侧')
     ap.add_argument('--case', default='both', choices=['alumaze', 'stock', 'both'],
                     help='alumaze: 用户的镂空铝壳(Alumaze60 结构); stock: 原厂 60HE v2 底壳(硅胶塞 + 边缘凸台)')
@@ -205,7 +207,7 @@ def main():
     if a.pocket_led:
         v = [float(x) for x in a.pocket_led.split(',')]
         LED_POCKET['hole'] = (v[0], v[1]); LED_POCKET['pads_extent'] = (v[2], v[3])
-    tag = f'{a.orient}_{a.socket}_{a.leds}led_{a.case}' + ('_flip-' + a.flip.replace(',', '-') if a.flip else '')
+    tag = f'{a.orient}_{a.socket}_{a.leds}led_{a.case}' + ('_trim' if a.trim_edge else '') + ('_flip-' + a.flip.replace(',', '-') if a.flip else '')
     os.makedirs(a.out, exist_ok=True)
     parts, ok_win, pocket, dio = build_cell()
     rot = 180 if a.orient == 'N' else 0
@@ -247,6 +249,12 @@ def main():
     for k in keys:
         src = {n: rotate(p, 180, origin=(0, 0)) for n, p in parts.items()} if k['name'] in flips else parts
         g = {n: translate(p, k['x_mm'], k['y_mm']) for n, p in src.items()}
+        if a.trim_edge and not edge.buffer(-0.3).contains(g['socket_pads']):
+            before = g['socket_pads']
+            g['socket_pads'] = before.intersection(edge.buffer(-0.3, join_style=2))
+            cut = before.area - g['socket_pads'].area
+            rep.append(f'{k["name"]}: 座子焊盘削掉 {cut:.2f} mm² 以保持离板边 0.3 mm '
+                       f'(剩余焊盘外包 {g["socket_pads"].bounds[0]:.2f}..{g["socket_pads"].bounds[2]:.2f} mm)')
         placed.append((k, g))
         for name, shp, side in kos:
             for pn in bottom_parts + through_parts:
