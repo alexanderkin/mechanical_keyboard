@@ -41,11 +41,15 @@ HOLES = {  # 贯穿孔 (所有层)
     'pin2': Point(2.54, -5.08).buffer(1.525),
 }
 
-# ---------- 灯珠 (参数化占位, 待按数据手册更新) ----------
-# 反贴灯: PCB 开孔 + 背面四个焊盘; 用 "开孔外扩焊盘" 的外包矩形表示
-LED_WIN = dict(name='窗口侧灯', hole=(3.4, 1.5), pads_extent=(5.2, 1.9))   # 3.2x1.3 类
-LED_POCKET = dict(name='座子侧灯', hole=(1.7, 1.5), pads_extent=(3.0, 1.9))  # 1.5x1.3 类
+# ---------- 灯珠 ----------
+# 反贴共阳 RGB, 1206 尺寸 (3.2 x 1.25 x 1.1 mm), 立创上能买到的最小规格。
+# 按 Amicc A-SP1513R6GHB1C-A01-2A (C5355463) / MEIHUA MHT151RGBCT (C409782) 数据手册:
+#   PCB 开孔 Ø2.1 (圆孔); 背面 4 个焊盘, 外包 3.9 x 1.8 mm
+# hole 为 (直径,) 时按圆孔处理; 为 (宽, 高) 时按矩形处理
+LED_WIN = dict(name='窗口侧灯', hole=(2.1,), pads_extent=(3.9, 1.8))
+LED_POCKET = dict(name='座子侧灯', hole=(2.1,), pads_extent=(3.9, 1.8))
 WIN_POS = (0.0, 5.08)   # 灯窗中心 (南向)
+LIGHT_HALF = 6.8        # 开孔(透光部分)必须在 14x14 轴体范围内, 否则光被定位板挡住
 
 # 二极管 SOD-323 (1N4148WS) 外包 (含焊盘)
 DIODE = (3.6, 1.5)
@@ -55,19 +59,24 @@ def rect(w, h, cx, cy, rot=0):
     return rotate(r, rot, origin=(cx, cy)) if rot else r
 
 def led_shapes(spec, cx, cy, rot=0):
-    hole = rect(*spec['hole'], cx, cy, rot)
+    h = spec['hole']
+    hole = Point(cx, cy).buffer(h[0] / 2) if len(h) == 1 else rect(*h, cx, cy, rot)
     pads = rect(*spec['pads_extent'], cx, cy, rot)
     return hole, pads
 
-def find_pocket(spec, blockers, cell_half=6.8):  # 必须在 14x14 轴体范围内, 否则光被定位板挡住
-    """在北半边找能放下 spec 的位置, 离 (0,-5.08) 越近越好."""
+def find_pocket(spec, blockers, cell_half=9.0):
+    """在北半边找能放下 spec 的位置, 离 (0,-5.08) 越近越好.
+    开孔必须在 14x14 轴体内 (LIGHT_HALF); 背面焊盘只要不出 19.05 键位."""
     best = None
+    light = box(-LIGHT_HALF, -LIGHT_HALF, LIGHT_HALF, LIGHT_HALF)
     for rot in (0, 90):
         for ix in range(-170, 171, 5):
             for iy in range(-170, 1, 5):
                 cx, cy = ix / 20, iy / 20
                 hole, pads = led_shapes(spec, cx, cy, rot)
                 fp = pads.union(hole)
+                if not light.contains(hole):
+                    continue
                 if not box(-cell_half, -cell_half, cell_half, cell_half).contains(fp):
                     continue
                 if any(fp.distance(b) < CLR for b in blockers):
