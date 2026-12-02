@@ -6,7 +6,7 @@
 
 检查内容:
   1. 单键内: 热插拔座(本体+焊盘)、MX 孔位、两颗反贴灯(开孔+焊盘)、二极管 是否互相重叠
-  2. 全板: 每个键的器件 vs 定位板螺柱 / 硅胶塞 / Alumaze60 螺丝柱 / 定位销 / 卫星轴孔 / 板边限高区
+  2. 全板: 每个键的器件 vs 定位板螺柱 / Alumaze60 螺丝柱和凸台 / 定位销 / 卫星轴孔 / 板边
 
 器件尺寸来源:
   - MX 孔位、Kailh 热插拔座: perigoso/keyswitch-kicad-library SW_Hotswap_Kailh_MX_1.00u
@@ -140,8 +140,6 @@ def build_cell():
     return parts, ok_win, pocket, dio
 
 # ---------- 机械禁布 (PCB 坐标) ----------
-PLUG = [(3.800, 47.000), (74.824, 6.000), (151.024, 6.000), (208.174, 6.000),
-        (279.000, 66.047), (46.249, 85.097), (212.937, 85.097)]
 PLATE_SCREW = [(3.000, 19.000), (132.000, 18.000), (259.049, 21.500), (65.300, 37.000),
                (198.700, 37.000), (22.500, 85.000), (260.500, 85.000), (141.500, 90.399)]
 ALU_POST = [(24.199, 27.599), (259.049, 27.599), (127.209, 47.000), (189.499, 84.899),
@@ -171,14 +169,7 @@ def keepouts(case):
         k.append(('卫星轴小孔 Ø3.0', Point(x, y).buffer(1.5), 'both'))
     for x, y in STAB_LARGE:
         k.append(('卫星轴大孔 Ø4.0', Point(x, y).buffer(2.0), 'both'))
-    if case in ('stock', 'both'):
-        for x, y in PLUG:
-            k.append(('硅胶塞 Ø7 (双面)', Point(x, y).buffer(3.5), 'both'))
-        feats = json.load(open(os.path.join(ROOT, 'mechanical', 'wooting_60he_v2', 'stock_case_keepouts.json'),
-                               encoding='utf-8'))['features']
-        for f in feats:
-            k.append((f'原厂底壳凸台 (背面, 间隙 {f["gap_mm"]} mm)', Polygon(f['polygon']), ('gap', f['gap_mm'])))
-    if case in ('alumaze', 'both'):  # alumaze: 螺丝从正面穿过 PCB 长条孔/缺口拧进底壳柱子
+    if case == 'alumaze':  # 螺丝从正面穿过 PCB 长条孔/缺口拧进底壳柱子
         for (x, y), gap in ALU_POST_GAP.items():
             k.append(('Alumaze60 螺丝头 Ø4 (正面)', Point(x, y).buffer(2.0), 'top'))
             k.append(('Alumaze60 螺丝杆 Ø2.8 (背面)', Point(x, y).buffer(1.4), 'bottom'))
@@ -198,8 +189,8 @@ def main():
     ap.add_argument('--trim-edge', action='store_true',
                     help='靠 PCB 边缘的座子焊盘削到离板边 0.3 mm (板厂铜皮到板边最小距离)')
     ap.add_argument('--leds', type=int, default=2, choices=[1, 2], help='每键灯数: 1 = 只放灯窗侧')
-    ap.add_argument('--case', default='both', choices=['alumaze', 'stock', 'both'],
-                    help='alumaze: 用户的镂空铝壳(Alumaze60 结构); stock: 原厂 60HE v2 底壳(硅胶塞 + 边缘凸台)')
+    ap.add_argument('--case', default='alumaze', choices=['alumaze'],
+                    help='alumaze: 用户的镂空铝壳(Alumaze60 结构)')
     a = ap.parse_args()
     global SOCKET_TYPE, SINGLE_LED
     SOCKET_TYPE = a.socket
@@ -235,10 +226,8 @@ def main():
     # ---- 全板检查 ----
     keys = json.load(open(os.path.join(ROOT, 'mechanical', 'wooting_60he_v2', 'keys_ansi60.json'), encoding='utf-8'))['keys']
     kos = keepouts(a.case)
-    rep.append('外壳: ' + {'alumaze': 'Alumaze60 结构(用户的镂空铝壳)', 'stock': '原厂 60HE v2 底壳',
-                            'both': '同时兼容原厂 60HE v2 底壳 和 Alumaze60 结构'}[a.case])
+    rep.append('外壳: Alumaze60 结构(用户的镂空铝壳)')
     edge = box(0, 0, 283.0, 94.0)
-    edge_band = edge.difference(box(3, 3, 280, 91))
     bottom_parts = ['socket', 'socket_pads', 'led_win_pads', 'led_pocket_pads', 'diode']
     through_parts = ['led_win_hole', 'led_pocket_hole']
     conflicts = []
