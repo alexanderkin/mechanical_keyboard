@@ -4,7 +4,7 @@
 |---|---|
 | 文档版本 | v1.0 |
 | 日期 | 2026-12-02 |
-| 原理图页 | USB |
+| 原理图页 | USB_POWER（和 `10` 的电源部分同一页） |
 | 依据 | AT32F408 数据手册表 9、表 44、表 45；USBLC6-2SC6 数据手册；KiCad 封装 `Connector_USB:USB_C_Receptacle_HRO_TYPE-C-31-M-12` |
 
 ---
