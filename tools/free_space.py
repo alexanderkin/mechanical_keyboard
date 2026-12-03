@@ -22,6 +22,8 @@ keys = kc.load_keys()
 occ = []
 for k, g in kc.place(keys):
     occ += [g[n] for n in ('socket', 'socket_pads', 'holes', 'led_hole', 'led_pads', 'diode')]
+for n, g in kc.extra_leds():
+    occ += [g['led_pads'], g['led_hole']]
 for name, shp, side in kc.keepouts(keys):
     if side != 'top':
         occ.append(shp)

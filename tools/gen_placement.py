@@ -10,7 +10,7 @@
 单键布局 (见 docs/07): 灯在北, 中心 (0,-5.08); 二极管中心 (0,-3.00), 水平;
 热插拔座在南 (库封装旋转 180°): 焊盘 1 (7.085, 2.54) / 焊盘 2 (-5.842, 5.08)。所有元件在背面。
 """
-import csv, json, os
+import csv, json, os, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 keys = json.load(open(os.path.join(ROOT, 'mechanical', 'gh60', 'keys_ansi60.json'),
@@ -45,12 +45,17 @@ GROUPS = [
     ('SW6', 2, ['H', 'J', 'K', 'L', ';', "'"]),
     ('SW7', 3, ['LShift', 'Z', 'X', 'C', 'V', 'B']),
     ('SW8', 3, ['N', 'M', ',', '.', '/', 'RShift']),
-    ('SW9', 4, ['LCtrl', 'LWin', 'LAlt', 'Space']),
+    ('SW9', 4, ['LCtrl', 'LWin', 'LAlt', 'Space', 'SPC_L2', 'SPC_L1']),
     ('SW10', None, ['=', 'Bksp', ']', '\\', 'Enter']),
-    ('SW11', 4, ['RAlt', 'RWin', 'Menu', 'RCtrl']),
+    ('SW11', 4, ['RAlt', 'RWin', 'Menu', 'RCtrl', 'SPC_R1', 'SPC_R2']),
 ]
+# 空格额外 4 颗灯 (只有灯, 透过定位板空格槽), 位置的唯一来源是 keycell_check.SPACE_EXTRA_LEDS
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from keycell_check import SPACE_EXTRA_LEDS
+extras = [{'name': n, 'x_mm': x, 'y_mm': y, 'extra': True} for n, x, y in SPACE_EXTRA_LEDS]
 by_name = {k['name']: k for k in keys}
 assert len(by_name) == 61
+by_name.update({e['name']: e for e in extras})
 seen = set()
 for sw, _, names in GROUPS:
     for s, n in enumerate(names):
@@ -59,12 +64,15 @@ for sw, _, names in GROUPS:
         k['cs_r'], k['cs_g'], k['cs_b'] = 3 * s + 1, 3 * s + 2, 3 * s + 3
         seen.add(n)
 assert seen == set(by_name), set(by_name) - seen
+EXTRA_LABEL = {'SPC_L2': '空格左外', 'SPC_L1': '空格左内', 'SPC_R1': '空格右内', 'SPC_R2': '空格右外'}
 
 # ---------- 位号和坐标 ----------
 order = sorted(keys, key=lambda k: (k['row'], k['x_mm']))
 for i, k in enumerate(order, 1):
     k['idx'] = i
     k['ref_k'] = f'K{i}'; k['ref_d'] = f'DK{i}'; k['ref_led'] = f'LED{i}'
+for i, e in enumerate(sorted(extras, key=lambda e: e['x_mm']), len(order) + 1):
+    e['ref_led'] = f'LED{i}'
 
 out_dir = os.path.join(ROOT, 'hardware', 'placement')
 os.makedirs(out_dir, exist_ok=True)
@@ -82,6 +90,10 @@ with open(os.path.join(out_dir, 'key_cell_placement.csv'), 'w', newline='', enco
                     k['ref_d'], f'{x:.3f}', f'{y - 3.00:.3f}', 0,
                     k['ref_led'], f'{x:.3f}', f'{y - 5.08:.3f}', 2.1,
                     k['sw'], f"CS{k['cs_r']}", f"CS{k['cs_g']}", f"CS{k['cs_b']}"])
+    for e in sorted(extras, key=lambda e: e['x_mm']):
+        w.writerow([e['name'], '', '', '', '', '', '', '', '', '', '', '', '', '', '',
+                    e['ref_led'], f"{e['x_mm']:.3f}", f"{e['y_mm']:.3f}", 2.1,
+                    e['sw'], f"CS{e['cs_r']}", f"CS{e['cs_g']}", f"CS{e['cs_b']}"])
 
 # ---------- 文档表格 ----------
 def md_matrix():
@@ -107,17 +119,18 @@ def md_led():
         for s in range(6):
             if s < len(names):
                 k = by_name[names[s]]
-                cells.append(f"`{names[s]}` {k['ref_led']}")
+                cells.append(f"`{EXTRA_LABEL.get(names[s], names[s])}` {k['ref_led']}")
             else:
                 cells.append('—')
         lines.append(f'| **{sw}** | ' + ' | '.join(cells) + ' |')
     lines.append('')
     lines.append('| 位号 | 键 | 灯中心 (X, Y) | 阳极（1 脚） | R（4 脚） | G（3 脚） | B（2 脚） | QMK 灯位 |')
     lines.append('|---|---|---|---|---|---|---|---|')
-    for k in order:
+    for k in order + sorted(extras, key=lambda e: e['x_mm']):
         n = int(k['sw'][2:])
+        yy = k['y_mm'] if k.get('extra') else k['y_mm'] - 5.08
         q = f"{{0, SW{n}_CS{k['cs_r']}, SW{n}_CS{k['cs_g']}, SW{n}_CS{k['cs_b']}}}"
-        lines.append(f"| {k['ref_led']} | `{k['name']}` | ({k['x_mm']:.3f}, {k['y_mm'] - 5.08:.3f}) | `LED_{k['sw']}` | `LED_CS{k['cs_r']}` | `LED_CS{k['cs_g']}` | `LED_CS{k['cs_b']}` | `{q}` |")
+        lines.append(f"| {k['ref_led']} | `{EXTRA_LABEL.get(k['name'], k['name'])}` | ({k['x_mm']:.3f}, {yy:.3f}) | `LED_{k['sw']}` | `LED_CS{k['cs_r']}` | `LED_CS{k['cs_g']}` | `LED_CS{k['cs_b']}` | `{q}` |")
     return '\n'.join(lines)
 
 def fill(doc, tag, body):

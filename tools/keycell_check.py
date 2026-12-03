@@ -1,4 +1,4 @@
-"""单键封装验证 + 全板机械干涉检查 (GH60 托盘式外壳 + GH60 标准定位板)
+"""单键封装验证 + 全板机械干涉检查 (GH60 托盘式外壳 + ZXLAB Wooting 60HE 定位板（GH60 兼容）)
 
 用法:  python -P tools/keycell_check.py [--flip 键名,键名] [--out 目录]
 
@@ -55,6 +55,14 @@ SIDE_NOTCH_Y = 56.3                                                             
 STAB_KEYS = {'Bksp': 11.938, 'Enter': 11.938, 'LShift': 11.938, 'RShift': 11.938, 'Space': 50.0}
 USB_ORIGIN = (18.05, 2.0)
 STANDOFF_R = 2.5                # 外壳螺柱半径 (常见 GH60 托盘壳约 Ø4.5-5), 螺柱在孔中心       # HRO TYPE-C-31-M-12 封装原点 (背面, 插口朝 -Y)
+
+# 空格键额外的 4 颗灯 (只有灯, 没有座子/二极管), 透过定位板空格下的两条长槽照上来。
+# 定位板: ZXLAB Wooting 60HE 定位板, 槽位按 Wooting 60HE v2 官方 STEP 换算到本板坐标:
+PLATE_SPACE_SLOTS = [box(85.499, 82.901, 118.449, 87.501), box(142.449, 82.901, 175.399, 87.501)]
+SPACE_EXTRA_LEDS = [('SPC_L2', 87.0, 85.2), ('SPC_L1', 109.4, 85.2), ('SPC_R1', 151.5, 85.2), ('SPC_R2', 173.9, 85.2)]
+
+def extra_leds():
+    return [(n, {'led_hole': Point(x, y).buffer(1.05), 'led_pads': rect(3.9, 1.8, x, y)}) for n, x, y in SPACE_EXTRA_LEDS]
 
 def usb_keepout():
     ox, oy = USB_ORIGIN
@@ -133,6 +141,18 @@ def check(keys, placed):
         for pn in BOTTOM_PARTS:
             if not board.buffer(-0.3).contains(g[pn]):
                 conflicts.append(f'{k["name"]:>7}: {pn} 离板边不足 0.3 mm')
+    # 空格额外的灯: 开孔必须完全在定位板槽内, 灯焊盘不能碰任何键的背面元件、外壳禁布
+    allparts = unary_union([g[p] for _, g in placed for p in BOTTOM_PARTS + ['holes']])
+    for n, g in extra_leds():
+        if not any(sl.buffer(-0.2).contains(g['led_hole']) for sl in PLATE_SPACE_SLOTS):
+            conflicts.append(f'{n}: 灯开孔不在定位板空格槽内')
+        if g['led_pads'].union(g['led_hole']).distance(allparts) < CLR:
+            conflicts.append(f'{n}: 灯和键位元件间距不足')
+        for name, shp, side in kos:
+            if side != 'top' and g['led_pads'].distance(shp) < CLR:
+                conflicts.append(f'{n}: 灯焊盘碰到 {name}')
+            if g['led_hole'].distance(shp) < CLR:
+                conflicts.append(f'{n}: 灯开孔碰到 {name}')
     # 相邻键之间
     for i, (ka, ga) in enumerate(placed):
         for kb, gb in placed[i + 1:]:
@@ -174,6 +194,13 @@ def draw(out, placed, kos, nconf):
         for gm in getattr(shp, 'geoms', [shp]):
             xs, ys = gm.exterior.xy
             ax.plot(xs, ys, color={'top': 'magenta', 'bottom': 'red', 'both': 'blue'}[side], lw=0.8)
+    for sl in PLATE_SPACE_SLOTS:
+        xs, ys = sl.exterior.xy
+        ax.plot(xs, ys, color='green', lw=0.8, ls='--')
+    for n, g in extra_leds():
+        for part in ('led_pads', 'led_hole'):
+            xs, ys = g[part].exterior.xy
+            ax.fill(xs, ys, color=STYLE[part][0], alpha=0.9, lw=0)
     ax.set_xlim(-2, W + 2); ax.set_ylim(H + 2, -2); ax.set_aspect('equal')
     ax.set_title(f'全板机械干涉检查（GH60）  蓝=贯穿孔  红=背面禁布  品红=正面禁布   冲突 {nconf} 处')
     fig.tight_layout(); fig.savefig(os.path.join(out, 'board.png'), dpi=110); plt.close(fig)
@@ -187,8 +214,8 @@ def main():
     keys = load_keys()
     placed = place(keys, {x for x in a.flip.split(',') if x})
     conflicts, kos = check(keys, placed)
-    rep = ['外壳: GH60 托盘式 + GH60 标准定位板 (托盘孔 4 个 + 两侧缺口, 螺柱按 Ø5 计)',
-           '朝向: 灯在北 (0, -5.08)、热插拔座在南、二极管 (0, -3.00)'] +           [f'{n}: 座子焊盘切角 {a:.2f} mm² 避让外壳螺柱 (剩余 {r * 100:.0f}%)' for n, a, r in RELIEF] + [
+    rep = ['外壳: GH60 托盘式 + ZXLAB Wooting 60HE 定位板（GH60 兼容） (托盘孔 4 个 + 两侧缺口, 螺柱按 Ø5 计)',
+           '朝向: 灯在北 (0, -5.08)、热插拔座在南、二极管 (0, -3.00)'] +           [f'空格额外灯 {len(SPACE_EXTRA_LEDS)} 颗: ' + ', '.join(f'{n}({x}, {y})' for n, x, y in SPACE_EXTRA_LEDS)] +           [f'{n}: 座子焊盘切角 {a:.2f} mm² 避让外壳螺柱 (剩余 {r * 100:.0f}%)' for n, a, r in RELIEF] + [
            f'全板检查: {len(keys)} 个键, {len(conflicts)} 处冲突'] + ['  ' + c for c in conflicts]
     txt = '\n'.join(rep)
     open(os.path.join(a.out, 'report.txt'), 'w', encoding='utf-8').write(txt + '\n')
