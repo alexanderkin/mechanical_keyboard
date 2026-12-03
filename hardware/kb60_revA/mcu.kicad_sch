@@ -1,0 +1,14 @@
+(kicad_sch
+	(version 20260306)
+	(generator "eeschema")
+	(generator_version "10.0")
+	(uuid "00acbb27-e5aa-4dde-84d7-898c1bec7b19")
+	(paper "A4")
+	(title_block
+		(title "kb60")
+		(date "2026-12-03")
+		(rev "A")
+		(company "alexanderkin")
+	)
+	(lib_symbols)
+)

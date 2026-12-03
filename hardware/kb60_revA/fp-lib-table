@@ -1,0 +1,4 @@
+(fp_lib_table
+	(version 7)
+	(lib (name "kb60") (type "KiCad") (uri "${KIPRJMOD}/lib/kb60.pretty") (options "") (descr ""))
+)
