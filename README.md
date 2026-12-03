@@ -12,7 +12,7 @@ docs/datasheets/  本设计所用器件的数据手册（reference/ 为评估过
 tools/       辅助脚本：单键 / 全板机械检查、摆放坐标生成、背面空余区域分析、KiCad PCB 数据提取
 hardware/placement/  61 键的座子、二极管、灯的摆放坐标（脚本生成）
 hardware/    KiCad 工程（原理图、PCB、封装库，作者绘制）
-mechanical/  机械数据（GH60 键位坐标）、单键 / 全板检查结果图
+mechanical/  机械数据（GH60 键位坐标、定位板开孔）、单键 / 全板检查结果图、3D 示意渲染（render/，`tools/render3d.py` 生成）
 firmware/    QMK 键盘定义 & 自研固件
 production/  Gerber、BOM、坐标文件（按版本存放）
 ```
