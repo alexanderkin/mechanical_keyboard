@@ -196,52 +196,6 @@
 		)
 	)
 	(sheet
-		(at 215.9 88.9)
-		(size 38.1 38.1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(stroke
-			(width 0.1524)
-			(type solid)
-		)
-		(fill
-			(color 0 0 0 0)
-		)
-		(uuid "6c42683e-589a-4898-aebe-b5ebb8bc6038")
-		(property "Sheetname" "memory"
-			(at 215.9 88.1884 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left bottom)
-			)
-		)
-		(property "Sheetfile" "memory.kicad_sch"
-			(at 215.9 127.5846 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left top)
-			)
-		)
-		(instances
-			(project "kb60_revA"
-				(path "/2545e7a0-493d-4ed0-8295-aa8f04e37ad6"
-					(page "7")
-				)
-			)
-		)
-	)
-	(sheet
 		(at 38.1 25.4)
 		(size 38.1 38.1)
 		(exclude_from_sim no)

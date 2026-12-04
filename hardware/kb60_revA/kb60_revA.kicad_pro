@@ -633,6 +633,24 @@
           "label": "LCSC",
           "name": "LCSC",
           "show": false
+        },
+        {
+          "group_by": false,
+          "label": "LCSC Part",
+          "name": "LCSC Part",
+          "show": false
+        },
+        {
+          "group_by": false,
+          "label": "MPN",
+          "name": "MPN",
+          "show": false
+        },
+        {
+          "group_by": false,
+          "label": "Manufacturer",
+          "name": "Manufacturer",
+          "show": false
         }
       ],
       "filter_string": "",
@@ -689,7 +707,7 @@
         "uuid": "2545e7a0-493d-4ed0-8295-aa8f04e37ad6"
       }
     ],
-    "used_designators": "#PWR1-10,C1-4,C7,D1-2,R1,R4-5,TP1-4,U1-2,USBC1",
+    "used_designators": "#PWR1-53,C1-4,C7-8,C13,C15-18,C30-33,D1-2,J2-3,L1,R1,R4-6,R9,R20-29,SW1-2,TP1-7,U1-2,U5-9,USBC1,X1",
     "variants": []
   },
   "sheets": [
@@ -716,10 +734,6 @@
     [
       "407f4768-0044-4d3d-98bd-289ef381ef1e",
       "key_matrix"
-    ],
-    [
-      "6c42683e-589a-4898-aebe-b5ebb8bc6038",
-      "memory"
     ]
   ],
   "text_variables": {},
