@@ -707,33 +707,13 @@
         "uuid": "2545e7a0-493d-4ed0-8295-aa8f04e37ad6"
       }
     ],
-    "used_designators": "#PWR1-53,C1-4,C7-8,C13,C15-18,C30-33,D1-2,J2-3,L1,R1,R4-6,R9,R20-29,SW1-2,TP1-7,U1-2,U5-9,USBC1,X1",
+    "used_designators": "#PWR1-53,C1-8,C10-18,C30-33,D1-2,F1,FB1,J1-3,JX1,L1,R1-9,R20-29,SW1-2,TP1-7,U1-9,USBC1,X1,Y1",
     "variants": []
   },
   "sheets": [
     [
       "2545e7a0-493d-4ed0-8295-aa8f04e37ad6",
       "kb60_revA"
-    ],
-    [
-      "d0dc397a-8da9-44c3-a04f-64c3f78a0848",
-      "usb_power"
-    ],
-    [
-      "0caadead-6f00-4c9b-9a57-22682fd93e53",
-      "mcu"
-    ],
-    [
-      "3c20f2c9-62c5-442e-a23e-d5c1d1419c62",
-      "led_drv"
-    ],
-    [
-      "35031fd4-8475-4010-90ef-77698f8b6fa9",
-      "led_array"
-    ],
-    [
-      "407f4768-0044-4d3d-98bd-289ef381ef1e",
-      "key_matrix"
     ]
   ],
   "text_variables": {},
