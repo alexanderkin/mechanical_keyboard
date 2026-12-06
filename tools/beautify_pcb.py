@@ -946,7 +946,7 @@ def net_pad_connectivity(idx, net, net_pads, strict_graph=False):
     for pi, p in enumerate(net_pads):
         for si, (_, lyr, x1, y1, x2, y2, w) in enumerate(seg_data):
             if (lyr == L_BCU and p["has_bcu"]) or (lyr == L_IN1 and p["has_in1"]):
-                tol_p = 0.03 if strict_graph else (w * 0.5 + 0.01)
+                tol_p = 0.01 if strict_graph else max(0.0, w * 0.5 - 0.01)
                 if seg_pad_dist(x1, y1, x2, y2, p) <= tol_p:
                     union(pi, np_ + si)
 
