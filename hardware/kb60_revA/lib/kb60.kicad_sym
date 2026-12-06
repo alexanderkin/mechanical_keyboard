@@ -1741,7 +1741,7 @@
 					)
 				)
 			)
-			(pin input line
+			(pin bidirectional line
 				(at -2.54 -12.7 0)
 				(length 2.54)
 				(name "PC13"
@@ -1759,7 +1759,7 @@
 					)
 				)
 			)
-			(pin input line
+			(pin bidirectional line
 				(at -2.54 -15.24 0)
 				(length 2.54)
 				(name "PC14/LEXT_IN"
@@ -1777,7 +1777,7 @@
 					)
 				)
 			)
-			(pin input line
+			(pin bidirectional line
 				(at -2.54 -17.78 0)
 				(length 2.54)
 				(name "PC15/LEXT_OUT"
@@ -1795,7 +1795,7 @@
 					)
 				)
 			)
-			(pin input line
+			(pin bidirectional line
 				(at -2.54 -20.32 0)
 				(length 2.54)
 				(name "PF0/HEXT_IN"
@@ -1813,7 +1813,7 @@
 					)
 				)
 			)
-			(pin input line
+			(pin bidirectional line
 				(at -2.54 -22.86 0)
 				(length 2.54)
 				(name "PF1/HEXT_OUT"
@@ -1831,7 +1831,7 @@
 					)
 				)
 			)
-			(pin input line
+			(pin bidirectional line
 				(at -2.54 -25.4 0)
 				(length 2.54)
 				(name "PF2/NRST"
@@ -1849,7 +1849,7 @@
 					)
 				)
 			)
-			(pin input line
+			(pin bidirectional line
 				(at -2.54 -27.94 0)
 				(length 2.54)
 				(name "PC0"
@@ -1867,7 +1867,7 @@
 					)
 				)
 			)
-			(pin input line
+			(pin bidirectional line
 				(at -2.54 -30.48 0)
 				(length 2.54)
 				(name "PC1"
@@ -1885,7 +1885,7 @@
 					)
 				)
 			)
-			(pin input line
+			(pin bidirectional line
 				(at -2.54 -33.02 0)
 				(length 2.54)
 				(name "PC2"
@@ -1903,7 +1903,7 @@
 					)
 				)
 			)
-			(pin input line
+			(pin bidirectional line
 				(at -2.54 -35.56 0)
 				(length 2.54)
 				(name "PC3"
@@ -1957,7 +1957,7 @@
 					)
 				)
 			)
-			(pin input line
+			(pin bidirectional line
 				(at -2.54 -43.18 0)
 				(length 2.54)
 				(name "PA0"
@@ -1975,7 +1975,7 @@
 					)
 				)
 			)
-			(pin input line
+			(pin bidirectional line
 				(at -2.54 -45.72 0)
 				(length 2.54)
 				(name "PA1"
@@ -1993,7 +1993,7 @@
 					)
 				)
 			)
-			(pin input line
+			(pin bidirectional line
 				(at -2.54 -48.26 0)
 				(length 2.54)
 				(name "PA2"
@@ -2011,7 +2011,7 @@
 					)
 				)
 			)
-			(pin input line
+			(pin bidirectional line
 				(at 10.16 -60.96 90)
 				(length 2.54)
 				(name "PA3"
@@ -2029,7 +2029,7 @@
 					)
 				)
 			)
-			(pin input line
+			(pin bidirectional line
 				(at 12.7 -60.96 90)
 				(length 2.54)
 				(name "PF4"
@@ -2047,7 +2047,7 @@
 					)
 				)
 			)
-			(pin input line
+			(pin bidirectional line
 				(at 15.24 -60.96 90)
 				(length 2.54)
 				(name "PF5"
@@ -2065,7 +2065,7 @@
 					)
 				)
 			)
-			(pin input line
+			(pin bidirectional line
 				(at 17.78 -60.96 90)
 				(length 2.54)
 				(name "PA4"
@@ -2083,7 +2083,7 @@
 					)
 				)
 			)
-			(pin input line
+			(pin bidirectional line
 				(at 20.32 -60.96 90)
 				(length 2.54)
 				(name "PA5"
@@ -2101,7 +2101,7 @@
 					)
 				)
 			)
-			(pin input line
+			(pin bidirectional line
 				(at 22.86 -60.96 90)
 				(length 2.54)
 				(name "PA6"
@@ -2119,7 +2119,7 @@
 					)
 				)
 			)
-			(pin input line
+			(pin bidirectional line
 				(at 25.4 -60.96 90)
 				(length 2.54)
 				(name "PA7"
@@ -2137,7 +2137,7 @@
 					)
 				)
 			)
-			(pin input line
+			(pin bidirectional line
 				(at 27.94 -60.96 90)
 				(length 2.54)
 				(name "PC4"
@@ -2155,7 +2155,7 @@
 					)
 				)
 			)
-			(pin input line
+			(pin bidirectional line
 				(at 30.48 -60.96 90)
 				(length 2.54)
 				(name "PC5"
@@ -2173,7 +2173,7 @@
 					)
 				)
 			)
-			(pin input line
+			(pin bidirectional line
 				(at 33.02 -60.96 90)
 				(length 2.54)
 				(name "PB0"
@@ -2191,7 +2191,7 @@
 					)
 				)
 			)
-			(pin input line
+			(pin bidirectional line
 				(at 35.56 -60.96 90)
 				(length 2.54)
 				(name "PB1"
@@ -2209,7 +2209,7 @@
 					)
 				)
 			)
-			(pin input line
+			(pin bidirectional line
 				(at 38.1 -60.96 90)
 				(length 2.54)
 				(name "PB2"
@@ -2227,7 +2227,7 @@
 					)
 				)
 			)
-			(pin input line
+			(pin bidirectional line
 				(at 40.64 -60.96 90)
 				(length 2.54)
 				(name "PB10"
@@ -2245,7 +2245,7 @@
 					)
 				)
 			)
-			(pin input line
+			(pin bidirectional line
 				(at 43.18 -60.96 90)
 				(length 2.54)
 				(name "PB12"
@@ -2281,7 +2281,7 @@
 					)
 				)
 			)
-			(pin input line
+			(pin bidirectional line
 				(at 48.26 -60.96 90)
 				(length 2.54)
 				(name "PB13"
@@ -2317,7 +2317,7 @@
 					)
 				)
 			)
-			(pin input line
+			(pin bidirectional line
 				(at 60.96 -45.72 180)
 				(length 2.54)
 				(name "OTGHS1_D-"
@@ -2335,7 +2335,7 @@
 					)
 				)
 			)
-			(pin input line
+			(pin bidirectional line
 				(at 60.96 -43.18 180)
 				(length 2.54)
 				(name "OTGHS1_D+"
@@ -2371,7 +2371,7 @@
 					)
 				)
 			)
-			(pin input line
+			(pin bidirectional line
 				(at 60.96 -38.1 180)
 				(length 2.54)
 				(name "PC6"
@@ -2389,7 +2389,7 @@
 					)
 				)
 			)
-			(pin input line
+			(pin bidirectional line
 				(at 60.96 -35.56 180)
 				(length 2.54)
 				(name "PC7"
@@ -2407,7 +2407,7 @@
 					)
 				)
 			)
-			(pin input line
+			(pin bidirectional line
 				(at 60.96 -33.02 180)
 				(length 2.54)
 				(name "PC8"
@@ -2425,7 +2425,7 @@
 					)
 				)
 			)
-			(pin input line
+			(pin bidirectional line
 				(at 60.96 -30.48 180)
 				(length 2.54)
 				(name "PC9"
@@ -2443,7 +2443,7 @@
 					)
 				)
 			)
-			(pin input line
+			(pin bidirectional line
 				(at 60.96 -27.94 180)
 				(length 2.54)
 				(name "PA8"
@@ -2461,7 +2461,7 @@
 					)
 				)
 			)
-			(pin input line
+			(pin bidirectional line
 				(at 60.96 -25.4 180)
 				(length 2.54)
 				(name "PA9"
@@ -2479,7 +2479,7 @@
 					)
 				)
 			)
-			(pin input line
+			(pin bidirectional line
 				(at 60.96 -22.86 180)
 				(length 2.54)
 				(name "PA10"
@@ -2497,7 +2497,7 @@
 					)
 				)
 			)
-			(pin input line
+			(pin bidirectional line
 				(at 60.96 -20.32 180)
 				(length 2.54)
 				(name "PA11"
@@ -2515,7 +2515,7 @@
 					)
 				)
 			)
-			(pin input line
+			(pin bidirectional line
 				(at 60.96 -17.78 180)
 				(length 2.54)
 				(name "PA12"
@@ -2533,7 +2533,7 @@
 					)
 				)
 			)
-			(pin input line
+			(pin bidirectional line
 				(at 60.96 -15.24 180)
 				(length 2.54)
 				(name "PA13"
@@ -2551,7 +2551,7 @@
 					)
 				)
 			)
-			(pin input line
+			(pin bidirectional line
 				(at 60.96 -12.7 180)
 				(length 2.54)
 				(name "PF6"
@@ -2569,7 +2569,7 @@
 					)
 				)
 			)
-			(pin input line
+			(pin bidirectional line
 				(at 60.96 -10.16 180)
 				(length 2.54)
 				(name "PF7"
@@ -2587,7 +2587,7 @@
 					)
 				)
 			)
-			(pin input line
+			(pin bidirectional line
 				(at 48.26 2.54 270)
 				(length 2.54)
 				(name "PA14"
@@ -2605,7 +2605,7 @@
 					)
 				)
 			)
-			(pin input line
+			(pin bidirectional line
 				(at 45.72 2.54 270)
 				(length 2.54)
 				(name "PA15"
@@ -2623,7 +2623,7 @@
 					)
 				)
 			)
-			(pin input line
+			(pin bidirectional line
 				(at 43.18 2.54 270)
 				(length 2.54)
 				(name "PC10"
@@ -2641,7 +2641,7 @@
 					)
 				)
 			)
-			(pin input line
+			(pin bidirectional line
 				(at 40.64 2.54 270)
 				(length 2.54)
 				(name "PC11"
@@ -2659,7 +2659,7 @@
 					)
 				)
 			)
-			(pin input line
+			(pin bidirectional line
 				(at 38.1 2.54 270)
 				(length 2.54)
 				(name "PC12"
@@ -2677,7 +2677,7 @@
 					)
 				)
 			)
-			(pin input line
+			(pin bidirectional line
 				(at 35.56 2.54 270)
 				(length 2.54)
 				(name "PD2"
@@ -2695,7 +2695,7 @@
 					)
 				)
 			)
-			(pin input line
+			(pin bidirectional line
 				(at 33.02 2.54 270)
 				(length 2.54)
 				(name "PB3"
@@ -2713,7 +2713,7 @@
 					)
 				)
 			)
-			(pin input line
+			(pin bidirectional line
 				(at 30.48 2.54 270)
 				(length 2.54)
 				(name "PB4"
@@ -2731,7 +2731,7 @@
 					)
 				)
 			)
-			(pin input line
+			(pin bidirectional line
 				(at 27.94 2.54 270)
 				(length 2.54)
 				(name "PB5"
@@ -2749,7 +2749,7 @@
 					)
 				)
 			)
-			(pin input line
+			(pin bidirectional line
 				(at 25.4 2.54 270)
 				(length 2.54)
 				(name "PB6"
@@ -2767,7 +2767,7 @@
 					)
 				)
 			)
-			(pin input line
+			(pin bidirectional line
 				(at 22.86 2.54 270)
 				(length 2.54)
 				(name "PB7"
@@ -2785,7 +2785,7 @@
 					)
 				)
 			)
-			(pin input line
+			(pin bidirectional line
 				(at 20.32 2.54 270)
 				(length 2.54)
 				(name "BOOT0/PF11"
@@ -2803,7 +2803,7 @@
 					)
 				)
 			)
-			(pin input line
+			(pin bidirectional line
 				(at 17.78 2.54 270)
 				(length 2.54)
 				(name "PB8"
@@ -2821,7 +2821,7 @@
 					)
 				)
 			)
-			(pin input line
+			(pin bidirectional line
 				(at 15.24 2.54 270)
 				(length 2.54)
 				(name "PB9"
@@ -4023,7 +4023,7 @@
 				)
 			)
 		)
-		(property "Footprint" "kb60:SMD_KEYBOARD-SW"
+		(property "Footprint" "Switch_Keyboard_Hotswap_Kailh:SW_Hotswap_Kailh_MX_1.00u"
 			(at 0 -8.89 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4162,25 +4162,7 @@
 					(type none)
 				)
 			)
-			(pin input line
-				(at -6.35 -1.27 0)
-				(length 2.54)
-				(name "1"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-				(number "1"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-			)
-			(pin input line
+			(pin bidirectional line
 				(at 6.35 -1.27 180)
 				(length 2.54)
 				(name "2"
@@ -4191,6 +4173,26 @@
 					)
 				)
 				(number "2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(symbol "CPG151101S11-16_C41430893_1_1"
+			(pin bidirectional line
+				(at -6.35 -1.27 0)
+				(length 2.54)
+				(name "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -5544,24 +5546,6 @@
 				)
 			)
 			(pin unspecified line
-				(at -6.35 11.43 0)
-				(length 2.54)
-				(name "VBUS"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-				(number "A4B9"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-			)
-			(pin unspecified line
 				(at -6.35 6.35 0)
 				(length 2.54)
 				(name "CC1"
@@ -5579,7 +5563,7 @@
 					)
 				)
 			)
-			(pin unspecified line
+			(pin bidirectional line
 				(at -6.35 1.27 0)
 				(length 2.54)
 				(name "DP1"
@@ -5597,7 +5581,7 @@
 					)
 				)
 			)
-			(pin unspecified line
+			(pin bidirectional line
 				(at -6.35 -1.27 0)
 				(length 2.54)
 				(name "DN1"
@@ -5652,24 +5636,6 @@
 				)
 			)
 			(pin unspecified line
-				(at -6.35 -11.43 0)
-				(length 2.54)
-				(name "VBUS"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-				(number "B4A9"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-			)
-			(pin unspecified line
 				(at -6.35 -8.89 0)
 				(length 2.54)
 				(name "CC2"
@@ -5687,7 +5653,7 @@
 					)
 				)
 			)
-			(pin unspecified line
+			(pin bidirectional line
 				(at -6.35 -3.81 0)
 				(length 2.54)
 				(name "DP2"
@@ -5705,7 +5671,7 @@
 					)
 				)
 			)
-			(pin unspecified line
+			(pin bidirectional line
 				(at -6.35 3.81 0)
 				(length 2.54)
 				(name "DN2"
@@ -5734,6 +5700,44 @@
 					)
 				)
 				(number "B8"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(symbol "TYPE-C-31-M-12_1_1"
+			(pin unspecified line
+				(at -6.35 11.43 0)
+				(length 2.54)
+				(name "VBUS"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "A4B9"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin unspecified line
+				(at -6.35 -11.43 0)
+				(length 2.54)
+				(name "VBUS"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "B4A9"
 					(effects
 						(font
 							(size 1.27 1.27)
