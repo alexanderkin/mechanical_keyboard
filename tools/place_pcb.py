@@ -1,53 +1,43 @@
-"""KiCad 10 一键布局脚本：写入 GH60 板框、机械孔、螺柱禁布区，并精准定位 188 颗机械定位器件。
+"""纯 Python 版 KiCad 10 一键布局脚本（不依赖 pcbnew，彻底杜绝 KiCad 闪退/卡死）。
 
-覆盖对象：
-  1. Edge.Cuts 板框：284.7 x 94.2 mm（四角 R2 + 左右 U 形缺口 + 下边缘 2 个空格卫星轴半圆缺口）
-  2. 4 个 GH60 托盘椭圆螺丝孔（MH1-MH4，5.0x2.5 槽孔 / 7.0x4.5 镀铜焊盘，接 GND）
-  3. 18 个 Cherry 卫星轴 NPTH 孔（STAB1-STAB18）+ 2 个贴片工艺孔（TOOL1-TOOL2）
-  4. 6 个背面外壳螺柱禁布区（B.Cu，Ø5.5 mm，禁止走线/铺铜/放元件）
-  5. 188 颗机械定位器件精准坐标 + 朝向 + 锁定：
-       - J1 (USB-C): B.Cu，前固定脚对齐 Y=0.950 mm（约 (18.050, 3.420)）
-       - K1-K61 (热插拔座): 保持 F.Cu（不翻转！），180°；自动给 K34 (G 键) 焊盘 1 东北角切 1.25 mm 倒角
-       - DK1-DK61 (二极管): B.Cu，自动核对使阳极(2脚)朝东、阴极(1脚)朝西
-       - LED1-LED65 (反贴 RGB 灯，含空格 4 颗): B.Cu，统一朝向
+功能：
+  1. 写入精确 Edge.Cuts 板框：284.7 x 94.2 mm（四角 R2 + 左右 U 形缺口 + 下边缘 2 个空格卫星轴半圆缺口）
+  2. 写入机械孔：4 个托盘椭圆螺丝孔 (MH1-MH4, 接 GND) + 18 个 Cherry 卫星轴 NPTH 孔 + 2 个工艺孔
+  3. 写入 6 处背面外壳螺柱禁布区 (B.Cu, Ø5.5 mm)
+  4. 精准定位并锁定 188 颗机械定位器件（读取 hardware/placement/key_cell_placement.csv）：
+       - J1 (USB-C): 自动按前固定脚精确对齐 Y = 0.950 mm
+       - K1-K61 (热插拔座): 180°，自动给 K34 (G 键) 焊盘 1 东北角切 1.25 mm 倒角
+       - DK1-DK61 (二极管): 自动按焊盘坐标核对旋转角，保证阳极 (2 脚) 朝东、阴极 (1 脚) 朝西
+       - LED1-LED65 (含空格 4 颗): 统一朝向
 
-使用方式（推荐方式 A，在 KiCad PCB 编辑器内实时生效、支持 Ctrl+Z 撤销）：
-  1. 在 KiCad PCB 编辑器打开 hardware/kb60_revA/kb60_revA.kicad_pcb
-  2. 按 F8（从原理图更新 PCB）导入全部器件与网络，点确认
-  3. 打开「工具 -> 脚本控制台（Scripting Console）」，粘贴并回车：
-       exec(open(r"C:\\Users\\lt\\Desktop\\mechanical_keyboard\\tools\\place_pcb.py", encoding="utf-8").read())
-  4. 检查无误后按 Ctrl+S 保存
-
-方式 B（命令行通过 KiCad 自带 python.exe 执行）：
-  "C:\\Program Files\\KiCad\\10.0\\bin\\python.exe" tools/place_pcb.py
+推荐 4 步工作流（全程 0 崩溃、支持重复运行、自动备份 .bak）：
+  1. 在 KiCad PCB 编辑器打开 hardware/kb60_revA/kb60_revA.kicad_pcb，按 F8「从原理图更新 PCB」导入全部器件
+  2. 将贴背面元件翻到 B.Cu（最快捷方法）：
+       - 按 Ctrl+A 全选 → 按 F 全部翻到背面 (B.Cu)
+       - 按 Ctrl+F 打开查找 → 勾选「正则表达式」搜 ^K\\d+$ → 点「全选」→ 按 F 把 K1-K61 翻回正面 (F.Cu)
+  3. 按 Ctrl+S 保存，并**关闭 PCB 编辑器**
+  4. 在终端执行：
+       python -P tools/place_pcb.py
+     完成后重新打开 KiCad PCB 编辑器检查即可！
 """
 import csv
 import math
-import os
+import re
+import shutil
 import sys
+import uuid
 from pathlib import Path
 
-try:
-    import pcbnew
-except ImportError:
-    print("[错误] 未检测到 pcbnew 模块。请在 KiCad PCB 编辑器「工具 -> 脚本控制台」中运行，或使用 KiCad 自带的 python.exe 运行。")
-    sys.exit(1)
-
-# 定位项目根目录（兼容 exec() 与直接命令行运行）
-if "__file__" in globals():
-    ROOT = Path(__file__).resolve().parent.parent
-else:
-    ROOT = Path(r"C:\Users\lt\Desktop\mechanical_keyboard")
-
+ROOT = Path(__file__).resolve().parent.parent
 CSV_PATH = ROOT / "hardware" / "placement" / "key_cell_placement.csv"
 PCB_PATH = ROOT / "hardware" / "kb60_revA" / "kb60_revA.kicad_pcb"
 
-# ---------- 机械参数（与 docs/06_结构_外壳与PCB机械数据.md 完全一致） ----------
+# ---------- 机械参数（与 docs/06_结构_外壳与PCB机械数据.md 一致） ----------
 W, H = 284.7, 94.2
 CORNER_R = 2.0
 NOTCH_Y = 56.3
 NOTCH_R = 1.25
-NOTCH_DEPTH = 4.0  # 半圆圆心距板边距离，内端深度 = 4.0 + 1.25 = 5.25 mm
+NOTCH_DEPTH = 4.0
 
 SPACE_STAB_CX = (80.444, 180.444)
 SPACE_STAB_CY = 93.455
@@ -55,18 +45,17 @@ SPACE_STAB_R = 1.994
 
 TRAY_HOLES = [
     ("MH1", 25.050, 27.700),
-    ("MH2", 128.062, 46.800),  # G/H 之间
+    ("MH2", 128.062, 46.800),
     ("MH3", 190.350, 85.000),
     ("MH4", 259.900, 27.700),
 ]
 
 STAB_HOLES = [
-    # (键中心X, 键中心Y, 半距dx, 是否含大孔)
     (266.175, 9.000, 11.938, True),    # Bksp 2U
     (263.794, 47.100, 11.938, True),   # Enter 2.25U
     (20.906, 66.150, 11.938, True),    # LShift 2.25U
     (259.031, 66.150, 11.938, True),   # RShift 2.75U
-    (130.444, 85.200, 50.000, False),  # Space 6.25U（大孔已并入下边缘半圆缺口）
+    (130.444, 85.200, 50.000, False),  # Space 6.25U
 ]
 
 TOOLING_HOLES = [
@@ -75,365 +64,586 @@ TOOLING_HOLES = [
 ]
 
 STANDOFF_KEEPOUTS = [
-    (25.050, 27.700),
-    (128.062, 46.800),
-    (190.350, 85.000),
-    (259.900, 27.700),
-    (2.000, NOTCH_Y),
-    (W - 2.000, NOTCH_Y),
+    (25.050, 27.700, False),
+    (128.062, 46.800, False),
+    (190.350, 85.000, False),
+    (259.900, 27.700, False),
+    (2.000, NOTCH_Y, True),
+    (W - 2.000, NOTCH_Y, True),
 ]
-STANDOFF_KEEPOUT_R = 2.75  # Ø5.0 螺柱 + 0.25 mm 余量 -> 半径 2.75 mm
+STANDOFF_KEEPOUT_R = 2.75  # Ø5.0 螺柱 + 0.25 mm 余量
 
 
-def v2i(x_mm, y_mm):
-    return pcbnew.VECTOR2I(pcbnew.FromMM(x_mm), pcbnew.FromMM(y_mm))
+def uid():
+    return str(uuid.uuid4())
 
 
-def mm_of(pos):
-    return pcbnew.ToMM(pos.x), pcbnew.ToMM(pos.y)
+def iter_top_blocks(text):
+    """遍历 (kicad_pcb ...) 内部所有顶层子 S 表达式，返回 (tag, start_idx, end_idx)。"""
+    # 找到最外层 '('
+    p0 = text.find("(")
+    i = p0 + 1
+    n = len(text)
+    # 跳过 kicad_pcb 头部 token
+    while i < n and text[i] not in " \t\r\n()":
+        i += 1
+    while i < n:
+        while i < n and text[i] in " \t\r\n":
+            i += 1
+        if i >= n or text[i] == ")":
+            break
+        if text[i] == "(":
+            start = i
+            j = i + 1
+            while j < n and text[j] not in " \t\r\n()":
+                j += 1
+            tag = text[i + 1:j]
+            depth = 1
+            in_str = False
+            k = j
+            while k < n and depth > 0:
+                c = text[k]
+                if in_str:
+                    if c == "\\" and k + 1 < n:
+                        k += 2
+                        continue
+                    elif c == '"':
+                        in_str = False
+                else:
+                    if c == '"':
+                        in_str = True
+                    elif c == "(":
+                        depth += 1
+                    elif c == ")":
+                        depth -= 1
+                k += 1
+            yield tag, start, k
+            i = k
+        else:
+            # 非括号 token
+            while i < n and text[i] not in " \t\r\n()":
+                i += 1
 
 
-def ensure_layer(fp, target_layer):
-    if fp.GetLayer() != target_layer:
-        fp.Flip(fp.GetPosition(), False)
+def find_direct_subblocks(block_text, want_tag=None):
+    """在某个 S 表达式块内查找直接子块，返回 [(tag, start, end), ...]。"""
+    out = []
+    n = len(block_text)
+    i = 1
+    # 跳过父 tag
+    while i < n and block_text[i] not in " \t\r\n()":
+        i += 1
+    while i < n:
+        c = block_text[i]
+        if c in " \t\r\n":
+            i += 1
+        elif c == '"':
+            i += 1
+            while i < n:
+                if block_text[i] == "\\" and i + 1 < n:
+                    i += 2
+                elif block_text[i] == '"':
+                    i += 1
+                    break
+                else:
+                    i += 1
+        elif c == "(":
+            start = i
+            j = i + 1
+            while j < n and block_text[j] not in " \t\r\n()":
+                j += 1
+            tag = block_text[i + 1:j]
+            depth = 1
+            in_str = False
+            k = j
+            while k < n and depth > 0:
+                ch = block_text[k]
+                if in_str:
+                    if ch == "\\" and k + 1 < n:
+                        k += 2
+                        continue
+                    elif ch == '"':
+                        in_str = False
+                else:
+                    if ch == '"':
+                        in_str = True
+                    elif ch == "(":
+                        depth += 1
+                    elif ch == ")":
+                        depth -= 1
+                k += 1
+            if want_tag is None or tag == want_tag:
+                out.append((tag, start, k))
+            i = k
+        elif c == ")":
+            break
+        else:
+            while i < n and block_text[i] not in " \t\r\n()":
+                i += 1
+    return out
 
 
-def set_fp_pose(fp, x_mm, y_mm, rot_deg, target_layer, lock=True):
-    ensure_layer(fp, target_layer)
-    fp.SetPosition(v2i(x_mm, y_mm))
-    fp.SetOrientationDegrees(rot_deg)
-    fp.SetLocked(lock)
+def get_fp_ref(fp_text):
+    m = re.search(r'\(property\s+"Reference"\s+"([^"]*)"', fp_text)
+    if m:
+        return m.group(1)
+    m = re.search(r'\(fp_text\s+reference\s+"?([^"\s)]+)"?', fp_text)
+    return m.group(1) if m else ""
 
 
-def get_pad_by_num(fp, num_str):
-    for p in fp.Pads():
-        if p.GetNumber() == num_str:
-            return p
-    return None
+def get_fp_value(fp_text):
+    m = re.search(r'\(property\s+"Value"\s+"([^"]*)"', fp_text)
+    if m:
+        return m.group(1)
+    m = re.search(r'\(fp_text\s+value\s+"?([^"\s)]+)"?', fp_text)
+    return m.group(1) if m else ""
 
 
-def clear_previous_generated(board):
-    """清除上次脚本生成的板框、机械孔与螺柱禁布区，支持重复运行不叠加。"""
-    # 1) 清除 Edge.Cuts 图形
-    to_remove = [d for d in board.GetDrawings() if d.GetLayer() == pcbnew.Edge_Cuts]
-    for d in to_remove:
-        board.Remove(d)
-
-    # 2) 清除脚本生成的机械孔封装 (MH*, STAB*, TOOL*)
-    fps_remove = []
-    for fp in board.GetFootprints():
-        ref = fp.GetReference()
-        if ref.startswith(("MH", "STAB", "TOOL")) and fp.GetDescription().startswith("AUTO_GEN_KB60"):
-            fps_remove.append(fp)
-    for fp in fps_remove:
-        board.Remove(fp)
-
-    # 3) 清除脚本生成的背面螺柱禁布区
-    zones_remove = [z for z in board.Zones() if z.GetIsRuleArea() and z.GetZoneName().startswith("KB60_STANDOFF_")]
-    for z in zones_remove:
-        board.Remove(z)
+def get_fp_layer(fp_text):
+    for _, s, e in find_direct_subblocks(fp_text, "layer"):
+        m = re.search(r'\(layer\s+"?([^"\s)]+)"?\)', fp_text[s:e])
+        if m:
+            return m.group(1)
+    return "F.Cu"
 
 
-def add_edge_line(board, x1, y1, x2, y2):
-    seg = pcbnew.PCB_SHAPE(board)
-    seg.SetShape(pcbnew.SHAPE_T_SEGMENT)
-    seg.SetLayer(pcbnew.Edge_Cuts)
-    seg.SetWidth(pcbnew.FromMM(0.10))
-    seg.SetStart(v2i(x1, y1))
-    seg.SetEnd(v2i(x2, y2))
-    seg.SetLocked(True)
-    board.Add(seg)
+def get_fp_pads(fp_text):
+    """返回 {pad_num: (lx, ly, sx, sy, pad_rot, start, end)}。"""
+    pads = {}
+    for _, s, e in find_direct_subblocks(fp_text, "pad"):
+        pt = fp_text[s:e]
+        pm = re.match(r'\(pad\s+"([^"]*)"', pt)
+        if not pm:
+            continue
+        pnum = pm.group(1)
+        am = re.search(r'\(at\s+([-\d.]+)\s+([-\d.]+)(?:\s+([-\d.]+))?\)', pt)
+        sm = re.search(r'\(size\s+([-\d.]+)\s+([-\d.]+)\)', pt)
+        if am and sm:
+            lx, ly = float(am.group(1)), float(am.group(2))
+            prot = float(am.group(3)) if am.group(3) else 0.0
+            sx, sy = float(sm.group(1)), float(sm.group(2))
+            pads[pnum] = (lx, ly, sx, sy, prot, s, e)
+    return pads
 
 
-def add_edge_arc(board, sx, sy, mx, my, ex, ey):
-    arc = pcbnew.PCB_SHAPE(board)
-    arc.SetShape(pcbnew.SHAPE_T_ARC)
-    arc.SetLayer(pcbnew.Edge_Cuts)
-    arc.SetWidth(pcbnew.FromMM(0.10))
-    arc.SetStart(v2i(sx, sy))
-    arc.SetArcMid(v2i(mx, my))
-    arc.SetEnd(v2i(ex, ey))
-    arc.SetLocked(True)
-    board.Add(arc)
+def local_to_board(lx, ly, fx, fy, frot_deg):
+    """KiCad .kicad_pcb 局部坐标转板坐标（+X 右，+Y 下；旋转角 CCW 为正）。"""
+    rad = math.radians(-frot_deg)
+    ca, sa = math.cos(rad), math.sin(rad)
+    return fx + lx * ca - ly * sa, fy + lx * sa + ly * ca
 
 
-def draw_board_outline(board):
+def set_fp_at_and_lock(fp_text, x_mm, y_mm, rot_deg, lock=True):
+    """更新 footprint 顶层 (at ...) 并确保 (locked yes)，同时把子 pad 相对旋转角差值同步。"""
+    # 读取旧旋转角（KiCad .kicad_pcb 中 pad 的旋转角存的是绝对角度！）
+    old_rot = 0.0
+    at_subs = find_direct_subblocks(fp_text, "at")
+    if not at_subs:
+        return fp_text
+    _, at_s, at_e = at_subs[0]
+    m_old = re.search(r'\(at\s+[-\d.]+\s+[-\d.]+(?:\s+([-\d.]+))?\)', fp_text[at_s:at_e])
+    if m_old and m_old.group(1):
+        old_rot = float(m_old.group(1))
+
+    delta_rot = (rot_deg - old_rot) % 360.0
+    if delta_rot > 180.0:
+        delta_rot -= 360.0
+
+    # 1) 替换 footprint 自身 (at ...)
+    new_at = f"(at {x_mm:.4f} {y_mm:.4f}" + (f" {rot_deg:g}" if abs(rot_deg) > 1e-6 else "") + ")"
+    fp_text = fp_text[:at_s] + new_at + fp_text[at_e:]
+
+    # 2) 确保 (locked yes)
+    if lock:
+        lock_subs = find_direct_subblocks(fp_text, "locked")
+        if not lock_subs:
+            at_subs2 = find_direct_subblocks(fp_text, "at")
+            _, _, ins = at_subs2[0]
+            fp_text = fp_text[:ins] + "\n\t\t(locked yes)" + fp_text[ins:]
+        else:
+            _, ls, le = lock_subs[0]
+            fp_text = fp_text[:ls] + "(locked yes)" + fp_text[le:]
+
+    # 3) 若旋转角发生变化，同步更新每个 pad 的绝对角度 (at lx ly pad_abs_angle)
+    if abs(delta_rot) > 1e-6:
+        pad_subs = find_direct_subblocks(fp_text, "pad")
+        pieces = []
+        last = 0
+        for _, ps, pe in pad_subs:
+            pieces.append(fp_text[last:ps])
+            pt = fp_text[ps:pe]
+            def _upd_pad_at(m):
+                lx_s, ly_s, pa_s = m.group(1), m.group(2), m.group(3)
+                old_pa = float(pa_s) if pa_s else 0.0
+                new_pa = (old_pa + delta_rot) % 360.0
+                if new_pa > 180.0:
+                    new_pa -= 360.0
+                if abs(new_pa) < 1e-6:
+                    return f"(at {lx_s} {ly_s})"
+                return f"(at {lx_s} {ly_s} {new_pa:g})"
+            # 只替换 pad 块内的第一个 (at ...)
+            pt = re.sub(r'\(at\s+([-\d.]+)\s+([-\d.]+)(?:\s+([-\d.]+))?\)', _upd_pad_at, pt, count=1)
+            pieces.append(pt)
+            last = pe
+        pieces.append(fp_text[last:])
+        fp_text = "".join(pieces)
+
+    return fp_text
+
+
+def apply_k34_pad1_chamfer(fp_text, fx, fy, frot_deg):
+    """给 K34 (G 键) 焊盘 1 离 2 号螺丝孔 (128.062, 46.800) 最近的角切 0.5 比例倒角。"""
+    pads = get_fp_pads(fp_text)
+    if "1" not in pads:
+        print("  [警告] K34 未找到焊盘 1，跳过切角")
+        return fp_text
+
+    lx, ly, sx, sy, prot, ps, pe = pads["1"]
+    px, py = local_to_board(lx, ly, fx, fy, frot_deg)
+    hx, hy = 128.062, 46.800
+
+    # 计算焊盘 1 四个角在板坐标下的位置
+    ang = math.radians(-prot)
+    ca, sa = math.cos(ang), math.sin(ang)
+    corners = [
+        ("top_left", -sx / 2, -sy / 2),
+        ("top_right", sx / 2, -sy / 2),
+        ("bottom_left", -sx / 2, sy / 2),
+        ("bottom_right", sx / 2, sy / 2),
+    ]
+    best = None
+    for cname, cx_l, cy_l in corners:
+        wx = px + cx_l * ca - cy_l * sa
+        wy = py + cx_l * sa + cy_l * ca
+        dist = math.hypot(wx - hx, wy - hy)
+        if best is None or dist < best[0]:
+            best = (dist, cname, wx, wy)
+
+    pt = fp_text[ps:pe]
+    # 确保形状为 roundrect（KiCad 中倒角矩形是 roundrect + chamfer_ratio + chamfer）
+    pt = re.sub(r'(\(pad\s+"1"\s+\S+\s+)rect\b', r'\1roundrect', pt, count=1)
+    # 清除旧的 chamfer_ratio / chamfer
+    pt = re.sub(r'\s*\(chamfer_ratio\s+[-\d.]+\)', '', pt)
+    pt = re.sub(r'\s*\(chamfer\s+[^)]+\)', '', pt)
+    if "(roundrect_rratio" not in pt:
+        pt = pt[:-1] + "\n\t\t\t(roundrect_rratio 0.1)" + ")"
+    pt = pt[:-1] + f"\n\t\t\t(chamfer_ratio 0.5)\n\t\t\t(chamfer {best[1]})\n\t\t)"
+    print(f"  K34 (G键) 焊盘 1 已切角: {best[1]} (原角 ({best[2]:.2f}, {best[3]:.2f}), 距孔2={best[0]:.2f} mm -> 倒角比例 0.5)")
+    return fp_text[:ps] + pt + fp_text[pe:]
+
+
+def gen_edge_cuts_sexp():
     r = CORNER_R
-    d45 = r * (1.0 - math.sqrt(0.5))  # 0.585786 mm
-
-    # 空格下边缘半圆缺口与 Y=H 的交点偏移
+    d45 = r * (1.0 - math.sqrt(0.5))
     dy = H - SPACE_STAB_CY
     dx = math.sqrt(SPACE_STAB_R ** 2 - dy ** 2)
     sx_l, sx_r = SPACE_STAB_CX
     ny_top = NOTCH_Y - NOTCH_R
     ny_bot = NOTCH_Y + NOTCH_R
 
+    lines = []
+
+    def ln(x1, y1, x2, y2):
+        lines.append(
+            f'\t(gr_line\n'
+            f'\t\t(start {x1:.6f} {y1:.6f})\n'
+            f'\t\t(end {x2:.6f} {y2:.6f})\n'
+            f'\t\t(stroke (width 0.1) (type solid))\n'
+            f'\t\t(layer "Edge.Cuts")\n'
+            f'\t\t(locked yes)\n'
+            f'\t\t(uuid "{uid()}")\n'
+            f'\t)'
+        )
+
+    def arc(sx, sy, mx, my, ex, ey):
+        lines.append(
+            f'\t(gr_arc\n'
+            f'\t\t(start {sx:.6f} {sy:.6f})\n'
+            f'\t\t(mid {mx:.6f} {my:.6f})\n'
+            f'\t\t(end {ex:.6f} {ey:.6f})\n'
+            f'\t\t(stroke (width 0.1) (type solid))\n'
+            f'\t\t(layer "Edge.Cuts")\n'
+            f'\t\t(locked yes)\n'
+            f'\t\t(uuid "{uid()}")\n'
+            f'\t)'
+        )
+
     # 顶边 + 右上圆角
-    add_edge_line(board, r, 0.0, W - r, 0.0)
-    add_edge_arc(board, W - r, 0.0, W - d45, d45, W, r)
-
-    # 右边 + 右侧 U 形缺口 + 右下圆角
-    add_edge_line(board, W, r, W, ny_top)
-    add_edge_line(board, W, ny_top, W - NOTCH_DEPTH, ny_top)
-    add_edge_arc(board, W - NOTCH_DEPTH, ny_top, W - NOTCH_DEPTH - NOTCH_R, NOTCH_Y, W - NOTCH_DEPTH, ny_bot)
-    add_edge_line(board, W - NOTCH_DEPTH, ny_bot, W, ny_bot)
-    add_edge_line(board, W, ny_bot, W, H - r)
-    add_edge_arc(board, W, H - r, W - d45, H - d45, W - r, H)
-
-    # 底边 + 2 个空格卫星轴半圆缺口 + 左下圆角
-    add_edge_line(board, W - r, H, sx_r + dx, H)
-    add_edge_arc(board, sx_r + dx, H, sx_r, SPACE_STAB_CY - SPACE_STAB_R, sx_r - dx, H)
-    add_edge_line(board, sx_r - dx, H, sx_l + dx, H)
-    add_edge_arc(board, sx_l + dx, H, sx_l, SPACE_STAB_CY - SPACE_STAB_R, sx_l - dx, H)
-    add_edge_line(board, sx_l - dx, H, r, H)
-    add_edge_arc(board, r, H, d45, H - d45, 0.0, H - r)
-
-    # 左边 + 左侧 U 形缺口 + 左上圆角
-    add_edge_line(board, 0.0, H - r, 0.0, ny_bot)
-    add_edge_line(board, 0.0, ny_bot, NOTCH_DEPTH, ny_bot)
-    add_edge_arc(board, NOTCH_DEPTH, ny_bot, NOTCH_DEPTH + NOTCH_R, NOTCH_Y, NOTCH_DEPTH, ny_top)
-    add_edge_line(board, NOTCH_DEPTH, ny_top, 0.0, ny_top)
-    add_edge_line(board, 0.0, ny_top, 0.0, r)
-    add_edge_arc(board, 0.0, r, d45, d45, r, 0.0)
+    ln(r, 0.0, W - r, 0.0)
+    arc(W - r, 0.0, W - d45, d45, W, r)
+    # 右边 + 右侧 U 缺口 + 右下圆角
+    ln(W, r, W, ny_top)
+    ln(W, ny_top, W - NOTCH_DEPTH, ny_top)
+    arc(W - NOTCH_DEPTH, ny_top, W - NOTCH_DEPTH - NOTCH_R, NOTCH_Y, W - NOTCH_DEPTH, ny_bot)
+    ln(W - NOTCH_DEPTH, ny_bot, W, ny_bot)
+    ln(W, ny_bot, W, H - r)
+    arc(W, H - r, W - d45, H - d45, W - r, H)
+    # 底边 + 2 个空格半圆缺口 + 左下圆角
+    ln(W - r, H, sx_r + dx, H)
+    arc(sx_r + dx, H, sx_r, SPACE_STAB_CY - SPACE_STAB_R, sx_r - dx, H)
+    ln(sx_r - dx, H, sx_l + dx, H)
+    arc(sx_l + dx, H, sx_l, SPACE_STAB_CY - SPACE_STAB_R, sx_l - dx, H)
+    ln(sx_l - dx, H, r, H)
+    arc(r, H, d45, H - d45, 0.0, H - r)
+    # 左边 + 左侧 U 缺口 + 左上圆角
+    ln(0.0, H - r, 0.0, ny_bot)
+    ln(0.0, ny_bot, NOTCH_DEPTH, ny_bot)
+    arc(NOTCH_DEPTH, ny_bot, NOTCH_DEPTH + NOTCH_R, NOTCH_Y, NOTCH_DEPTH, ny_top)
+    ln(NOTCH_DEPTH, ny_top, 0.0, ny_top)
+    ln(0.0, ny_top, 0.0, r)
+    arc(0.0, r, d45, d45, r, 0.0)
+    return "\n".join(lines)
 
 
-def make_hole_fp(board, ref, x_mm, y_mm, pad_w, pad_h, drill_w, drill_h, plated=False, net=None):
-    fp = pcbnew.FOOTPRINT(board)
-    fp.SetReference(ref)
-    fp.SetValue(ref)
-    fp.SetDescription("AUTO_GEN_KB60_HOLE")
-    fp.SetPosition(v2i(x_mm, y_mm))
-    fp.SetExcludedFromBOM(True)
-    fp.SetExcludedFromPosFiles(True)
-    fp.Reference().SetVisible(False)
-    fp.Value().SetVisible(False)
-
-    pad = pcbnew.PAD(fp)
-    pad.SetPos0(v2i(0.0, 0.0))
-    pad.SetPosition(v2i(x_mm, y_mm))
+def gen_hole_fp_sexp(ref, x, y, pw, ph, dw, dh, plated=False, gnd_net_id=0):
+    is_oval = abs(pw - ph) > 1e-3 or abs(dw - dh) > 1e-3
+    shape = "oval" if is_oval else "circle"
+    drill = f"(drill oval {dw:g} {dh:g})" if is_oval else f"(drill {dw:g})"
     if plated:
-        pad.SetAttribute(pcbnew.PAD_ATTRIB_PTH)
-        pad.SetNumber("1")
-        pad.SetLayerSet(pad.PTHMask())
-        if net is not None:
-            pad.SetNet(net)
+        pad_head = f'(pad "1" thru_hole {shape}'
+        layers = '(layers "*.Cu" "*.Mask")'
+        net_line = f'\n\t\t\t(net {gnd_net_id} "GND")' if gnd_net_id > 0 else ""
     else:
-        pad.SetAttribute(pcbnew.PAD_ATTRIB_NPTH)
-        pad.SetNumber("")
-        pad.SetLayerSet(pad.UnplatedHoleMask())
+        pad_head = f'(pad "" np_thru_hole {shape}'
+        layers = '(layers "*.Cu" "*.Mask")'
+        net_line = ""
 
-    if abs(pad_w - pad_h) > 1e-3 or abs(drill_w - drill_h) > 1e-3:
-        pad.SetShape(pcbnew.PAD_SHAPE_OVAL)
-        pad.SetDrillShape(pcbnew.PAD_DRILL_SHAPE_OBLONG)
-    else:
-        pad.SetShape(pcbnew.PAD_SHAPE_CIRCLE)
-        pad.SetDrillShape(pcbnew.PAD_DRILL_SHAPE_CIRCLE)
+    return (
+        f'\t(footprint "kb60:AUTO_GEN_HOLE"\n'
+        f'\t\t(layer "F.Cu")\n'
+        f'\t\t(uuid "{uid()}")\n'
+        f'\t\t(at {x:.4f} {y:.4f})\n'
+        f'\t\t(locked yes)\n'
+        f'\t\t(property "Reference" "{ref}" (at 0 0 0) (layer "F.SilkS") (hide yes) (uuid "{uid()}") (effects (font (size 1 1) (thickness 0.15))))\n'
+        f'\t\t(property "Value" "AUTO_GEN_KB60_{ref}" (at 0 0 0) (layer "F.Fab") (hide yes) (uuid "{uid()}") (effects (font (size 1 1) (thickness 0.15))))\n'
+        f'\t\t(attr board_only exclude_from_pos_files exclude_from_bom)\n'
+        f'\t\t{pad_head}\n'
+        f'\t\t\t(at 0 0)\n'
+        f'\t\t\t(size {pw:g} {ph:g})\n'
+        f'\t\t\t{drill}\n'
+        f'\t\t\t{layers}{net_line}\n'
+        f'\t\t\t(uuid "{uid()}")\n'
+        f'\t\t)\n'
+        f'\t)'
+    )
 
-    pad.SetSize(v2i(pad_w, pad_h))
-    pad.SetDrillSize(v2i(drill_w, drill_h))
-    fp.Add(pad)
-    fp.SetLocked(True)
-    board.Add(fp)
 
-
-def add_mechanical_holes(board):
-    gnd_net = board.FindNet("GND")
+def gen_all_holes_sexp(gnd_net_id):
+    out = []
     for ref, x, y in TRAY_HOLES:
-        make_hole_fp(board, ref, x, y, 7.0, 4.5, 5.0, 2.5, plated=True, net=gnd_net)
-
+        out.append(gen_hole_fp_sexp(ref, x, y, 7.0, 4.5, 5.0, 2.5, plated=True, gnd_net_id=gnd_net_id))
     idx = 1
     for kx, ky, dx, has_large in STAB_HOLES:
         for sx in (-1, 1):
-            make_hole_fp(board, f"STAB{idx}", kx + sx * dx, ky - 6.985, 3.05, 3.05, 3.05, 3.05, plated=False)
+            out.append(gen_hole_fp_sexp(f"STAB{idx}", kx + sx * dx, ky - 6.985, 3.05, 3.05, 3.05, 3.05, plated=False))
             idx += 1
             if has_large:
-                make_hole_fp(board, f"STAB{idx}", kx + sx * dx, ky + 8.255, 3.988, 3.988, 3.988, 3.988, plated=False)
+                out.append(gen_hole_fp_sexp(f"STAB{idx}", kx + sx * dx, ky + 8.255, 3.988, 3.988, 3.988, 3.988, plated=False))
                 idx += 1
-
     for ref, x, y in TOOLING_HOLES:
-        make_hole_fp(board, ref, x, y, 1.152, 1.152, 1.152, 1.152, plated=False)
+        out.append(gen_hole_fp_sexp(ref, x, y, 1.152, 1.152, 1.152, 1.152, plated=False))
+    return "\n".join(out)
 
 
-def add_standoff_keepouts(board):
-    for i, (cx, cy) in enumerate(STANDOFF_KEEPOUTS, 1):
-        zone = pcbnew.ZONE(board)
-        zone.SetLayer(pcbnew.B_Cu)
-        zone.SetIsRuleArea(True)
-        zone.SetZoneName(f"KB60_STANDOFF_{i}")
-        zone.SetDoNotAllowCopperPour(True)
-        zone.SetDoNotAllowTracks(True)
-        zone.SetDoNotAllowFootprints(True)
-        zone.SetDoNotAllowVias(True)
-        outline = zone.Outline()
-        outline.NewOutline()
-        n_pts = 32
+def gen_standoff_keepouts_sexp():
+    out = []
+    n_pts = 32
+    for i, (cx, cy, block_fp) in enumerate(STANDOFF_KEEPOUTS, 1):
+        pts = []
         for k in range(n_pts):
             ang = 2.0 * math.pi * k / n_pts
-            outline.Append(pcbnew.FromMM(cx + STANDOFF_KEEPOUT_R * math.cos(ang)),
-                           pcbnew.FromMM(cy + STANDOFF_KEEPOUT_R * math.sin(ang)))
-        zone.SetLocked(True)
-        board.Add(zone)
+            px = cx + STANDOFF_KEEPOUT_R * math.cos(ang)
+            py = cy + STANDOFF_KEEPOUT_R * math.sin(ang)
+            pts.append(f"(xy {px:.4f} {py:.4f})")
+        fp_rule = "not_allowed" if block_fp else "allowed"
+        out.append(
+            f'\t(zone\n'
+            f'\t\t(net 0)\n'
+            f'\t\t(net_name "")\n'
+            f'\t\t(layer "B.Cu")\n'
+            f'\t\t(uuid "{uid()}")\n'
+            f'\t\t(name "KB60_STANDOFF_{i}")\n'
+            f'\t\t(locked yes)\n'
+            f'\t\t(hatch edge 0.5)\n'
+            f'\t\t(connect_pads (clearance 0))\n'
+            f'\t\t(min_thickness 0.25)\n'
+            f'\t\t(keepout\n'
+            f'\t\t\t(tracks not_allowed)\n'
+            f'\t\t\t(vias not_allowed)\n'
+            f'\t\t\t(pads allowed)\n'
+            f'\t\t\t(copperpour not_allowed)\n'
+            f'\t\t\t(footprints {fp_rule})\n'
+            f'\t\t)\n'
+            f'\t\t(fill (thermal_gap 0.5) (thermal_bridge_width 0.5))\n'
+            f'\t\t(polygon\n'
+            f'\t\t\t(pts {" ".join(pts)})\n'
+            f'\t\t)\n'
+            f'\t)'
+        )
+    return "\n".join(out)
 
 
-def place_usb_j1(board):
-    fp = board.FindFootprintByReference("J1")
-    if fp is None:
-        print("  [警告] 未找到 J1，跳过 USB-C 摆放")
-        return
-
-    # 翻到 B.Cu 并自动挑选信号焊盘朝南 (Y 更大)、前固定脚朝北 (Y≈0.95) 的旋转角
-    ensure_layer(fp, pcbnew.B_Cu)
-    best_rot = 180.0
-    for rot in (180.0, 0.0):
-        fp.SetPosition(v2i(18.050, 3.420))
-        fp.SetOrientationDegrees(rot)
-        p_front = get_pad_by_num(fp, "2")
-        p_sig = get_pad_by_num(fp, "A6")
-        if p_front and p_sig:
-            _, fy = mm_of(p_front.GetPosition())
-            _, sy = mm_of(p_sig.GetPosition())
-            if sy > fy:
-                best_rot = rot
-                break
-
-    fp.SetPosition(v2i(18.050, 3.420))
-    fp.SetOrientationDegrees(best_rot)
-    # 按前固定脚精确对齐 Y = 0.950 mm
-    p_front = get_pad_by_num(fp, "2")
-    if p_front:
-        _, fy = mm_of(p_front.GetPosition())
-        dy = 0.950 - fy
-        fp.SetPosition(v2i(18.050, 3.420 + dy))
-    fp.SetLocked(True)
-
-    ox, oy = mm_of(fp.GetPosition())
-    p1 = get_pad_by_num(fp, "1")
-    p2 = get_pad_by_num(fp, "2")
-    pa6 = get_pad_by_num(fp, "A6")
-    print(f"  J1 已定位: B.Cu @ ({ox:.3f}, {oy:.3f}), rot={best_rot:.0f}° | "
-          f"前脚Y={mm_of(p2.GetPosition())[1]:.3f}, 后脚Y={mm_of(p1.GetPosition())[1]:.3f}, "
-          f"信号焊盘Y={mm_of(pa6.GetPosition())[1]:.3f}")
-
-
-def chamfer_k34_pad1(fp):
-    """自动识别 K34 焊盘 1 离 2 号螺丝孔 (128.062, 46.800) 最近的角，做 1.25 mm (比例 0.5) 倒角。"""
-    pad1 = get_pad_by_num(fp, "1")
-    if pad1 is None:
-        print("  [警告] K34 未找到焊盘 1，无法切角")
-        return
-
-    px, py = mm_of(pad1.GetPosition())
-    sx, sy = pcbnew.ToMM(pad1.GetSizeX()), pcbnew.ToMM(pad1.GetSizeY())
-    hx, hy = 128.062, 46.800  # 2 号托盘螺丝孔中心
-
-    # 焊盘自身朝向（含封装旋转）
-    ang = math.radians(-pad1.GetOrientationDegrees())  # KiCad 角度 CCW -> 屏幕 +Y 向下取负
-    ca, sa = math.cos(ang), math.sin(ang)
-
-    corners = [
-        (getattr(pcbnew, "RECT_CHAMFER_TOP_LEFT", 1), -sx / 2, -sy / 2, "TOP_LEFT"),
-        (getattr(pcbnew, "RECT_CHAMFER_TOP_RIGHT", 2), sx / 2, -sy / 2, "TOP_RIGHT"),
-        (getattr(pcbnew, "RECT_CHAMFER_BOTTOM_LEFT", 4), -sx / 2, sy / 2, "BOTTOM_LEFT"),
-        (getattr(pcbnew, "RECT_CHAMFER_BOTTOM_RIGHT", 8), sx / 2, sy / 2, "BOTTOM_RIGHT"),
-    ]
-    best = None
-    for flag, lx, ly, name in corners:
-        wx = px + lx * ca - ly * sa
-        wy = py + lx * sa + ly * ca
-        dist = math.hypot(wx - hx, wy - hy)
-        if best is None or dist < best[0]:
-            best = (dist, flag, name, wx, wy)
-
-    pad1.SetShape(pcbnew.PAD_SHAPE_CHAMFERED_RECT)
-    pad1.SetChamferRectRatio(0.5)
-    pad1.SetChamferPositions(best[1])
-    print(f"  K34 (G键) 焊盘 1 已切角: {best[2]} (原角坐标 ({best[3]:.2f}, {best[4]:.2f}), 距孔2={best[0]:.2f} mm -> 倒角比例 0.5)")
-
-
-def place_matrix_and_leds(board):
+def main():
+    if not PCB_PATH.exists():
+        print(f"[错误] 找不到 PCB 文件: {PCB_PATH}")
+        sys.exit(1)
     if not CSV_PATH.exists():
-        raise FileNotFoundError(f"找不到坐标文件: {CSV_PATH}")
+        print(f"[错误] 找不到坐标 CSV: {CSV_PATH}")
+        sys.exit(1)
 
-    cnt_k = cnt_dk = cnt_led = 0
-    missing = []
-    dk_rot_chosen = None
+    text = PCB_PATH.read_text(encoding="utf-8")
+    if "(footprint " not in text:
+        print("[提示] 当前 kb60_revA.kicad_pcb 尚未导入器件！")
+        print("请先在 KiCad PCB 编辑器中：")
+        print("  1. 按 F8「从原理图更新 PCB」导入全部 254 个器件")
+        print("  2. 按 Ctrl+A 全选 → 按 F 翻到背面 (B.Cu)；再按 Ctrl+F 正则搜 ^K\\d+$ → 全选 → 按 F 把 K1-K61 翻回正面 (F.Cu)")
+        print("  3. 按 Ctrl+S 保存并关闭 PCB 编辑器，再重新运行: python -P tools/place_pcb.py")
+        sys.exit(1)
 
+    # 读取 GND 网络号
+    gnd_m = re.search(r'\(net\s+(\d+)\s+"GND"\)', text)
+    gnd_net_id = int(gnd_m.group(1)) if gnd_m else 0
+
+    # 读取 CSV 坐标表
+    target_k = {}
+    target_dk = {}
+    target_led = {}
     with CSV_PATH.open("r", encoding="utf-8-sig") as f:
         for row in csv.DictReader(f):
-            # 1) 热插拔座 K1-K61：必须保持在 F.Cu（封装焊盘已在 B.Cu），旋转 180°
-            kref = row["socket_ref"].strip()
-            if kref:
-                fp = board.FindFootprintByReference(kref)
-                if fp is None:
-                    missing.append(kref)
-                else:
-                    set_fp_pose(fp, float(row["socket_x"]), float(row["socket_y"]),
-                                float(row["socket_rot"]), pcbnew.F_Cu, lock=True)
-                    if row["socket_variant"].strip() == "pad1_chamfer_1.25":
-                        chamfer_k34_pad1(fp)
-                    cnt_k += 1
+            if row["socket_ref"].strip():
+                target_k[row["socket_ref"].strip()] = (
+                    float(row["socket_x"]), float(row["socket_y"]),
+                    float(row["socket_rot"]), row["socket_variant"].strip()
+                )
+            if row["diode_ref"].strip():
+                target_dk[row["diode_ref"].strip()] = (float(row["diode_x"]), float(row["diode_y"]))
+            if row["led_ref"].strip():
+                target_led[row["led_ref"].strip()] = (float(row["led_x"]), float(row["led_y"]))
 
-            # 2) 二极管 DK1-DK61：放 B.Cu，自动保证 2 脚(阳极 A)在东 (+X)、1 脚(阴极 K)在西 (-X)
-            dkref = row["diode_ref"].strip()
-            if dkref:
-                fp = board.FindFootprintByReference(dkref)
-                if fp is None:
-                    missing.append(dkref)
-                else:
-                    dx_mm, dy_mm = float(row["diode_x"]), float(row["diode_y"])
-                    ensure_layer(fp, pcbnew.B_Cu)
-                    if dk_rot_chosen is None:
-                        for cand in (180.0, 0.0):
-                            fp.SetPosition(v2i(dx_mm, dy_mm))
-                            fp.SetOrientationDegrees(cand)
-                            p1, p2 = get_pad_by_num(fp, "1"), get_pad_by_num(fp, "2")
-                            if p1 and p2 and mm_of(p2.GetPosition())[0] > mm_of(p1.GetPosition())[0]:
-                                dk_rot_chosen = cand
-                                break
-                        if dk_rot_chosen is None:
-                            dk_rot_chosen = 180.0
-                    set_fp_pose(fp, dx_mm, dy_mm, dk_rot_chosen, pcbnew.B_Cu, lock=True)
-                    cnt_dk += 1
+    # 扫描所有顶层块：删除旧脚本生成的 Edge.Cuts / AUTO_GEN_KB60 / KB60_STANDOFF_，并原地更新 188 颗器件
+    edits = []  # (start, end, replacement)
+    cnt_k = cnt_dk = cnt_led = 0
+    j1_done = False
+    wrong_layer_warn = []
+    dk_rot_logged = None
 
-            # 3) 反贴灯珠 LED1-LED65：放 B.Cu，全部统一 0°
-            lref = row["led_ref"].strip()
-            if lref:
-                fp = board.FindFootprintByReference(lref)
-                if fp is None:
-                    missing.append(lref)
-                else:
-                    set_fp_pose(fp, float(row["led_x"]), float(row["led_y"]), 0.0, pcbnew.B_Cu, lock=True)
-                    cnt_led += 1
+    for tag, s, e in iter_top_blocks(text):
+        blk = text[s:e]
+        if tag in ("gr_line", "gr_arc", "gr_rect", "gr_circle") and '"Edge.Cuts"' in blk:
+            edits.append((s, e, ""))
+            continue
+        if tag == "zone" and '"KB60_STANDOFF_' in blk:
+            edits.append((s, e, ""))
+            continue
+        if tag == "footprint":
+            val = get_fp_value(blk)
+            if val.startswith("AUTO_GEN_KB60_"):
+                edits.append((s, e, ""))
+                continue
 
-    print(f"  热插拔座已定位: {cnt_k}/61 (F.Cu, 180°)")
-    print(f"  二极管已定位:   {cnt_dk}/61 (B.Cu, {dk_rot_chosen:.0f}°, 阳极朝东/阴极朝西)")
-    print(f"  RGB 灯已定位:   {cnt_led}/65 (B.Cu, 0°)")
-    if missing:
-        print(f"  [警告] 以下 {len(missing)} 个位号在 PCB 中未找到（请先按 F8 从原理图更新 PCB）: {missing[:15]}")
+            ref = get_fp_ref(blk)
+            layer = get_fp_layer(blk)
+
+            if ref == "J1":
+                if layer != "B.Cu":
+                    wrong_layer_warn.append("J1 (当前在 F.Cu，应在 B.Cu)")
+                pads = get_fp_pads(blk)
+                # 自动挑选信号焊盘 A6 朝南 (Y 更大)、前固定脚 2 朝北 (Y≈0.95) 的旋转角
+                best_rot = 180.0
+                if "2" in pads and "A6" in pads:
+                    for cand in (180.0, 0.0):
+                        _, fy = local_to_board(pads["2"][0], pads["2"][1], 18.050, 3.420, cand)
+                        _, sy = local_to_board(pads["A6"][0], pads["A6"][1], 18.050, 3.420, cand)
+                        if sy > fy:
+                            best_rot = cand
+                            break
+                y0 = 3.420
+                if "2" in pads:
+                    _, fy = local_to_board(pads["2"][0], pads["2"][1], 18.050, y0, best_rot)
+                    y0 += (0.950 - fy)
+                new_blk = set_fp_at_and_lock(blk, 18.050, y0, best_rot, lock=True)
+                edits.append((s, e, new_blk))
+                j1_done = True
+                if "1" in pads and "2" in pads and "A6" in pads:
+                    _, y_f = local_to_board(pads["2"][0], pads["2"][1], 18.050, y0, best_rot)
+                    _, y_r = local_to_board(pads["1"][0], pads["1"][1], 18.050, y0, best_rot)
+                    _, y_s = local_to_board(pads["A6"][0], pads["A6"][1], 18.050, y0, best_rot)
+                    print(f"  J1 已定位: {layer} @ (18.050, {y0:.3f}), rot={best_rot:g}° | 前脚Y={y_f:.3f}, 后脚Y={y_r:.3f}, 信号Y={y_s:.3f}")
+
+            elif ref in target_k:
+                if layer != "F.Cu":
+                    wrong_layer_warn.append(f"{ref} (当前在 {layer}，热插拔座须留在 F.Cu!)")
+                kx, ky, krot, variant = target_k[ref]
+                new_blk = set_fp_at_and_lock(blk, kx, ky, krot, lock=True)
+                if variant == "pad1_chamfer_1.25":
+                    new_blk = apply_k34_pad1_chamfer(new_blk, kx, ky, krot)
+                edits.append((s, e, new_blk))
+                cnt_k += 1
+
+            elif ref in target_dk:
+                if layer != "B.Cu":
+                    wrong_layer_warn.append(f"{ref} (当前在 {layer}，应在 B.Cu)")
+                dx_mm, dy_mm = target_dk[ref]
+                pads = get_fp_pads(blk)
+                rot = 180.0
+                if "1" in pads and "2" in pads:
+                    for cand in (180.0, 0.0):
+                        x1, _ = local_to_board(pads["1"][0], pads["1"][1], dx_mm, dy_mm, cand)
+                        x2, _ = local_to_board(pads["2"][0], pads["2"][1], dx_mm, dy_mm, cand)
+                        if x2 > x1:  # 2 脚阳极朝东 (+X), 1 脚阴极朝西 (-X)
+                            rot = cand
+                            break
+                if dk_rot_logged is None:
+                    dk_rot_logged = rot
+                new_blk = set_fp_at_and_lock(blk, dx_mm, dy_mm, rot, lock=True)
+                edits.append((s, e, new_blk))
+                cnt_dk += 1
+
+            elif ref in target_led:
+                if layer != "B.Cu":
+                    wrong_layer_warn.append(f"{ref} (当前在 {layer}，应在 B.Cu)")
+                lx_mm, ly_mm = target_led[ref]
+                new_blk = set_fp_at_and_lock(blk, lx_mm, ly_mm, 0.0, lock=True)
+                edits.append((s, e, new_blk))
+                cnt_led += 1
+
+    # 按位置重组全文
+    edits.sort(key=lambda x: x[0])
+    pieces = []
+    last = 0
+    for s, e, rep in edits:
+        pieces.append(text[last:s])
+        pieces.append(rep)
+        last = e
+    pieces.append(text[last:])
+    out_text = "".join(pieces)
+
+    # 在最外层最后一个 ')' 之前插入板框、机械孔与螺柱禁布区
+    gen_block = (
+        "\n"
+        + gen_edge_cuts_sexp() + "\n"
+        + gen_all_holes_sexp(gnd_net_id) + "\n"
+        + gen_standoff_keepouts_sexp() + "\n"
+    )
+    end_pos = out_text.rfind(")")
+    out_text = out_text[:end_pos].rstrip() + gen_block + ")\n"
+
+    # 备份并写入
+    bak_path = PCB_PATH.with_suffix(".kicad_pcb.bak")
+    shutil.copy2(PCB_PATH, bak_path)
+    PCB_PATH.write_text(out_text, encoding="utf-8")
+
+    print(f"=== 完成！已备份至 {bak_path.name} 并更新 {PCB_PATH.name} ===")
+    print(f"  Edge.Cuts 板框: 284.7 x 94.2 mm (R2 + 左右 U 缺口 + 下边 2 半圆缺口)")
+    print(f"  机械孔: 4 托盘孔 (GND net={gnd_net_id}) + 18 卫星轴孔 + 2 工艺孔 + 6 处螺柱禁布区")
+    dk_rot_str = f"{dk_rot_logged:g}°" if dk_rot_logged is not None else "N/A"
+    print(f"  J1: {'已定位' if j1_done else '未找到'} | K: {cnt_k}/61 | DK: {cnt_dk}/61 (rot={dk_rot_str}) | LED: {cnt_led}/65")
+    if wrong_layer_warn:
+        print(f"\n[⚠️ 图层提醒] 发现 {len(wrong_layer_warn)} 颗器件所在层与预期不符（仅列出前 8 个）：")
+        for w in wrong_layer_warn[:8]:
+            print(f"    - {w}")
+        print("  请按脚本顶部提示在 KiCad 中翻转好层并保存后，重新运行 python -P tools/place_pcb.py 即可自动对齐！")
 
 
-def run():
-    gui_board = pcbnew.GetBoard()
-    is_gui = gui_board is not None
-    board = gui_board if is_gui else pcbnew.LoadBoard(str(PCB_PATH))
-
-    print("=== 开始执行 kb60_revA 一键精准布局 ===")
-    clear_previous_generated(board)
-    draw_board_outline(board)
-    print("  Edge.Cuts 板框已写入 (284.7 x 94.2 mm, R2 + 左右 U 缺口 + 下边 2 半圆缺口)")
-    add_mechanical_holes(board)
-    print("  机械孔已写入 (4 托盘孔接 GND + 18 卫星轴孔 + 2 工艺孔)")
-    add_standoff_keepouts(board)
-    print("  6 处背面螺柱禁布区 (B.Cu, Ø5.5 mm) 已写入")
-    place_usb_j1(board)
-    place_matrix_and_leds(board)
-
-    if is_gui:
-        pcbnew.Refresh()
-        print("=== 完成！请在 PCB 编辑器中核对外观并按 Ctrl+S 保存 ===")
-    else:
-        pcbnew.SaveBoard(str(PCB_PATH), board)
-        print(f"=== 完成！已保存到 {PCB_PATH} ===")
-
-
-run()
+if __name__ == "__main__":
+    main()

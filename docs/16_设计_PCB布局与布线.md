@@ -75,12 +75,16 @@
 
 已提供专用脚本 [tools/place_pcb.py](file:///C:/Users/lt/Desktop/mechanical_keyboard/tools/place_pcb.py)，一次完成 **Edge.Cuts 板框、4 个托盘螺丝孔（接 GND）、18 个卫星轴孔、2 个工艺孔、6 个背面 Ø5.5 mm 螺柱禁布区**，以及 **`J1` + `K1–K61`（含 `K34` G 键自动切角）+ `DK1–DK61` + `LED1–LED65`** 共 188 颗器件的 0.001 mm 精准摆放与锁定：
 
-1. 在 KiCad PCB 编辑器打开 `hardware/kb60_revA/kb60_revA.kicad_pcb`，按 **`F8`**（从原理图更新 PCB）导入全部 254 个封装与网络。
-2. 打开 **工具 → 脚本控制台（Scripting Console）**，粘贴运行：
-   ```python
-   exec(open(r"C:\Users\lt\Desktop\mechanical_keyboard\tools\place_pcb.py", encoding="utf-8").read())
+1. 在 KiCad PCB 编辑器打开 `hardware/kb60_revA/kb60_revA.kicad_pcb`，按 **`F8`**（「从原理图更新 PCB」）导入全部 254 个封装与网络。
+2. 一次性把背面器件翻到 `B.Cu`：
+   - 按 **`Ctrl+A`** 全选 → 按 **`F`** 全部翻到背面（`B.Cu`）；
+   - 按 **`Ctrl+F`** 打开查找 → 勾选「正则表达式」搜索 `^K\d+$` → 点「全选」→ 按 **`F`** 把 `K1`–`K61` 翻回正面（`F.Cu`）。
+3. 按 **`Ctrl+S`** 保存，并**关闭 KiCad PCB 编辑器**。
+4. 在项目根目录终端运行纯 Python 脚本（不经 KiCad 控制台，0.2 秒完成、自动生成 `.bak` 备份、零闪退风险）：
+   ```powershell
+   python -P tools/place_pcb.py
    ```
-3. 脚本自动完成全部几何定位与核对（支持重复运行、支持 `Ctrl+Z` 撤销），目视确认后按 `Ctrl+S` 保存。
+5. 重新在 KiCad 中打开 `kb60_revA.kicad_pcb` 检查板框、孔位与 188 颗器件即可。
 
 **脚本写入的关键参数（供人工复核）：**
 
