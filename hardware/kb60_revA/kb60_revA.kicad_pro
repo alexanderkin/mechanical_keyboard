@@ -554,33 +554,12 @@
         "wire_width": 6
       },
       {
-        "clearance": 0.15,
-        "diff_pair_gap": 0.14,
-        "diff_pair_via_gap": 0.25,
-        "diff_pair_width": 0.15,
-        "name": "USB_DIFF_90R",
+        "clearance": 0.2,
+        "name": "HIGH_SPEED_SPI",
         "pcb_color": "rgba(0, 0, 0, 0.000)",
-        "priority": 0,
+        "priority": 4,
         "schematic_color": "rgba(0, 0, 0, 0.000)",
         "track_width": 0.15,
-        "tuning_profile": ""
-      },
-      {
-        "clearance": 0.2,
-        "name": "PWR_MAIN",
-        "pcb_color": "rgba(0, 0, 0, 0.000)",
-        "priority": 1,
-        "schematic_color": "rgba(0, 0, 0, 0.000)",
-        "track_width": 0.5,
-        "tuning_profile": ""
-      },
-      {
-        "clearance": 0.2,
-        "name": "PWR_3V3",
-        "pcb_color": "rgba(0, 0, 0, 0.000)",
-        "priority": 2,
-        "schematic_color": "rgba(0, 0, 0, 0.000)",
-        "track_width": 0.35,
         "tuning_profile": ""
       },
       {
@@ -594,9 +573,29 @@
       },
       {
         "clearance": 0.2,
-        "name": "HIGH_SPEED_SPI",
+        "name": "PWR_3V3",
         "pcb_color": "rgba(0, 0, 0, 0.000)",
-        "priority": 4,
+        "priority": 2,
+        "schematic_color": "rgba(0, 0, 0, 0.000)",
+        "track_width": 0.35,
+        "tuning_profile": ""
+      },
+      {
+        "clearance": 0.2,
+        "name": "PWR_MAIN",
+        "pcb_color": "rgba(0, 0, 0, 0.000)",
+        "priority": 1,
+        "schematic_color": "rgba(0, 0, 0, 0.000)",
+        "track_width": 0.5,
+        "tuning_profile": ""
+      },
+      {
+        "clearance": 0.15,
+        "diff_pair_gap": 0.14,
+        "diff_pair_width": 0.15,
+        "name": "USB_DIFF_90R",
+        "pcb_color": "rgba(0, 0, 0, 0.000)",
+        "priority": 0,
         "schematic_color": "rgba(0, 0, 0, 0.000)",
         "track_width": 0.15,
         "tuning_profile": ""
