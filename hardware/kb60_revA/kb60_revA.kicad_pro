@@ -60,13 +60,13 @@
           "hatch_smoothing_level": 0,
           "hatch_smoothing_value": 0.1,
           "hatch_thickness": 1.0,
-          "min_clearance": 0.5,
+          "min_clearance": 0.25,
           "min_island_area": 10.0,
           "min_thickness": 0.25,
           "pad_connection": 1,
           "remove_islands": 0,
-          "thermal_relief_gap": 0.5,
-          "thermal_relief_spoke_width": 0.5
+          "thermal_relief_gap": 0.25,
+          "thermal_relief_spoke_width": 0.25
         }
       },
       "diff_pair_dimensions": [
@@ -74,6 +74,16 @@
           "gap": 0.0,
           "via_gap": 0.0,
           "width": 0.0
+        },
+        {
+          "gap": 0.14,
+          "via_gap": 0.25,
+          "width": 0.15
+        },
+        {
+          "gap": 0.16,
+          "via_gap": 0.25,
+          "width": 0.26
         }
       ],
       "drc_exclusions": [],
@@ -213,7 +223,13 @@
         }
       ],
       "track_widths": [
-        0.0
+        0.0,
+        0.15,
+        0.2,
+        0.35,
+        0.4,
+        0.5,
+        0.8
       ],
       "tuning_pattern_settings": {
         "diff_pair_defaults": {
@@ -245,6 +261,14 @@
         {
           "diameter": 0.0,
           "drill": 0.0
+        },
+        {
+          "diameter": 0.5,
+          "drill": 0.3
+        },
+        {
+          "diameter": 0.6,
+          "drill": 0.3
         }
       ],
       "zones_allow_external_fillets": false
@@ -512,10 +536,10 @@
     "classes": [
       {
         "bus_width": 12,
-        "clearance": 0.2,
-        "diff_pair_gap": 0.15,
+        "clearance": 0.15,
+        "diff_pair_gap": 0.14,
         "diff_pair_via_gap": 0.25,
-        "diff_pair_width": 0.2,
+        "diff_pair_width": 0.15,
         "line_style": 0,
         "microvia_diameter": 0.3,
         "microvia_drill": 0.1,
@@ -525,13 +549,16 @@
         "schematic_color": "rgba(0, 0, 0, 0.000)",
         "track_width": 0.2,
         "tuning_profile": "",
-        "via_diameter": 0.6,
+        "via_diameter": 0.5,
         "via_drill": 0.3,
         "wire_width": 6
       },
       {
-        "diff_pair_gap": 0.2,
-        "name": "HIGH_SPEED_SPI",
+        "clearance": 0.15,
+        "diff_pair_gap": 0.14,
+        "diff_pair_via_gap": 0.25,
+        "diff_pair_width": 0.15,
+        "name": "USB_DIFF_90R",
         "pcb_color": "rgba(0, 0, 0, 0.000)",
         "priority": 0,
         "schematic_color": "rgba(0, 0, 0, 0.000)",
@@ -539,16 +566,16 @@
         "tuning_profile": ""
       },
       {
-        "diff_pair_gap": 0.15,
-        "name": "LED_SW",
+        "clearance": 0.2,
+        "name": "PWR_MAIN",
         "pcb_color": "rgba(0, 0, 0, 0.000)",
         "priority": 1,
         "schematic_color": "rgba(0, 0, 0, 0.000)",
-        "track_width": 0.4,
+        "track_width": 0.5,
         "tuning_profile": ""
       },
       {
-        "diff_pair_gap": 0.2,
+        "clearance": 0.2,
         "name": "PWR_3V3",
         "pcb_color": "rgba(0, 0, 0, 0.000)",
         "priority": 2,
@@ -557,18 +584,17 @@
         "tuning_profile": ""
       },
       {
-        "diff_pair_gap": 0.2,
-        "name": "PWR_MAIN",
+        "clearance": 0.15,
+        "name": "LED_SW",
         "pcb_color": "rgba(0, 0, 0, 0.000)",
         "priority": 3,
         "schematic_color": "rgba(0, 0, 0, 0.000)",
-        "track_width": 0.5,
+        "track_width": 0.4,
         "tuning_profile": ""
       },
       {
-        "clearance": 0.45,
-        "diff_pair_gap": 0.14,
-        "name": "USB_DIFF_90R",
+        "clearance": 0.2,
+        "name": "HIGH_SPEED_SPI",
         "pcb_color": "rgba(0, 0, 0, 0.000)",
         "priority": 4,
         "schematic_color": "rgba(0, 0, 0, 0.000)",
@@ -581,7 +607,56 @@
     },
     "net_colors": {},
     "netclass_assignments": {},
-    "netclass_patterns": []
+    "netclass_patterns": [
+      {
+        "netclass": "USB_DIFF_90R",
+        "pattern": "/USB_*"
+      },
+      {
+        "netclass": "PWR_MAIN",
+        "pattern": "VBUS"
+      },
+      {
+        "netclass": "PWR_MAIN",
+        "pattern": "5V_SYS"
+      },
+      {
+        "netclass": "PWR_MAIN",
+        "pattern": "/5V_LED"
+      },
+      {
+        "netclass": "PWR_3V3",
+        "pattern": "3V3"
+      },
+      {
+        "netclass": "PWR_3V3",
+        "pattern": "Net-(U1-VDDA)"
+      },
+      {
+        "netclass": "LED_SW",
+        "pattern": "/LED_SW*"
+      },
+      {
+        "netclass": "HIGH_SPEED_SPI",
+        "pattern": "/LED_SCK"
+      },
+      {
+        "netclass": "HIGH_SPEED_SPI",
+        "pattern": "/LED_MOSI"
+      },
+      {
+        "netclass": "HIGH_SPEED_SPI",
+        "pattern": "/LED_MISO"
+      },
+      {
+        "netclass": "HIGH_SPEED_SPI",
+        "pattern": "/LED_CS_N"
+      },
+      {
+        "netclass": "HIGH_SPEED_SPI",
+        "pattern": "/QSPI_*"
+      }
+    ]
   },
   "pcbnew": {
     "last_paths": {

@@ -402,7 +402,10 @@ def gen_hole_fp_sexp(ref, x, y, pw, ph, dw, dh, plated=False, gnd_net_id=0):
     if plated:
         pad_head = f'(pad "1" thru_hole {shape}'
         layers = '(layers "*.Cu" "*.Mask")'
-        net_line = f'\n\t\t\t(net {gnd_net_id} "GND")' if gnd_net_id > 0 else ""
+        if gnd_net_id > 0:
+            net_line = f'\n\t\t\t(net {gnd_net_id} "GND")'
+        else:
+            net_line = '\n\t\t\t(net "GND")'
     else:
         pad_head = f'(pad "" np_thru_hole {shape}'
         layers = '(layers "*.Cu" "*.Mask")'

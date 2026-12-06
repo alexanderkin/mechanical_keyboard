@@ -6,7 +6,7 @@
 		(thickness 1.6)
 		(legacy_teardrops no)
 	)
-	(paper "A4")
+	(paper "A3")
 	(layers
 		(0 "F.Cu" signal)
 		(2 "B.Cu" signal)
@@ -9208,6 +9208,7 @@
 			(size 7 4.5)
 			(drill oval 5 2.5)
 			(layers "*.Cu" "*.Mask")
+			(net "GND")
 			(remove_unused_layers no)
 			(uuid "f517d7b3-6dae-4f8d-9426-cef304366a91")
 		)
@@ -13751,6 +13752,7 @@
 			(size 7 4.5)
 			(drill oval 5 2.5)
 			(layers "*.Cu" "*.Mask")
+			(net "GND")
 			(remove_unused_layers no)
 			(uuid "323e0179-f0f9-44c3-8e35-abc40d1e7390")
 		)
@@ -18909,6 +18911,7 @@
 			(size 7 4.5)
 			(drill oval 5 2.5)
 			(layers "*.Cu" "*.Mask")
+			(net "GND")
 			(remove_unused_layers no)
 			(uuid "f9d7e9ce-5af5-4542-9432-874457c29400")
 		)
@@ -28547,6 +28550,7 @@
 			(size 7 4.5)
 			(drill oval 5 2.5)
 			(layers "*.Cu" "*.Mask")
+			(net "GND")
 			(remove_unused_layers no)
 			(uuid "b28bf5e7-846e-443d-87ab-61ce71007099")
 		)
@@ -45948,7 +45952,7 @@
 	(footprint "Capacitor_SMD:C_0402_1005Metric"
 		(layer "B.Cu")
 		(uuid "0026c1c1-460a-4888-9249-7294911a2d16")
-		(at 111.24 113.81 180)
+		(at 91.7500 79.7500)
 		(descr "Capacitor SMD 0402 (1005 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "capacitor")
 		(property "Reference" "C18"
@@ -46093,7 +46097,7 @@
 			)
 		)
 		(pad "1" smd roundrect
-			(at -0.48 0 180)
+			(at -0.48 0)
 			(size 0.56 0.62)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
@@ -46102,7 +46106,7 @@
 			(uuid "9e83f945-aa7b-4633-b586-8b5577df067e")
 		)
 		(pad "2" smd roundrect
-			(at 0.48 0 180)
+			(at 0.48 0)
 			(size 0.56 0.62)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
@@ -46381,7 +46385,7 @@
 	(footprint "Capacitor_SMD:C_0402_1005Metric"
 		(layer "B.Cu")
 		(uuid "0236cc69-e09a-408d-be55-ebc41b5ba0d0")
-		(at 114.11 117.75 180)
+		(at 91.5000 78.2000)
 		(descr "Capacitor SMD 0402 (1005 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "capacitor")
 		(property "Reference" "C12"
@@ -46526,7 +46530,7 @@
 			)
 		)
 		(pad "1" smd roundrect
-			(at -0.48 0 180)
+			(at -0.48 0)
 			(size 0.56 0.62)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
@@ -46535,7 +46539,7 @@
 			(uuid "783ab2f5-0990-4045-8a5c-cb552dcdcb64")
 		)
 		(pad "2" smd roundrect
-			(at 0.48 0 180)
+			(at 0.48 0)
 			(size 0.56 0.62)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
@@ -46559,7 +46563,7 @@
 	(footprint "Capacitor_SMD:C_0402_1005Metric"
 		(layer "B.Cu")
 		(uuid "03f32b5c-2512-4146-b530-f133ee0f0efe")
-		(at 108.37 111.84 180)
+		(at 116.8000 80.5000)
 		(descr "Capacitor SMD 0402 (1005 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "capacitor")
 		(property "Reference" "C31"
@@ -46704,7 +46708,7 @@
 			)
 		)
 		(pad "1" smd roundrect
-			(at -0.48 0 180)
+			(at -0.48 0)
 			(size 0.56 0.62)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
@@ -46713,7 +46717,7 @@
 			(uuid "d4ff85a7-f2f1-4194-b093-344db5703eb6")
 		)
 		(pad "2" smd roundrect
-			(at 0.48 0 180)
+			(at 0.48 0)
 			(size 0.56 0.62)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
@@ -47281,7 +47285,7 @@
 	(footprint "Capacitor_SMD:C_0402_1005Metric"
 		(layer "B.Cu")
 		(uuid "0626ff42-8525-47ad-a635-86bd5b5403d1")
-		(at 111.24 117.75 180)
+		(at 140.2500 88.0000)
 		(descr "Capacitor SMD 0402 (1005 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "capacitor")
 		(property "Reference" "C21"
@@ -47426,7 +47430,7 @@
 			)
 		)
 		(pad "1" smd roundrect
-			(at -0.48 0 180)
+			(at -0.48 0)
 			(size 0.56 0.62)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
@@ -47435,7 +47439,7 @@
 			(uuid "27139d55-c5ca-4689-aa42-f1900012f6d2")
 		)
 		(pad "2" smd roundrect
-			(at 0.48 0 180)
+			(at 0.48 0)
 			(size 0.56 0.62)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
@@ -47748,7 +47752,7 @@
 	(footprint "Resistor_SMD:R_0402_1005Metric"
 		(layer "B.Cu")
 		(uuid "0909c9d4-2b74-44a3-8884-e89bcf262052")
-		(at 127.17 122.42 180)
+		(at 16.6000 8.6000)
 		(descr "Resistor SMD 0402 (1005 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "resistor")
 		(property "Reference" "R1"
@@ -47893,7 +47897,7 @@
 			)
 		)
 		(pad "1" smd roundrect
-			(at -0.51 0 180)
+			(at -0.51 0)
 			(size 0.54 0.64)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
@@ -47902,7 +47906,7 @@
 			(uuid "e597c551-6c14-445b-ac2f-5548f88fc9e3")
 		)
 		(pad "2" smd roundrect
-			(at 0.51 0 180)
+			(at 0.51 0)
 			(size 0.54 0.64)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
@@ -48470,7 +48474,7 @@
 	(footprint "Capacitor_SMD:C_0402_1005Metric"
 		(layer "B.Cu")
 		(uuid "0e5d1ce6-7b0e-4ea3-bc6e-8b44010a86be")
-		(at 111.24 111.84 180)
+		(at 105.6000 76.2000 90)
 		(descr "Capacitor SMD 0402 (1005 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "capacitor")
 		(property "Reference" "C17"
@@ -48615,7 +48619,7 @@
 			)
 		)
 		(pad "1" smd roundrect
-			(at -0.48 0 180)
+			(at -0.48 0 90)
 			(size 0.56 0.62)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
@@ -48624,7 +48628,7 @@
 			(uuid "fd5418f6-ba06-4b8b-96ec-6e3c11a8b608")
 		)
 		(pad "2" smd roundrect
-			(at 0.48 0 180)
+			(at 0.48 0 90)
 			(size 0.56 0.62)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
@@ -48648,7 +48652,7 @@
 	(footprint "Resistor_SMD:R_0402_1005Metric"
 		(layer "B.Cu")
 		(uuid "1056c3b5-74df-4200-87bb-2e8ba7ede69c")
-		(at 118.44 124.41 180)
+		(at 160.8000 77.8000)
 		(descr "Resistor SMD 0402 (1005 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "resistor")
 		(property "Reference" "R21"
@@ -48793,7 +48797,7 @@
 			)
 		)
 		(pad "1" smd roundrect
-			(at -0.51 0 180)
+			(at -0.51 0)
 			(size 0.54 0.64)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
@@ -48802,7 +48806,7 @@
 			(uuid "51df90c0-09dd-4b5c-af39-50d157c9b9fe")
 		)
 		(pad "2" smd roundrect
-			(at 0.51 0 180)
+			(at 0.51 0)
 			(size 0.54 0.64)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
@@ -50526,7 +50530,7 @@
 	(footprint "TestPoint:TestPoint_Pad_D1.5mm"
 		(layer "B.Cu")
 		(uuid "16dde8d0-61dc-459c-bb94-e3548ef84b30")
-		(at 117.32 110.27 180)
+		(at 34.5000 37.5000)
 		(descr "SMD pad as test Point, diameter 1.5mm")
 		(tags "test point SMD pad")
 		(property "Reference" "TP2"
@@ -50641,7 +50645,7 @@
 			)
 		)
 		(pad "1" smd circle
-			(at 0 0 180)
+			(at 0 0)
 			(size 1.5 1.5)
 			(layers "B.Cu" "B.Mask")
 			(net "3V3")
@@ -51951,7 +51955,7 @@
 	(footprint "Capacitor_SMD:C_0805_2012Metric"
 		(layer "B.Cu")
 		(uuid "1aa50dac-e4a1-444a-aa2f-20e41edae036")
-		(at 145.9 116.76 180)
+		(at 157.2000 84.2000 90)
 		(descr "Capacitor SMD 0805 (2012 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf, https://docs.google.com/spreadsheets/d/1BsfQQcO9C6DZCsRaXUlFlo91Tg2WpOkGARC1WS5S8t0/edit?usp=sharing)")
 		(tags "capacitor")
 		(property "Reference" "C6"
@@ -52096,7 +52100,7 @@
 			)
 		)
 		(pad "1" smd roundrect
-			(at -0.95 0 180)
+			(at -0.95 0 90)
 			(size 1 1.45)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
@@ -52105,7 +52109,7 @@
 			(uuid "b3504be7-851b-42a8-b3cd-9ad67967b6af")
 		)
 		(pad "2" smd roundrect
-			(at 0.95 0 180)
+			(at 0.95 0 90)
 			(size 1 1.45)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
@@ -52707,7 +52711,7 @@
 	(footprint "kb60:SOIC-8_L4.9-W3.9-P1.27-LS6.0-BL"
 		(layer "B.Cu")
 		(uuid "1cb000bb-6f9c-4cf0-acac-f358c56150dd")
-		(at 181 85.1 180)
+		(at 166.5000 77.2000 90)
 		(property "Reference" "U6"
 			(at 0 6.6 0)
 			(layer "B.SilkS")
@@ -53055,7 +53059,7 @@
 			)
 		)
 		(pad "1" smd oval
-			(at -1.9 -2.6 180)
+			(at -1.9 -2.6 90)
 			(size 0.588 1.8)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "GND")
@@ -53064,7 +53068,7 @@
 			(uuid "49c21939-d01a-4ab1-ad13-477c882ed36c")
 		)
 		(pad "2" smd oval
-			(at -0.63 -2.6 180)
+			(at -0.63 -2.6 90)
 			(size 0.588 1.8)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "GND")
@@ -53073,7 +53077,7 @@
 			(uuid "9ecf08d5-63dc-4ea9-bebd-0cc755224d09")
 		)
 		(pad "3" smd oval
-			(at 0.63 -2.6 180)
+			(at 0.63 -2.6 90)
 			(size 0.588 1.8)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "GND")
@@ -53082,7 +53086,7 @@
 			(uuid "cdc0fd40-911d-4b92-9040-f9a9bef3b19c")
 		)
 		(pad "4" smd oval
-			(at 1.9 -2.6 180)
+			(at 1.9 -2.6 90)
 			(size 0.588 1.8)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "GND")
@@ -53091,7 +53095,7 @@
 			(uuid "ee54c282-9159-4ea2-99d1-0f0f84d7859b")
 		)
 		(pad "5" smd oval
-			(at 1.9 2.6 180)
+			(at 1.9 2.6 90)
 			(size 0.588 1.8)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "/I2C_SDA")
@@ -53100,7 +53104,7 @@
 			(uuid "11d7eb09-8198-49ee-af68-0b3a79d02572")
 		)
 		(pad "6" smd oval
-			(at 0.63 2.6 180)
+			(at 0.63 2.6 90)
 			(size 0.588 1.8)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "/I2C_SCL")
@@ -53109,7 +53113,7 @@
 			(uuid "be127a9c-a0b5-4fdb-a20d-bb793a07f1c7")
 		)
 		(pad "7" smd oval
-			(at -0.63 2.6 180)
+			(at -0.63 2.6 90)
 			(size 0.588 1.8)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "GND")
@@ -53118,7 +53122,7 @@
 			(uuid "5ccad80a-435f-4bbf-8a45-7d8cf5448196")
 		)
 		(pad "8" smd oval
-			(at -1.9 2.6 180)
+			(at -1.9 2.6 90)
 			(size 0.588 1.8)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "3V3")
@@ -53397,7 +53401,7 @@
 	(footprint "kb60:SOIC-8_L5.3-W5.3-P1.27-LS8.0-BL"
 		(layer "B.Cu")
 		(uuid "1ec856a1-8ed0-45fe-8fd4-c66c696b6ee4")
-		(at 144.5 85 180)
+		(at 117.0000 84.5000 90)
 		(property "Reference" "U7"
 			(at 0 7.53 0)
 			(layer "B.SilkS")
@@ -53649,7 +53653,7 @@
 			)
 		)
 		(pad "1" smd oval
-			(at -1.9 -3.53 180)
+			(at -1.9 -3.53 90)
 			(size 0.63 2.25)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "/QSPI_CS_N")
@@ -53658,7 +53662,7 @@
 			(uuid "a74ae94d-d6a6-462d-9282-601b1b023ab0")
 		)
 		(pad "2" smd oval
-			(at -0.63 -3.53 180)
+			(at -0.63 -3.53 90)
 			(size 0.63 2.25)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "/QSPI_IO1")
@@ -53667,7 +53671,7 @@
 			(uuid "ec82f6d0-f7db-4296-bc63-123945e95c02")
 		)
 		(pad "3" smd oval
-			(at 0.63 -3.53 180)
+			(at 0.63 -3.53 90)
 			(size 0.63 2.25)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "/QSPI_IO2")
@@ -53676,7 +53680,7 @@
 			(uuid "1e963dc0-2d43-4cec-ab60-2c86d9fdfe57")
 		)
 		(pad "4" smd oval
-			(at 1.9 -3.53 180)
+			(at 1.9 -3.53 90)
 			(size 0.63 2.25)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "GND")
@@ -53685,7 +53689,7 @@
 			(uuid "cd3e2bd4-392e-49e3-a690-524eda812780")
 		)
 		(pad "5" smd oval
-			(at 1.9 3.53 180)
+			(at 1.9 3.53 90)
 			(size 0.63 2.25)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "/QSPI_IO0")
@@ -53694,7 +53698,7 @@
 			(uuid "b1503b78-2df9-4b81-81ee-4326e0e3883a")
 		)
 		(pad "6" smd oval
-			(at 0.63 3.53 180)
+			(at 0.63 3.53 90)
 			(size 0.63 2.25)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "/QSPI_SCK")
@@ -53703,7 +53707,7 @@
 			(uuid "fd17a5a4-199c-4115-ba4b-bdfea20d67a5")
 		)
 		(pad "7" smd oval
-			(at -0.63 3.53 180)
+			(at -0.63 3.53 90)
 			(size 0.63 2.25)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "/QSPI_IO3")
@@ -53712,7 +53716,7 @@
 			(uuid "d0f1fbc3-0c23-438d-a59a-3fc0e5629eae")
 		)
 		(pad "8" smd oval
-			(at -1.9 3.53 180)
+			(at -1.9 3.53 90)
 			(size 0.63 2.25)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "3V3")
@@ -53736,7 +53740,7 @@
 	(footprint "Capacitor_SMD:C_0402_1005Metric"
 		(layer "B.Cu")
 		(uuid "1f1c44b2-dd74-473d-a4fe-e71be07c8c27")
-		(at 114.11 115.78 180)
+		(at 99.6000 76.2000 90)
 		(descr "Capacitor SMD 0402 (1005 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "capacitor")
 		(property "Reference" "C11"
@@ -53881,7 +53885,7 @@
 			)
 		)
 		(pad "1" smd roundrect
-			(at -0.48 0 180)
+			(at -0.48 0 90)
 			(size 0.56 0.62)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
@@ -53890,7 +53894,7 @@
 			(uuid "32584b2d-fc04-49bb-b370-3aaaff323801")
 		)
 		(pad "2" smd roundrect
-			(at 0.48 0 180)
+			(at 0.48 0 90)
 			(size 0.56 0.62)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
@@ -54458,7 +54462,7 @@
 	(footprint "TestPoint:TestPoint_Pad_D1.5mm"
 		(layer "B.Cu")
 		(uuid "2177bb0f-4e03-4ca2-bf98-2b9c2b4be12e")
-		(at 117.32 106.72 180)
+		(at 28.5000 18.8000)
 		(descr "SMD pad as test Point, diameter 1.5mm")
 		(tags "test point SMD pad")
 		(property "Reference" "TP1"
@@ -54573,7 +54577,7 @@
 			)
 		)
 		(pad "1" smd circle
-			(at 0 0 180)
+			(at 0 0)
 			(size 1.5 1.5)
 			(layers "B.Cu" "B.Mask")
 			(net "5V_SYS")
@@ -54586,7 +54590,7 @@
 	(footprint "kb60:SOD-123F_L2.8-W1.8-LS3.7-RD"
 		(layer "B.Cu")
 		(uuid "22f7cb52-6f5a-4033-ae21-69db59be1029")
-		(at 145.475 104.87 180)
+		(at 24.5000 18.8000)
 		(property "Reference" "D1"
 			(at 0 4 0)
 			(layer "B.SilkS")
@@ -54821,7 +54825,7 @@
 			)
 		)
 		(pad "1" smd rect
-			(at -1.65 0 180)
+			(at -1.65 0)
 			(size 1 1.2)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "5V_SYS")
@@ -54830,7 +54834,7 @@
 			(uuid "68c1add8-fa04-4819-a54d-a0cbf359712a")
 		)
 		(pad "2" smd rect
-			(at 1.65 0 180)
+			(at 1.65 0)
 			(size 1 1.2)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "GND")
@@ -54854,7 +54858,7 @@
 	(footprint "Resistor_SMD:R_0402_1005Metric"
 		(layer "B.Cu")
 		(uuid "2413cee3-fb0a-4081-8d16-65315e76c044")
-		(at 121.35 122.42 180)
+		(at 142.0000 79.4000 90)
 		(descr "Resistor SMD 0402 (1005 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "resistor")
 		(property "Reference" "R13"
@@ -54999,7 +55003,7 @@
 			)
 		)
 		(pad "1" smd roundrect
-			(at -0.51 0 180)
+			(at -0.51 0 90)
 			(size 0.54 0.64)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
@@ -55008,7 +55012,7 @@
 			(uuid "811eea39-2fad-47ea-b31b-446bfd4e4540")
 		)
 		(pad "2" smd roundrect
-			(at 0.51 0 180)
+			(at 0.51 0 90)
 			(size 0.54 0.64)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
@@ -55032,7 +55036,7 @@
 	(footprint "Resistor_SMD:R_0402_1005Metric"
 		(layer "B.Cu")
 		(uuid "242e66c1-e250-4bb8-9fae-1c2a5d56a4fd")
-		(at 118.44 126.4 180)
+		(at 111.6000 80.5000)
 		(descr "Resistor SMD 0402 (1005 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "resistor")
 		(property "Reference" "R22"
@@ -55177,7 +55181,7 @@
 			)
 		)
 		(pad "1" smd roundrect
-			(at -0.51 0 180)
+			(at -0.51 0)
 			(size 0.54 0.64)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
@@ -55186,7 +55190,7 @@
 			(uuid "a6205f84-897b-4229-8e1d-a86f11643779")
 		)
 		(pad "2" smd roundrect
-			(at 0.51 0 180)
+			(at 0.51 0)
 			(size 0.54 0.64)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
@@ -56077,7 +56081,7 @@
 	(footprint "Capacitor_SMD:C_0603_1608Metric"
 		(layer "B.Cu")
 		(uuid "286bab0e-6f9c-40fe-b4e6-a8c65116ace3")
-		(at 99 107.01 180)
+		(at 34.2000 43.2000 90)
 		(descr "Capacitor SMD 0603 (1608 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "capacitor")
 		(property "Reference" "C3"
@@ -56222,7 +56226,7 @@
 			)
 		)
 		(pad "1" smd roundrect
-			(at -0.775 0 180)
+			(at -0.775 0 90)
 			(size 0.9 0.95)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
@@ -56231,7 +56235,7 @@
 			(uuid "1b2a3625-094b-4024-8aa7-ad92ad9c9939")
 		)
 		(pad "2" smd roundrect
-			(at 0.775 0 180)
+			(at 0.775 0 90)
 			(size 0.9 0.95)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
@@ -57377,7 +57381,7 @@
 	(footprint "Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical"
 		(layer "B.Cu")
 		(uuid "3489a428-e122-4d7d-aa0b-c6e65a5164c1")
-		(at 152.5 77.5 90)
+		(at 83.7500 82.0000 90)
 		(descr "Through hole straight pin header, 1x03, 2.54mm pitch, single row")
 		(tags "Through hole pin header THT 1x03 2.54mm single row")
 		(property "Reference" "JX1"
@@ -57649,7 +57653,7 @@
 	(footprint "Resistor_SMD:R_0402_1005Metric"
 		(layer "B.Cu")
 		(uuid "34caea0a-3f61-4308-9f1a-364c3c94af45")
-		(at 127.17 128.39 180)
+		(at 164.6000 85.4000)
 		(descr "Resistor SMD 0402 (1005 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "resistor")
 		(property "Reference" "R4"
@@ -57794,7 +57798,7 @@
 			)
 		)
 		(pad "1" smd roundrect
-			(at -0.51 0 180)
+			(at -0.51 0)
 			(size 0.54 0.64)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
@@ -57803,7 +57807,7 @@
 			(uuid "1db56240-3e74-4488-ad46-0e24233e7556")
 		)
 		(pad "2" smd roundrect
-			(at 0.51 0 180)
+			(at 0.51 0)
 			(size 0.54 0.64)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
@@ -58929,7 +58933,7 @@
 	(footprint "Capacitor_SMD:C_0402_1005Metric"
 		(layer "B.Cu")
 		(uuid "3b730d26-0c87-46df-8b4f-531ef4be7260")
-		(at 114.11 109.87 180)
+		(at 19.5000 14.7500)
 		(descr "Capacitor SMD 0402 (1005 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "capacitor")
 		(property "Reference" "C5"
@@ -59074,7 +59078,7 @@
 			)
 		)
 		(pad "1" smd roundrect
-			(at -0.48 0 180)
+			(at -0.48 0)
 			(size 0.56 0.62)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
@@ -59083,7 +59087,7 @@
 			(uuid "5cdd17fb-1745-440f-a74a-e50c1cc25565")
 		)
 		(pad "2" smd roundrect
-			(at 0.48 0 180)
+			(at 0.48 0)
 			(size 0.56 0.62)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
@@ -59617,7 +59621,7 @@
 	(footprint "kb60:QFN-44_L5.0-W5.0-P0.4-AW20216SQNR"
 		(layer "B.Cu")
 		(uuid "3d7d5ace-9b32-4346-b917-d12e8b477067")
-		(at 99 84.5 180)
+		(at 143.5000 84.2000 180)
 		(property "Reference" "U5"
 			(at 0 6.536 0)
 			(layer "B.SilkS")
@@ -60699,7 +60703,7 @@
 	(footprint "Resistor_SMD:R_0402_1005Metric"
 		(layer "B.Cu")
 		(uuid "3df9cdf5-881f-460c-9f21-3ca1812d72ba")
-		(at 124.26 124.41 180)
+		(at 91.7500 89.5000)
 		(descr "Resistor SMD 0402 (1005 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "resistor")
 		(property "Reference" "R8"
@@ -60844,7 +60848,7 @@
 			)
 		)
 		(pad "1" smd roundrect
-			(at -0.51 0 180)
+			(at -0.51 0)
 			(size 0.54 0.64)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
@@ -60853,7 +60857,7 @@
 			(uuid "747a5e1c-47c6-41ad-a7f5-5dc4fba1030e")
 		)
 		(pad "2" smd roundrect
-			(at 0.51 0 180)
+			(at 0.51 0)
 			(size 0.54 0.64)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
@@ -61421,7 +61425,7 @@
 	(footprint "kb60:SOT-23-6_L2.9-W1.6-P0.95-LS2.8-BL"
 		(layer "B.Cu")
 		(uuid "40d38b0f-8bc8-4919-aa93-3ffea839a181")
-		(at 159.55 106.35 180)
+		(at 19.5000 10.5000)
 		(descr "USBLC6-2SC6")
 		(property "Reference" "U3"
 			(at 0 5.149 0)
@@ -61629,7 +61633,7 @@
 			)
 		)
 		(pad "1" smd rect
-			(at -0.95 -1.15 180)
+			(at -0.95 -1.15)
 			(size 0.532 1.072)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "/USB_D+")
@@ -61638,7 +61642,7 @@
 			(uuid "3f1d818c-6f39-4ec6-a536-0cd7cb392b33")
 		)
 		(pad "2" smd rect
-			(at 0 -1.15 180)
+			(at 0 -1.15)
 			(size 0.532 1.072)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "GND")
@@ -61647,7 +61651,7 @@
 			(uuid "08f89027-5933-433f-87cb-a54d8723d492")
 		)
 		(pad "3" smd rect
-			(at 0.95 -1.15 180)
+			(at 0.95 -1.15)
 			(size 0.532 1.072)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "/USB_D-")
@@ -61656,7 +61660,7 @@
 			(uuid "7ebd2906-f4b9-4576-ad6f-1a0fa929e2a8")
 		)
 		(pad "4" smd rect
-			(at 0.95 1.15 180)
+			(at 0.95 1.15)
 			(size 0.532 1.072)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "/USB_HS_D-")
@@ -61665,7 +61669,7 @@
 			(uuid "840e1700-2c10-4dd8-b617-b56ecd544dd6")
 		)
 		(pad "5" smd rect
-			(at 0 1.15 180)
+			(at 0 1.15)
 			(size 0.532 1.072)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "5V_SYS")
@@ -61674,7 +61678,7 @@
 			(uuid "1df2ddfa-c5c3-433d-959e-e37e50d6aeca")
 		)
 		(pad "6" smd rect
-			(at -0.95 1.15 180)
+			(at -0.95 1.15)
 			(size 0.532 1.072)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "/USB_HS_D+")
@@ -61698,7 +61702,7 @@
 	(footprint "Resistor_SMD:R_0603_1608Metric"
 		(layer "B.Cu")
 		(uuid "41c93ef2-b283-4b0d-aa9a-2b5936252b2a")
-		(at 99 112.03 180)
+		(at 24.2500 4.0000 90)
 		(descr "Resistor SMD 0603 (1608 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "resistor")
 		(property "Reference" "R5"
@@ -61843,7 +61847,7 @@
 			)
 		)
 		(pad "1" smd roundrect
-			(at -0.825 0 180)
+			(at -0.825 0 90)
 			(size 0.8 0.95)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
@@ -61852,7 +61856,7 @@
 			(uuid "65a792b0-c19c-43d3-a1ce-0808f317681a")
 		)
 		(pad "2" smd roundrect
-			(at 0.825 0 180)
+			(at 0.825 0 90)
 			(size 0.8 0.95)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
@@ -61876,7 +61880,7 @@
 	(footprint "Capacitor_SMD:C_0402_1005Metric"
 		(layer "B.Cu")
 		(uuid "42030803-34f3-4d26-afee-892e4400fb26")
-		(at 111.24 105.93 180)
+		(at 100.0000 90.3000)
 		(descr "Capacitor SMD 0402 (1005 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "capacitor")
 		(property "Reference" "C13"
@@ -62021,7 +62025,7 @@
 			)
 		)
 		(pad "1" smd roundrect
-			(at -0.48 0 180)
+			(at -0.48 0)
 			(size 0.56 0.62)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
@@ -62030,7 +62034,7 @@
 			(uuid "6e6493fd-c80a-41b6-a502-bc3906271df4")
 		)
 		(pad "2" smd roundrect
-			(at 0.48 0 180)
+			(at 0.48 0)
 			(size 0.56 0.62)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
@@ -62309,7 +62313,7 @@
 	(footprint "kb60:RES-ARRAY-SMD_0603-8P-L3.2-W1.6-BL"
 		(layer "B.Cu")
 		(uuid "4338e8aa-d75a-40ea-9dc1-c23957702992")
-		(at 126.155 119.375 180)
+		(at 121.8000 76.5000)
 		(descr "4.7KΩ (472) ±5%")
 		(property "Reference" "RN4"
 			(at 0 4.8 0)
@@ -62535,7 +62539,7 @@
 			)
 		)
 		(pad "1" smd rect
-			(at -1.2 -0.8 180)
+			(at -1.2 -0.8)
 			(size 0.65 0.8)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "/COL12")
@@ -62544,7 +62548,7 @@
 			(uuid "c44c4e8a-ea56-4bec-837a-f4012c43e3fe")
 		)
 		(pad "2" smd rect
-			(at -0.4 -0.8 180)
+			(at -0.4 -0.8)
 			(size 0.5 0.8)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "/COL13")
@@ -62553,7 +62557,7 @@
 			(uuid "f4ecb042-c293-4f4b-800a-172ba3232035")
 		)
 		(pad "3" smd rect
-			(at 0.4 -0.8 180)
+			(at 0.4 -0.8)
 			(size 0.5 0.8)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "unconnected-(RN4-Pad3)")
@@ -62562,7 +62566,7 @@
 			(uuid "0ce04b1b-f7b3-4797-8f9b-e42fa7e08b7b")
 		)
 		(pad "4" smd rect
-			(at 1.2 -0.8 180)
+			(at 1.2 -0.8)
 			(size 0.65 0.8)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "unconnected-(RN4-Pad4)")
@@ -62571,7 +62575,7 @@
 			(uuid "a9791a9d-507f-44b0-9463-cc833c3b50d0")
 		)
 		(pad "5" smd rect
-			(at 1.2 0.8 180)
+			(at 1.2 0.8)
 			(size 0.65 0.8)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "unconnected-(RN4-Pad5)")
@@ -62580,7 +62584,7 @@
 			(uuid "ea4f645f-02cd-4ced-917c-84039ac631dd")
 		)
 		(pad "6" smd rect
-			(at 0.4 0.8 180)
+			(at 0.4 0.8)
 			(size 0.5 0.8)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "unconnected-(RN4-Pad6)")
@@ -62589,7 +62593,7 @@
 			(uuid "94e027ea-b432-47eb-b372-98ecd3d0bf11")
 		)
 		(pad "7" smd rect
-			(at -0.4 0.8 180)
+			(at -0.4 0.8)
 			(size 0.5 0.8)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "3V3")
@@ -62598,7 +62602,7 @@
 			(uuid "60fb6b4f-253f-4b9c-b97c-36c1069f1870")
 		)
 		(pad "8" smd rect
-			(at -1.2 0.8 180)
+			(at -1.2 0.8)
 			(size 0.65 0.8)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "3V3")
@@ -62911,7 +62915,7 @@
 	(footprint "Resistor_SMD:R_0402_1005Metric"
 		(layer "B.Cu")
 		(uuid "473ae07e-9158-42e6-a063-21ed08a957d9")
-		(at 127.17 130.38 180)
+		(at 102.4000 90.3000)
 		(descr "Resistor SMD 0402 (1005 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "resistor")
 		(property "Reference" "R6"
@@ -63056,7 +63060,7 @@
 			)
 		)
 		(pad "1" smd roundrect
-			(at -0.51 0 180)
+			(at -0.51 0)
 			(size 0.54 0.64)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
@@ -63065,7 +63069,7 @@
 			(uuid "e70dab43-69c9-432c-83ee-0ad91510aae8")
 		)
 		(pad "2" smd roundrect
-			(at 0.51 0 180)
+			(at 0.51 0)
 			(size 0.54 0.64)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
@@ -65044,7 +65048,7 @@
 	(footprint "Resistor_SMD:R_0402_1005Metric"
 		(layer "B.Cu")
 		(uuid "5413f4e2-8ea5-4946-97dd-f677991ad546")
-		(at 127.17 124.41 180)
+		(at 20.5000 7.7500)
 		(descr "Resistor SMD 0402 (1005 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "resistor")
 		(property "Reference" "R2"
@@ -65189,7 +65193,7 @@
 			)
 		)
 		(pad "1" smd roundrect
-			(at -0.51 0 180)
+			(at -0.51 0)
 			(size 0.54 0.64)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
@@ -65198,7 +65202,7 @@
 			(uuid "8603baaa-aa11-4c55-96a0-fa77e1717ec6")
 		)
 		(pad "2" smd roundrect
-			(at 0.51 0 180)
+			(at 0.51 0)
 			(size 0.54 0.64)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
@@ -65222,7 +65226,7 @@
 	(footprint "Resistor_SMD:R_0402_1005Metric"
 		(layer "B.Cu")
 		(uuid "58582af9-0033-4736-9f77-cb7569131877")
-		(at 124.26 130.38 180)
+		(at 143.8000 79.4000 90)
 		(descr "Resistor SMD 0402 (1005 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "resistor")
 		(property "Reference" "R12"
@@ -65367,7 +65371,7 @@
 			)
 		)
 		(pad "1" smd roundrect
-			(at -0.51 0 180)
+			(at -0.51 0 90)
 			(size 0.54 0.64)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
@@ -65376,7 +65380,7 @@
 			(uuid "b2d43545-157d-463f-af51-abc0eaf1b540")
 		)
 		(pad "2" smd roundrect
-			(at 0.51 0 180)
+			(at 0.51 0 90)
 			(size 0.54 0.64)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
@@ -65400,7 +65404,7 @@
 	(footprint "Resistor_SMD:R_0402_1005Metric"
 		(layer "B.Cu")
 		(uuid "58ad5464-e0ca-4142-945c-b00cdd087696")
-		(at 118.44 130.38 180)
+		(at 114.2000 80.5000)
 		(descr "Resistor SMD 0402 (1005 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "resistor")
 		(property "Reference" "R24"
@@ -65545,7 +65549,7 @@
 			)
 		)
 		(pad "1" smd roundrect
-			(at -0.51 0 180)
+			(at -0.51 0)
 			(size 0.54 0.64)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
@@ -65554,7 +65558,7 @@
 			(uuid "7c176895-e4df-4e07-8cf1-f3bd9947e814")
 		)
 		(pad "2" smd roundrect
-			(at 0.51 0 180)
+			(at 0.51 0)
 			(size 0.54 0.64)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
@@ -66122,7 +66126,7 @@
 	(footprint "Resistor_SMD:R_0402_1005Metric"
 		(layer "B.Cu")
 		(uuid "5aa2bc87-a2f4-424a-b98b-ca841ab998b4")
-		(at 121.35 124.41 180)
+		(at 142.0000 89.2500 90)
 		(descr "Resistor SMD 0402 (1005 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "resistor")
 		(property "Reference" "R14"
@@ -66267,7 +66271,7 @@
 			)
 		)
 		(pad "1" smd roundrect
-			(at -0.51 0 180)
+			(at -0.51 0 90)
 			(size 0.54 0.64)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
@@ -66276,7 +66280,7 @@
 			(uuid "e5be7372-3505-4ed9-b923-c0f56becaedb")
 		)
 		(pad "2" smd roundrect
-			(at 0.51 0 180)
+			(at 0.51 0 90)
 			(size 0.54 0.64)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
@@ -66555,7 +66559,7 @@
 	(footprint "Resistor_SMD:R_0402_1005Metric"
 		(layer "B.Cu")
 		(uuid "5f967947-bf6f-45e2-9deb-5082b74f190d")
-		(at 124.26 122.42 180)
+		(at 91.7500 87.7500)
 		(descr "Resistor SMD 0402 (1005 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "resistor")
 		(property "Reference" "R7"
@@ -66700,7 +66704,7 @@
 			)
 		)
 		(pad "1" smd roundrect
-			(at -0.51 0 180)
+			(at -0.51 0)
 			(size 0.54 0.64)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
@@ -66709,7 +66713,7 @@
 			(uuid "83a6a843-c632-439e-9f91-bee3e226b0e0")
 		)
 		(pad "2" smd roundrect
-			(at 0.51 0 180)
+			(at 0.51 0)
 			(size 0.54 0.64)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
@@ -66733,7 +66737,7 @@
 	(footprint "kb60:AT32F408RxT7-7_LQFP-64_L7.0-W7.0-P0.40-LS9.0-BL"
 		(layer "B.Cu")
 		(uuid "608c2949-c8e0-424a-bff3-eedbd7ffaa32")
-		(at 163.5 85 180)
+		(at 98.2000 83.8000)
 		(property "Reference" "U1"
 			(at 0 5.825 0)
 			(layer "B.SilkS")
@@ -68615,7 +68619,7 @@
 			)
 		)
 		(pad "1" smd oval
-			(at -3 -4.15 180)
+			(at -3 -4.15)
 			(size 0.2 1.4)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "3V3")
@@ -68624,7 +68628,7 @@
 			(uuid "aadf7502-ab95-4d84-a169-1f709864e3c2")
 		)
 		(pad "2" smd oval
-			(at -2.6 -4.15 180)
+			(at -2.6 -4.15)
 			(size 0.2 1.4)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "/COL13")
@@ -68633,7 +68637,7 @@
 			(uuid "8bc5021c-cfdb-4874-9d27-c4b07ec9169c")
 		)
 		(pad "3" smd oval
-			(at -2.2 -4.15 180)
+			(at -2.2 -4.15)
 			(size 0.2 1.4)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "unconnected-(U1-PC14{slash}LEXT_IN-Pad3)")
@@ -68642,7 +68646,7 @@
 			(uuid "2977472b-802a-48e5-9780-389a4e6658d7")
 		)
 		(pad "4" smd oval
-			(at -1.8 -4.15 180)
+			(at -1.8 -4.15)
 			(size 0.2 1.4)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "unconnected-(U1-PC15{slash}LEXT_OUT-Pad4)")
@@ -68651,7 +68655,7 @@
 			(uuid "0e5dba99-a6c1-4575-b868-859d27aee1c8")
 		)
 		(pad "5" smd oval
-			(at -1.4 -4.15 180)
+			(at -1.4 -4.15)
 			(size 0.2 1.4)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "Net-(U1-PF0{slash}HEXT_IN)")
@@ -68660,7 +68664,7 @@
 			(uuid "ebe0529e-de87-4872-af88-3cc18a70793a")
 		)
 		(pad "6" smd oval
-			(at -1 -4.15 180)
+			(at -1 -4.15)
 			(size 0.2 1.4)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "Net-(U1-PF1{slash}HEXT_OUT)")
@@ -68669,7 +68673,7 @@
 			(uuid "dea0a230-fa57-4cde-b1d4-880e0ae2a898")
 		)
 		(pad "7" smd oval
-			(at -0.6 -4.15 180)
+			(at -0.6 -4.15)
 			(size 0.2 1.4)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "/NRST")
@@ -68678,7 +68682,7 @@
 			(uuid "86c7d308-c9ee-465e-b004-a04c87c1f8d1")
 		)
 		(pad "8" smd oval
-			(at -0.2 -4.15 180)
+			(at -0.2 -4.15)
 			(size 0.2 1.4)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "/COL0")
@@ -68687,7 +68691,7 @@
 			(uuid "34013619-dfb0-4ec7-9f0f-38b7448864b9")
 		)
 		(pad "9" smd oval
-			(at 0.2 -4.15 180)
+			(at 0.2 -4.15)
 			(size 0.2 1.4)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "/COL1")
@@ -68696,7 +68700,7 @@
 			(uuid "456829fb-b9b6-4997-ba34-a3cf7b7e7642")
 		)
 		(pad "10" smd oval
-			(at 0.6 -4.15 180)
+			(at 0.6 -4.15)
 			(size 0.2 1.4)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "/COL2")
@@ -68705,7 +68709,7 @@
 			(uuid "fc5bbefc-bd62-457e-9b43-ffeac925ece7")
 		)
 		(pad "11" smd oval
-			(at 1 -4.15 180)
+			(at 1 -4.15)
 			(size 0.2 1.4)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "/COL3")
@@ -68714,7 +68718,7 @@
 			(uuid "ce38ee9e-017c-4163-8e60-94ab7a52e9b3")
 		)
 		(pad "12" smd oval
-			(at 1.4 -4.15 180)
+			(at 1.4 -4.15)
 			(size 0.2 1.4)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "GND")
@@ -68723,7 +68727,7 @@
 			(uuid "fc694c41-8b81-482a-ab17-7a0b6c149775")
 		)
 		(pad "13" smd oval
-			(at 1.8 -4.15 180)
+			(at 1.8 -4.15)
 			(size 0.2 1.4)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "Net-(U1-VDDA)")
@@ -68732,7 +68736,7 @@
 			(uuid "e9f2d19a-9d7f-4599-acff-d6f61e7310c1")
 		)
 		(pad "14" smd oval
-			(at 2.2 -4.15 180)
+			(at 2.2 -4.15)
 			(size 0.2 1.4)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "unconnected-(U1-PA0-Pad14)")
@@ -68741,7 +68745,7 @@
 			(uuid "5f202215-bc7c-4989-a68c-06887881f372")
 		)
 		(pad "15" smd oval
-			(at 2.6 -4.15 180)
+			(at 2.6 -4.15)
 			(size 0.2 1.4)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "unconnected-(U1-PA1-Pad15)")
@@ -68750,7 +68754,7 @@
 			(uuid "c4463ef0-19fa-45c9-8945-47585d924b0e")
 		)
 		(pad "16" smd oval
-			(at 3 -4.15 180)
+			(at 3 -4.15)
 			(size 0.2 1.4)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "unconnected-(U1-PA2-Pad16)")
@@ -68759,7 +68763,7 @@
 			(uuid "5c9328a0-8e8b-4b98-b22e-321c1ad008e3")
 		)
 		(pad "17" smd oval
-			(at 4.15 -3 180)
+			(at 4.15 -3)
 			(size 1.4 0.2)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "/LED_EN")
@@ -68768,7 +68772,7 @@
 			(uuid "7271c672-1c1b-4de3-91ea-84b45dae7f06")
 		)
 		(pad "18" smd oval
-			(at 4.15 -2.6 180)
+			(at 4.15 -2.6)
 			(size 1.4 0.2)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "/LED_PWR_EN")
@@ -68777,7 +68781,7 @@
 			(uuid "11bf0f5f-4d90-4a9d-a869-0ea16a849f0f")
 		)
 		(pad "19" smd oval
-			(at 4.15 -2.2 180)
+			(at 4.15 -2.2)
 			(size 1.4 0.2)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "unconnected-(U1-PF5-Pad19)")
@@ -68786,7 +68790,7 @@
 			(uuid "a5e0b04d-8a44-4914-b931-6e66190e1a8e")
 		)
 		(pad "20" smd oval
-			(at 4.15 -1.8 180)
+			(at 4.15 -1.8)
 			(size 1.4 0.2)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "/LED_CS_N")
@@ -68795,7 +68799,7 @@
 			(uuid "d4bc6600-3e3f-45ff-90d7-a0f75e0b49dc")
 		)
 		(pad "21" smd oval
-			(at 4.15 -1.4 180)
+			(at 4.15 -1.4)
 			(size 1.4 0.2)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "/LED_SCK")
@@ -68804,7 +68808,7 @@
 			(uuid "07f40507-c58d-45f5-b057-4f20e072ea11")
 		)
 		(pad "22" smd oval
-			(at 4.15 -1 180)
+			(at 4.15 -1)
 			(size 1.4 0.2)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "/LED_MISO")
@@ -68813,7 +68817,7 @@
 			(uuid "7d35d1d0-672b-459c-983c-e0561fe68163")
 		)
 		(pad "23" smd oval
-			(at 4.15 -0.6 180)
+			(at 4.15 -0.6)
 			(size 1.4 0.2)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "/LED_MOSI")
@@ -68822,7 +68826,7 @@
 			(uuid "0d0e8e60-df78-4ffa-ab77-616602d9555d")
 		)
 		(pad "24" smd oval
-			(at 4.15 -0.2 180)
+			(at 4.15 -0.2)
 			(size 1.4 0.2)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "/COL4")
@@ -68831,7 +68835,7 @@
 			(uuid "a7e2fabc-f11e-4a1e-b9c6-5328eb7d979c")
 		)
 		(pad "25" smd oval
-			(at 4.15 0.2 180)
+			(at 4.15 0.2)
 			(size 1.4 0.2)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "/COL5")
@@ -68840,7 +68844,7 @@
 			(uuid "a211795e-a3f8-4398-9124-31bdd24e9a6a")
 		)
 		(pad "26" smd oval
-			(at 4.15 0.6 180)
+			(at 4.15 0.6)
 			(size 1.4 0.2)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "/QSPI_IO0")
@@ -68849,7 +68853,7 @@
 			(uuid "9dc6dcd8-51bc-438f-bdb4-d6bef1fb03f5")
 		)
 		(pad "27" smd oval
-			(at 4.15 1 180)
+			(at 4.15 1)
 			(size 1.4 0.2)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "/QSPI_SCK")
@@ -68858,7 +68862,7 @@
 			(uuid "d9efdbac-7568-4c48-bd0e-c2ea4a2284d9")
 		)
 		(pad "28" smd oval
-			(at 4.15 1.4 180)
+			(at 4.15 1.4)
 			(size 1.4 0.2)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "/QSPI_IO3")
@@ -68867,7 +68871,7 @@
 			(uuid "5ad01690-21ad-498a-8108-f1dc81125489")
 		)
 		(pad "29" smd oval
-			(at 4.15 1.8 180)
+			(at 4.15 1.8)
 			(size 1.4 0.2)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "/QSPI_CS_N")
@@ -68876,7 +68880,7 @@
 			(uuid "8c7b1847-43a7-4846-96c1-4f9282d1de39")
 		)
 		(pad "30" smd oval
-			(at 4.15 2.2 180)
+			(at 4.15 2.2)
 			(size 1.4 0.2)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "/QSPI_IO1")
@@ -68885,7 +68889,7 @@
 			(uuid "c031e67e-e8ca-40f2-b26a-a6ac44d843da")
 		)
 		(pad "31" smd oval
-			(at 4.15 2.6 180)
+			(at 4.15 2.6)
 			(size 1.4 0.2)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "GND")
@@ -68894,7 +68898,7 @@
 			(uuid "39caf2df-389b-45a9-beac-aae7f0ed324d")
 		)
 		(pad "32" smd oval
-			(at 4.15 3 180)
+			(at 4.15 3)
 			(size 1.4 0.2)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "/QSPI_IO2")
@@ -68903,7 +68907,7 @@
 			(uuid "96988e9e-1ffa-4b93-aa00-f5e094f30b12")
 		)
 		(pad "33" smd oval
-			(at 3 4.15 180)
+			(at 3 4.15)
 			(size 0.2 1.4)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "Net-(U1-OTGHS1_R)")
@@ -68912,7 +68916,7 @@
 			(uuid "076cce12-e7ef-4beb-94c1-eb6ec0c0eedb")
 		)
 		(pad "34" smd oval
-			(at 2.6 4.15 180)
+			(at 2.6 4.15)
 			(size 0.2 1.4)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "/USB_HS_D-")
@@ -68921,7 +68925,7 @@
 			(uuid "cc00bdbd-55be-4563-9360-5b8f9651474e")
 		)
 		(pad "35" smd oval
-			(at 2.2 4.15 180)
+			(at 2.2 4.15)
 			(size 0.2 1.4)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "/USB_HS_D+")
@@ -68930,7 +68934,7 @@
 			(uuid "3c4c815f-664e-405b-85ee-5cc9fb9beef3")
 		)
 		(pad "36" smd oval
-			(at 1.8 4.15 180)
+			(at 1.8 4.15)
 			(size 0.2 1.4)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "3V3")
@@ -68939,7 +68943,7 @@
 			(uuid "36b1c471-d2fe-4602-937f-4c9c9ba8fbf6")
 		)
 		(pad "37" smd oval
-			(at 1.4 4.15 180)
+			(at 1.4 4.15)
 			(size 0.2 1.4)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "/COL6")
@@ -68948,7 +68952,7 @@
 			(uuid "36d0d505-c8fd-4bb8-b49a-e8c31ea54bb1")
 		)
 		(pad "38" smd oval
-			(at 1 4.15 180)
+			(at 1 4.15)
 			(size 0.2 1.4)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "/COL7")
@@ -68957,7 +68961,7 @@
 			(uuid "47e22c7b-9267-4310-87de-9e10f3b66490")
 		)
 		(pad "39" smd oval
-			(at 0.6 4.15 180)
+			(at 0.6 4.15)
 			(size 0.2 1.4)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "/COL8")
@@ -68966,7 +68970,7 @@
 			(uuid "00e40949-53ae-4869-bec7-37a3d6987c9f")
 		)
 		(pad "40" smd oval
-			(at 0.2 4.15 180)
+			(at 0.2 4.15)
 			(size 0.2 1.4)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "/COL9")
@@ -68975,7 +68979,7 @@
 			(uuid "383c6a10-69e3-45ee-b504-c851c318426f")
 		)
 		(pad "41" smd oval
-			(at -0.2 4.15 180)
+			(at -0.2 4.15)
 			(size 0.2 1.4)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "/ROW0")
@@ -68984,7 +68988,7 @@
 			(uuid "3d79b6a9-8055-419b-964d-b0533a32b718")
 		)
 		(pad "42" smd oval
-			(at -0.6 4.15 180)
+			(at -0.6 4.15)
 			(size 0.2 1.4)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "/ROW1")
@@ -68993,7 +68997,7 @@
 			(uuid "53b4aed1-efd9-4622-858f-6907c9bb6c63")
 		)
 		(pad "43" smd oval
-			(at -1 4.15 180)
+			(at -1 4.15)
 			(size 0.2 1.4)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "/ROW2")
@@ -69002,7 +69006,7 @@
 			(uuid "f7dd98db-37bf-433c-9eea-bae766034081")
 		)
 		(pad "44" smd oval
-			(at -1.4 4.15 180)
+			(at -1.4 4.15)
 			(size 0.2 1.4)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "/ROW3")
@@ -69011,7 +69015,7 @@
 			(uuid "fe5962cb-d57b-445b-98c4-5ec68495a177")
 		)
 		(pad "45" smd oval
-			(at -1.8 4.15 180)
+			(at -1.8 4.15)
 			(size 0.2 1.4)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "/ROW4")
@@ -69020,7 +69024,7 @@
 			(uuid "793248bc-c458-470e-9aaf-b7f17add11ed")
 		)
 		(pad "46" smd oval
-			(at -2.2 4.15 180)
+			(at -2.2 4.15)
 			(size 0.2 1.4)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "/SWDIO")
@@ -69029,7 +69033,7 @@
 			(uuid "d0fb3a42-74ce-4e55-bad0-2d483167b236")
 		)
 		(pad "47" smd oval
-			(at -2.6 4.15 180)
+			(at -2.6 4.15)
 			(size 0.2 1.4)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "/DBG_RX")
@@ -69038,7 +69042,7 @@
 			(uuid "b5ee7cb4-8478-4fd8-8423-8a65864adff4")
 		)
 		(pad "48" smd oval
-			(at -3 4.15 180)
+			(at -3 4.15)
 			(size 0.2 1.4)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "/DBG_TX")
@@ -69047,7 +69051,7 @@
 			(uuid "9b6731bf-bcf8-4e43-aab7-66e4b180fdc8")
 		)
 		(pad "49" smd oval
-			(at -4.15 3 180)
+			(at -4.15 3)
 			(size 1.4 0.2)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "/SWCLK")
@@ -69056,7 +69060,7 @@
 			(uuid "a389e14d-fc0f-40a6-95aa-c6ff19bd61ad")
 		)
 		(pad "50" smd oval
-			(at -4.15 2.6 180)
+			(at -4.15 2.6)
 			(size 1.4 0.2)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "unconnected-(U1-PA15-Pad50)")
@@ -69065,7 +69069,7 @@
 			(uuid "e7ca07a7-9a90-400e-aeeb-f7a3906836ea")
 		)
 		(pad "51" smd oval
-			(at -4.15 2.2 180)
+			(at -4.15 2.2)
 			(size 1.4 0.2)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "/COL10")
@@ -69074,7 +69078,7 @@
 			(uuid "c475e285-9d50-4eaf-9c3d-bb916ddf70fa")
 		)
 		(pad "52" smd oval
-			(at -4.15 1.8 180)
+			(at -4.15 1.8)
 			(size 1.4 0.2)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "/COL11")
@@ -69083,7 +69087,7 @@
 			(uuid "c4be9ce0-12ca-4b3b-b62a-539ac8b96427")
 		)
 		(pad "53" smd oval
-			(at -4.15 1.4 180)
+			(at -4.15 1.4)
 			(size 1.4 0.2)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "/COL12")
@@ -69092,7 +69096,7 @@
 			(uuid "f45ea20d-ff9a-4f0c-b1a2-992ce80218c7")
 		)
 		(pad "54" smd oval
-			(at -4.15 1 180)
+			(at -4.15 1)
 			(size 1.4 0.2)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "unconnected-(U1-PD2-Pad54)")
@@ -69101,7 +69105,7 @@
 			(uuid "34a99962-614f-4e01-8b0c-1bcdf5132946")
 		)
 		(pad "55" smd oval
-			(at -4.15 0.6 180)
+			(at -4.15 0.6)
 			(size 1.4 0.2)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "unconnected-(U1-PB3-Pad55)")
@@ -69110,7 +69114,7 @@
 			(uuid "7b5d406f-a86c-4331-b5a2-1c10884db311")
 		)
 		(pad "56" smd oval
-			(at -4.15 0.2 180)
+			(at -4.15 0.2)
 			(size 1.4 0.2)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "unconnected-(U1-PB4-Pad56)")
@@ -69119,7 +69123,7 @@
 			(uuid "96a0d621-e633-413d-bfd5-4f80d620014b")
 		)
 		(pad "57" smd oval
-			(at -4.15 -0.2 180)
+			(at -4.15 -0.2)
 			(size 1.4 0.2)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "unconnected-(U1-PB5-Pad57)")
@@ -69128,7 +69132,7 @@
 			(uuid "2ba77df3-224b-48fd-aa98-2dd599e4c3fd")
 		)
 		(pad "58" smd oval
-			(at -4.15 -0.6 180)
+			(at -4.15 -0.6)
 			(size 1.4 0.2)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "/I2C_SCL")
@@ -69137,7 +69141,7 @@
 			(uuid "7879f794-c829-4dfc-a725-45f7b7c7c094")
 		)
 		(pad "59" smd oval
-			(at -4.15 -1 180)
+			(at -4.15 -1)
 			(size 1.4 0.2)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "/I2C_SDA")
@@ -69146,7 +69150,7 @@
 			(uuid "ae8cb125-ce46-4f77-9939-0d691fd66faf")
 		)
 		(pad "60" smd oval
-			(at -4.15 -1.4 180)
+			(at -4.15 -1.4)
 			(size 1.4 0.2)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "Net-(U1-BOOT0{slash}PF11)")
@@ -69155,7 +69159,7 @@
 			(uuid "39953c6e-66c1-46c8-ab24-9214d8e85d36")
 		)
 		(pad "61" smd oval
-			(at -4.15 -1.8 180)
+			(at -4.15 -1.8)
 			(size 1.4 0.2)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "unconnected-(U1-PB8-Pad61)")
@@ -69164,7 +69168,7 @@
 			(uuid "a5146003-84d5-48f3-8505-174743f54a3e")
 		)
 		(pad "62" smd oval
-			(at -4.15 -2.2 180)
+			(at -4.15 -2.2)
 			(size 1.4 0.2)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "unconnected-(U1-PB9-Pad62)")
@@ -69173,7 +69177,7 @@
 			(uuid "61a53545-dadd-4f5d-aa89-a93a120ffba6")
 		)
 		(pad "63" smd oval
-			(at -4.15 -2.6 180)
+			(at -4.15 -2.6)
 			(size 1.4 0.2)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "GND")
@@ -69182,7 +69186,7 @@
 			(uuid "0e2595a9-8677-46d1-8b54-e6fb640c8269")
 		)
 		(pad "64" smd oval
-			(at -4.15 -3 180)
+			(at -4.15 -3)
 			(size 1.4 0.2)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "3V3")
@@ -69960,7 +69964,7 @@
 	(footprint "Capacitor_SMD:C_0402_1005Metric"
 		(layer "B.Cu")
 		(uuid "67d8bdb3-ff54-41fc-a389-e6cdf5a2ef16")
-		(at 108.37 109.87 180)
+		(at 171.8000 77.2000 90)
 		(descr "Capacitor SMD 0402 (1005 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "capacitor")
 		(property "Reference" "C30"
@@ -70105,7 +70109,7 @@
 			)
 		)
 		(pad "1" smd roundrect
-			(at -0.48 0 180)
+			(at -0.48 0 90)
 			(size 0.56 0.62)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
@@ -70114,7 +70118,7 @@
 			(uuid "187a1722-0596-4153-bf31-d5da0bc9b755")
 		)
 		(pad "2" smd roundrect
-			(at 0.48 0 180)
+			(at 0.48 0 90)
 			(size 0.56 0.62)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
@@ -70427,7 +70431,7 @@
 	(footprint "Resistor_SMD:R_0402_1005Metric"
 		(layer "B.Cu")
 		(uuid "68314920-b6c2-4675-81ec-ec734e464161")
-		(at 124.26 128.39 180)
+		(at 145.6000 79.4000 90)
 		(descr "Resistor SMD 0402 (1005 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "resistor")
 		(property "Reference" "R11"
@@ -70572,7 +70576,7 @@
 			)
 		)
 		(pad "1" smd roundrect
-			(at -0.51 0 180)
+			(at -0.51 0 90)
 			(size 0.54 0.64)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
@@ -70581,7 +70585,7 @@
 			(uuid "e69b62e1-1209-4828-bb83-e644af5aeac9")
 		)
 		(pad "2" smd roundrect
-			(at 0.51 0 180)
+			(at 0.51 0 90)
 			(size 0.54 0.64)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
@@ -71149,7 +71153,7 @@
 	(footprint "kb60:SOT-23-5_L3.0-W1.7-P0.95-LS2.8-BL"
 		(layer "B.Cu")
 		(uuid "7153f760-38f8-4a0f-b4ab-4db58468f520")
-		(at 160.55 118.15 180)
+		(at 161.5000 84.2000)
 		(property "Reference" "U4"
 			(at 0 5.154 0)
 			(layer "B.SilkS")
@@ -71380,7 +71384,7 @@
 			)
 		)
 		(pad "1" smd rect
-			(at -0.95 -1.15 180)
+			(at -0.95 -1.15)
 			(size 0.49 1.157)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "/5V_LED")
@@ -71389,7 +71393,7 @@
 			(uuid "58e1f6ba-7eb5-4485-a4cc-9210d8eccad8")
 		)
 		(pad "2" smd rect
-			(at 0 -1.15 180)
+			(at 0 -1.15)
 			(size 0.49 1.157)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "GND")
@@ -71398,7 +71402,7 @@
 			(uuid "a0d974c7-3ad2-469d-a759-edf703e8d76d")
 		)
 		(pad "3" smd rect
-			(at 0.95 -1.15 180)
+			(at 0.95 -1.15)
 			(size 0.49 1.157)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "Net-(U4-ISET)")
@@ -71407,7 +71411,7 @@
 			(uuid "6dc6d0c0-bcfe-4944-a78c-a0963bfd65e1")
 		)
 		(pad "4" smd rect
-			(at 0.95 1.15 180)
+			(at 0.95 1.15)
 			(size 0.49 1.175)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "/LED_PWR_EN")
@@ -71416,7 +71420,7 @@
 			(uuid "48e845fc-1b9e-4527-8038-ae86755adff9")
 		)
 		(pad "5" smd rect
-			(at -0.95 1.15 180)
+			(at -0.95 1.15)
 			(size 0.49 1.175)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "5V_SYS")
@@ -71695,7 +71699,7 @@
 	(footprint "Capacitor_SMD:C_0402_1005Metric"
 		(layer "B.Cu")
 		(uuid "736e2f5f-0dd0-4b2f-9ad6-4713e75fbb1c")
-		(at 108.37 105.93 180)
+		(at 148.0000 84.2000 90)
 		(descr "Capacitor SMD 0402 (1005 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "capacitor")
 		(property "Reference" "C22"
@@ -71840,7 +71844,7 @@
 			)
 		)
 		(pad "1" smd roundrect
-			(at -0.48 0 180)
+			(at -0.48 0 90)
 			(size 0.56 0.62)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
@@ -71849,7 +71853,7 @@
 			(uuid "319a589a-033c-46a9-9daf-c074d4320ef7")
 		)
 		(pad "2" smd roundrect
-			(at 0.48 0 180)
+			(at 0.48 0 90)
 			(size 0.56 0.62)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
@@ -72417,7 +72421,7 @@
 	(footprint "kb60:SW-SMD_4P-L5.1-W5.1-P3.70-LS6.5-TL_H1.5"
 		(layer "B.Cu")
 		(uuid "75f30cc3-fd44-4fc5-8d8a-317d8822a6ce")
-		(at 95.5 90.35 180)
+		(at 86.7500 89.7500)
 		(property "Reference" "SW2"
 			(at 0 5.85 0)
 			(layer "B.SilkS")
@@ -72793,7 +72797,7 @@
 			)
 		)
 		(pad "1" smd rect
-			(at -3 1.85 180)
+			(at -3 1.85)
 			(size 1 0.75)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "3V3")
@@ -72802,7 +72806,7 @@
 			(uuid "65223d5c-e133-4a29-88e6-46d0c7981e20")
 		)
 		(pad "2" smd rect
-			(at 3 1.85 180)
+			(at 3 1.85)
 			(size 1 0.75)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "3V3")
@@ -72811,7 +72815,7 @@
 			(uuid "8a5fd6a4-dae1-4009-bee6-b32dabc6e09a")
 		)
 		(pad "3" smd rect
-			(at -3 -1.85 180)
+			(at -3 -1.85)
 			(size 1 0.75)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "Net-(SW2-C)")
@@ -72820,7 +72824,7 @@
 			(uuid "8a15194a-64e6-4392-9b0c-99628a7e58bc")
 		)
 		(pad "4" smd rect
-			(at 3 -1.85 180)
+			(at 3 -1.85)
 			(size 1 0.75)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "Net-(SW2-C)")
@@ -74731,7 +74735,7 @@
 	(footprint "Resistor_SMD:R_0402_1005Metric"
 		(layer "B.Cu")
 		(uuid "87878bdb-28be-4dd6-a3c0-00765ed68df6")
-		(at 118.44 128.39 180)
+		(at 111.0000 82.0000)
 		(descr "Resistor SMD 0402 (1005 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "resistor")
 		(property "Reference" "R23"
@@ -74876,7 +74880,7 @@
 			)
 		)
 		(pad "1" smd roundrect
-			(at -0.51 0 180)
+			(at -0.51 0)
 			(size 0.54 0.64)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
@@ -74885,7 +74889,7 @@
 			(uuid "3aec7c91-3895-435c-993a-12f5e53ec3f6")
 		)
 		(pad "2" smd roundrect
-			(at 0.51 0 180)
+			(at 0.51 0)
 			(size 0.54 0.64)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
@@ -75453,7 +75457,7 @@
 	(footprint "kb60:SOT-223_L6.5-W3.5-P2.30-LS7.0-BR"
 		(layer "B.Cu")
 		(uuid "88453a6c-0001-4087-a44a-07f16b310ecb")
-		(at 173.5 104.5 180)
+		(at 29.5000 41.2000 90)
 		(property "Reference" "U2"
 			(at 0 6.3 0)
 			(layer "B.SilkS")
@@ -75683,7 +75687,7 @@
 			)
 		)
 		(pad "1" smd rect
-			(at 2.86 -2.3 180)
+			(at 2.86 -2.3 90)
 			(size 2.465 1.05)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "5V_SYS")
@@ -75692,7 +75696,7 @@
 			(uuid "13d22b9a-4820-409c-8eda-c07754a86319")
 		)
 		(pad "2" smd rect
-			(at 2.86 0 180)
+			(at 2.86 0 90)
 			(size 2.465 1.05)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "GND")
@@ -75701,7 +75705,7 @@
 			(uuid "07f5c515-88ca-4367-8e57-e3e58e1c5e0c")
 		)
 		(pad "3" smd rect
-			(at 2.86 2.3 180)
+			(at 2.86 2.3 90)
 			(size 2.465 1.05)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "3V3")
@@ -75710,7 +75714,7 @@
 			(uuid "8a07f667-cee2-4628-82a2-608bbc1af68e")
 		)
 		(pad "4" smd rect
-			(at -2.86 0 180)
+			(at -2.86 0 90)
 			(size 2.465 3.54)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "GND")
@@ -77145,7 +77149,7 @@
 	(footprint "Capacitor_SMD:C_0402_1005Metric"
 		(layer "B.Cu")
 		(uuid "8fb3b7c1-ddce-48db-bbff-d7358c813905")
-		(at 114.11 107.9 180)
+		(at 32.5000 46.2500)
 		(descr "Capacitor SMD 0402 (1005 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "capacitor")
 		(property "Reference" "C4"
@@ -77290,7 +77294,7 @@
 			)
 		)
 		(pad "1" smd roundrect
-			(at -0.48 0 180)
+			(at -0.48 0)
 			(size 0.56 0.62)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
@@ -77299,7 +77303,7 @@
 			(uuid "297f99f6-ce27-4303-9984-989a0b87062a")
 		)
 		(pad "2" smd roundrect
-			(at 0.48 0 180)
+			(at 0.48 0)
 			(size 0.56 0.62)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
@@ -78156,7 +78160,7 @@
 	(footprint "Connector_PinHeader_2.54mm:PinHeader_1x05_P2.54mm_Vertical"
 		(layer "B.Cu")
 		(uuid "94c4110f-38b1-4512-ad31-2720da55574b")
-		(at 169.04 77.5 90)
+		(at 69.7500 89.5000)
 		(descr "Through hole straight pin header, 1x05, 2.54mm pitch, single row")
 		(tags "Through hole pin header THT 1x05 2.54mm single row")
 		(property "Reference" "J2"
@@ -78380,7 +78384,7 @@
 			)
 		)
 		(pad "1" thru_hole rect
-			(at 0 0 90)
+			(at 0 0)
 			(size 1.7 1.7)
 			(drill 1)
 			(layers "*.Cu" "*.Mask")
@@ -78391,7 +78395,7 @@
 			(uuid "97c02632-b1f0-4a71-9a66-268df0e1d08d")
 		)
 		(pad "2" thru_hole circle
-			(at 0 -2.54 90)
+			(at 0 -2.54)
 			(size 1.7 1.7)
 			(drill 1)
 			(layers "*.Cu" "*.Mask")
@@ -78402,7 +78406,7 @@
 			(uuid "6cbb1d9e-0041-4224-8cea-af30c16c70c4")
 		)
 		(pad "3" thru_hole circle
-			(at 0 -5.08 90)
+			(at 0 -5.08)
 			(size 1.7 1.7)
 			(drill 1)
 			(layers "*.Cu" "*.Mask")
@@ -78413,7 +78417,7 @@
 			(uuid "5505e353-330d-4ca0-b37e-f8c9e0e50019")
 		)
 		(pad "4" thru_hole circle
-			(at 0 -7.62 90)
+			(at 0 -7.62)
 			(size 1.7 1.7)
 			(drill 1)
 			(layers "*.Cu" "*.Mask")
@@ -78424,7 +78428,7 @@
 			(uuid "ec30ae86-dae7-42e1-a567-af80a853a288")
 		)
 		(pad "5" thru_hole circle
-			(at 0 -10.16 90)
+			(at 0 -10.16)
 			(size 1.7 1.7)
 			(drill 1)
 			(layers "*.Cu" "*.Mask")
@@ -78705,7 +78709,7 @@
 	(footprint "Capacitor_SMD:C_0603_1608Metric"
 		(layer "B.Cu")
 		(uuid "954eb675-bdfb-474e-8014-025d5a98a212")
-		(at 99 109.52 180)
+		(at 91.6000 84.5000 90)
 		(descr "Capacitor SMD 0603 (1608 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "capacitor")
 		(property "Reference" "C15"
@@ -78850,7 +78854,7 @@
 			)
 		)
 		(pad "1" smd roundrect
-			(at -0.775 0 180)
+			(at -0.775 0 90)
 			(size 0.9 0.95)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
@@ -78859,7 +78863,7 @@
 			(uuid "8b8ad4fd-f6a2-47bc-a65f-1bf84e1cba5c")
 		)
 		(pad "2" smd roundrect
-			(at 0.775 0 180)
+			(at 0.775 0 90)
 			(size 0.9 0.95)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
@@ -80192,7 +80196,7 @@
 	(footprint "kb60:L0402"
 		(layer "B.Cu")
 		(uuid "a133ddb8-9f32-4a44-8924-c34b86b1ede6")
-		(at 146.48 119.33 180)
+		(at 102.2000 76.2000 90)
 		(descr "600Ω @100MHz")
 		(property "Reference" "FB1"
 			(at 0 4 0)
@@ -80458,7 +80462,7 @@
 			)
 		)
 		(pad "1" smd rect
-			(at -0.42 0 180)
+			(at -0.42 0 90)
 			(size 0.54 0.54)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "3V3")
@@ -80467,7 +80471,7 @@
 			(uuid "75801edd-8a68-4f74-8a3c-6bace8453b30")
 		)
 		(pad "2" smd rect
-			(at 0.42 0 180)
+			(at 0.42 0 90)
 			(size 0.54 0.54)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "Net-(U1-VDDA)")
@@ -80491,7 +80495,7 @@
 	(footprint "kb60:CRYSTAL-SMD_4P-L3.2-W2.5-BL"
 		(layer "B.Cu")
 		(uuid "a138faca-6b4e-46f8-a7bd-83ad1d87b8b9")
-		(at 99.38 120.08 180)
+		(at 96.5000 76.2000)
 		(descr "YSX321SL 12MHZ 20PF 10PPM -40~+85℃")
 		(property "Reference" "Y1"
 			(at 0 4.85 0)
@@ -80728,7 +80732,7 @@
 			)
 		)
 		(pad "1" smd rect
-			(at -1.1 -0.85 180)
+			(at -1.1 -0.85)
 			(size 1.4 1.2)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "Net-(U1-PF0{slash}HEXT_IN)")
@@ -80737,7 +80741,7 @@
 			(uuid "848995bc-5d34-4cff-9238-dc6a276fc6cb")
 		)
 		(pad "2" smd rect
-			(at 1.1 -0.85 180)
+			(at 1.1 -0.85)
 			(size 1.4 1.2)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "GND")
@@ -80746,7 +80750,7 @@
 			(uuid "fbf3220e-26fc-4aca-bd36-8088b9559333")
 		)
 		(pad "3" smd rect
-			(at 1.1 0.85 180)
+			(at 1.1 0.85)
 			(size 1.4 1.2)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "Net-(U1-PF1{slash}HEXT_OUT)")
@@ -80755,7 +80759,7 @@
 			(uuid "a894666a-ad64-431b-890a-b1a39874d888")
 		)
 		(pad "4" smd rect
-			(at -1.1 0.85 180)
+			(at -1.1 0.85)
 			(size 1.4 1.2)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "GND")
@@ -81901,7 +81905,7 @@
 	(footprint "Capacitor_SMD:C_0402_1005Metric"
 		(layer "B.Cu")
 		(uuid "ac252681-3ef9-43b2-9370-550c2fadbf15")
-		(at 114.11 105.93 180)
+		(at 24.8000 40.0000)
 		(descr "Capacitor SMD 0402 (1005 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "capacitor")
 		(property "Reference" "C2"
@@ -82046,7 +82050,7 @@
 			)
 		)
 		(pad "1" smd roundrect
-			(at -0.48 0 180)
+			(at -0.48 0)
 			(size 0.56 0.62)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
@@ -82055,7 +82059,7 @@
 			(uuid "10a05b33-680b-4cfa-851a-a36c556beec6")
 		)
 		(pad "2" smd roundrect
-			(at 0.48 0 180)
+			(at 0.48 0)
 			(size 0.56 0.62)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
@@ -82079,7 +82083,7 @@
 	(footprint "Resistor_SMD:R_0402_1005Metric"
 		(layer "B.Cu")
 		(uuid "acac7aef-dc3d-420a-9a2b-a871deda55dc")
-		(at 124.26 126.4 180)
+		(at 139.2000 82.0000)
 		(descr "Resistor SMD 0402 (1005 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "resistor")
 		(property "Reference" "R10"
@@ -82224,7 +82228,7 @@
 			)
 		)
 		(pad "1" smd roundrect
-			(at -0.51 0 180)
+			(at -0.51 0)
 			(size 0.54 0.64)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
@@ -82233,7 +82237,7 @@
 			(uuid "8a71bce9-45d5-41b2-8875-87cabec94029")
 		)
 		(pad "2" smd roundrect
-			(at 0.51 0 180)
+			(at 0.51 0)
 			(size 0.54 0.64)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
@@ -83056,7 +83060,7 @@
 	(footprint "Capacitor_SMD:C_0603_1608Metric"
 		(layer "B.Cu")
 		(uuid "afd286ab-642b-428f-866b-c833568605c2")
-		(at 99 104.5 180)
+		(at 24.2500 38.0000)
 		(descr "Capacitor SMD 0603 (1608 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "capacitor")
 		(property "Reference" "C1"
@@ -83201,7 +83205,7 @@
 			)
 		)
 		(pad "1" smd roundrect
-			(at -0.775 0 180)
+			(at -0.775 0)
 			(size 0.9 0.95)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
@@ -83210,7 +83214,7 @@
 			(uuid "0a90d9f2-8223-4677-b1b9-2ae18ec3c525")
 		)
 		(pad "2" smd roundrect
-			(at 0.775 0 180)
+			(at 0.775 0)
 			(size 0.9 0.95)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
@@ -83234,7 +83238,7 @@
 	(footprint "kb60:RES-ARRAY-SMD_0603-8P-L3.2-W1.6-BL"
 		(layer "B.Cu")
 		(uuid "afe42cbf-e50c-4de6-9e66-f6d4624c3d15")
-		(at 126.155 111.135 180)
+		(at 113.0000 76.5000)
 		(descr "4.7KΩ (472) ±5%")
 		(property "Reference" "RN2"
 			(at 0 4.8 0)
@@ -83460,7 +83464,7 @@
 			)
 		)
 		(pad "1" smd rect
-			(at -1.2 -0.8 180)
+			(at -1.2 -0.8)
 			(size 0.65 0.8)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "/COL4")
@@ -83469,7 +83473,7 @@
 			(uuid "12a1cc27-f566-44bc-902a-4bcdf65e4e01")
 		)
 		(pad "2" smd rect
-			(at -0.4 -0.8 180)
+			(at -0.4 -0.8)
 			(size 0.5 0.8)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "/COL5")
@@ -83478,7 +83482,7 @@
 			(uuid "326d52c1-97d9-46b8-a8ef-0669d90e4c00")
 		)
 		(pad "3" smd rect
-			(at 0.4 -0.8 180)
+			(at 0.4 -0.8)
 			(size 0.5 0.8)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "/COL6")
@@ -83487,7 +83491,7 @@
 			(uuid "dbe89d9e-190f-4641-b6b1-8fcc548f68c6")
 		)
 		(pad "4" smd rect
-			(at 1.2 -0.8 180)
+			(at 1.2 -0.8)
 			(size 0.65 0.8)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "/COL7")
@@ -83496,7 +83500,7 @@
 			(uuid "1b365804-33ff-4d20-b055-cab7f417021e")
 		)
 		(pad "5" smd rect
-			(at 1.2 0.8 180)
+			(at 1.2 0.8)
 			(size 0.65 0.8)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "3V3")
@@ -83505,7 +83509,7 @@
 			(uuid "a9ee2f66-37d9-48ab-9ee6-2567589125ea")
 		)
 		(pad "6" smd rect
-			(at 0.4 0.8 180)
+			(at 0.4 0.8)
 			(size 0.5 0.8)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "3V3")
@@ -83514,7 +83518,7 @@
 			(uuid "0b53c4b9-01ce-402a-8c6b-7727aa0761b9")
 		)
 		(pad "7" smd rect
-			(at -0.4 0.8 180)
+			(at -0.4 0.8)
 			(size 0.5 0.8)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "3V3")
@@ -83523,7 +83527,7 @@
 			(uuid "7df53a50-41d9-42f2-aa93-1a067ab7b2db")
 		)
 		(pad "8" smd rect
-			(at -1.2 0.8 180)
+			(at -1.2 0.8)
 			(size 0.65 0.8)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "3V3")
@@ -83547,7 +83551,7 @@
 	(footprint "TestPoint:TestPoint_Pad_D1.5mm"
 		(layer "B.Cu")
 		(uuid "b01c45c6-7f7a-4830-9f82-90036c90d7e5")
-		(at 117.32 117.37 180)
+		(at 164.0000 88.8000)
 		(descr "SMD pad as test Point, diameter 1.5mm")
 		(tags "test point SMD pad")
 		(property "Reference" "TP4"
@@ -83662,7 +83666,7 @@
 			)
 		)
 		(pad "1" smd circle
-			(at 0 0 180)
+			(at 0 0)
 			(size 1.5 1.5)
 			(layers "B.Cu" "B.Mask")
 			(net "GND")
@@ -84729,7 +84733,7 @@
 	(footprint "Resistor_SMD:R_0402_1005Metric"
 		(layer "B.Cu")
 		(uuid "b4318c8b-6e62-4e5e-98e1-d60296b00e46")
-		(at 121.35 128.39 180)
+		(at 145.2000 89.2000 90)
 		(descr "Resistor SMD 0402 (1005 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "resistor")
 		(property "Reference" "R16"
@@ -84874,7 +84878,7 @@
 			)
 		)
 		(pad "1" smd roundrect
-			(at -0.51 0 180)
+			(at -0.51 0 90)
 			(size 0.54 0.64)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
@@ -84883,7 +84887,7 @@
 			(uuid "b9846295-6de2-4616-af5e-79d4d091acda")
 		)
 		(pad "2" smd roundrect
-			(at 0.51 0 180)
+			(at 0.51 0 90)
 			(size 0.54 0.64)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
@@ -85162,7 +85166,7 @@
 	(footprint "Resistor_SMD:R_0402_1005Metric"
 		(layer "B.Cu")
 		(uuid "b5eda7fd-13d8-4512-a56a-486a4ab0e741")
-		(at 121.35 126.4 180)
+		(at 143.4000 89.2000 90)
 		(descr "Resistor SMD 0402 (1005 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "resistor")
 		(property "Reference" "R15"
@@ -85307,7 +85311,7 @@
 			)
 		)
 		(pad "1" smd roundrect
-			(at -0.51 0 180)
+			(at -0.51 0 90)
 			(size 0.54 0.64)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
@@ -85316,7 +85320,7 @@
 			(uuid "0663145d-a4c7-42d0-acf0-460628db735c")
 		)
 		(pad "2" smd roundrect
-			(at 0.51 0 180)
+			(at 0.51 0 90)
 			(size 0.54 0.64)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
@@ -85340,7 +85344,7 @@
 	(footprint "kb60:SW-SMD_4P-L5.1-W5.1-P3.70-LS6.5-TL_H1.5"
 		(layer "B.Cu")
 		(uuid "b6bc0b2c-aef0-4872-ae93-90feb23b975e")
-		(at 116.5 88.5 180)
+		(at 76.5000 87.0000)
 		(property "Reference" "SW1"
 			(at 0 5.85 0)
 			(layer "B.SilkS")
@@ -85716,7 +85720,7 @@
 			)
 		)
 		(pad "1" smd rect
-			(at -3 1.85 180)
+			(at -3 1.85)
 			(size 1 0.75)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "/NRST")
@@ -85725,7 +85729,7 @@
 			(uuid "802b141b-94db-454a-89a7-33fd23d04671")
 		)
 		(pad "2" smd rect
-			(at 3 1.85 180)
+			(at 3 1.85)
 			(size 1 0.75)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "/NRST")
@@ -85734,7 +85738,7 @@
 			(uuid "c3fb5083-1e71-4d6b-b217-4d3fdfb259ec")
 		)
 		(pad "3" smd rect
-			(at -3 -1.85 180)
+			(at -3 -1.85)
 			(size 1 0.75)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "GND")
@@ -85743,7 +85747,7 @@
 			(uuid "7ea1c02a-396b-4e96-a01b-76615b23761e")
 		)
 		(pad "4" smd rect
-			(at 3 -1.85 180)
+			(at 3 -1.85)
 			(size 1 0.75)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "GND")
@@ -88674,7 +88678,7 @@
 	(footprint "Capacitor_SMD:C_0402_1005Metric"
 		(layer "B.Cu")
 		(uuid "d09aa226-0335-4628-903d-0b13ab809aed")
-		(at 111.24 109.87 180)
+		(at 104.0000 76.2000 90)
 		(descr "Capacitor SMD 0402 (1005 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "capacitor")
 		(property "Reference" "C16"
@@ -88819,7 +88823,7 @@
 			)
 		)
 		(pad "1" smd roundrect
-			(at -0.48 0 180)
+			(at -0.48 0 90)
 			(size 0.56 0.62)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
@@ -88828,7 +88832,7 @@
 			(uuid "0a849403-2425-48a1-a8cf-51c683291d3b")
 		)
 		(pad "2" smd roundrect
-			(at 0.48 0 180)
+			(at 0.48 0 90)
 			(size 0.56 0.62)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
@@ -89107,7 +89111,7 @@
 	(footprint "Resistor_SMD:R_0402_1005Metric"
 		(layer "B.Cu")
 		(uuid "d43e1601-966b-4f99-a303-8055b193c7e2")
-		(at 127.17 126.4 180)
+		(at 164.6000 82.6000)
 		(descr "Resistor SMD 0402 (1005 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "resistor")
 		(property "Reference" "R3"
@@ -89252,7 +89256,7 @@
 			)
 		)
 		(pad "1" smd roundrect
-			(at -0.51 0 180)
+			(at -0.51 0)
 			(size 0.54 0.64)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
@@ -89261,7 +89265,7 @@
 			(uuid "04e6fe28-4f24-4742-8b6d-a6bd611acf74")
 		)
 		(pad "2" smd roundrect
-			(at 0.51 0 180)
+			(at 0.51 0)
 			(size 0.54 0.64)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
@@ -89829,7 +89833,7 @@
 	(footprint "kb60:RES-ARRAY-SMD_0603-8P-L3.2-W1.6-BL"
 		(layer "B.Cu")
 		(uuid "d780483c-8985-4aa4-941b-0486fa0f8b7e")
-		(at 126.155 107.015 180)
+		(at 108.5000 76.5000)
 		(descr "4.7KΩ (472) ±5%")
 		(property "Reference" "RN1"
 			(at 0 4.8 0)
@@ -90055,7 +90059,7 @@
 			)
 		)
 		(pad "1" smd rect
-			(at -1.2 -0.8 180)
+			(at -1.2 -0.8)
 			(size 0.65 0.8)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "/COL0")
@@ -90064,7 +90068,7 @@
 			(uuid "3b5cc67d-e9b3-4995-80d0-ad1fc0e8e354")
 		)
 		(pad "2" smd rect
-			(at -0.4 -0.8 180)
+			(at -0.4 -0.8)
 			(size 0.5 0.8)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "/COL1")
@@ -90073,7 +90077,7 @@
 			(uuid "66865485-5ac7-4d7c-98d5-b05293768346")
 		)
 		(pad "3" smd rect
-			(at 0.4 -0.8 180)
+			(at 0.4 -0.8)
 			(size 0.5 0.8)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "/COL2")
@@ -90082,7 +90086,7 @@
 			(uuid "47617dca-7f3d-4728-90cb-0178c9779555")
 		)
 		(pad "4" smd rect
-			(at 1.2 -0.8 180)
+			(at 1.2 -0.8)
 			(size 0.65 0.8)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "/COL3")
@@ -90091,7 +90095,7 @@
 			(uuid "12b1cad3-5da3-464d-b761-b62d9fe67d26")
 		)
 		(pad "5" smd rect
-			(at 1.2 0.8 180)
+			(at 1.2 0.8)
 			(size 0.65 0.8)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "3V3")
@@ -90100,7 +90104,7 @@
 			(uuid "032160d8-ad4f-4254-9a56-e23b08dc16bd")
 		)
 		(pad "6" smd rect
-			(at 0.4 0.8 180)
+			(at 0.4 0.8)
 			(size 0.5 0.8)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "3V3")
@@ -90109,7 +90113,7 @@
 			(uuid "91332592-7acf-4a05-8392-12394762c34c")
 		)
 		(pad "7" smd rect
-			(at -0.4 0.8 180)
+			(at -0.4 0.8)
 			(size 0.5 0.8)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "3V3")
@@ -90118,7 +90122,7 @@
 			(uuid "8dad1387-f709-4dcb-b6ff-ec5ea800a19d")
 		)
 		(pad "8" smd rect
-			(at -1.2 0.8 180)
+			(at -1.2 0.8)
 			(size 0.65 0.8)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "3V3")
@@ -90652,7 +90656,7 @@
 	(footprint "Capacitor_SMD:C_0402_1005Metric"
 		(layer "B.Cu")
 		(uuid "db631ab8-5202-48b5-ac84-6a83871f2f6c")
-		(at 108.37 107.9 180)
+		(at 148.0000 81.8000 90)
 		(descr "Capacitor SMD 0402 (1005 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "capacitor")
 		(property "Reference" "C23"
@@ -90797,7 +90801,7 @@
 			)
 		)
 		(pad "1" smd roundrect
-			(at -0.48 0 180)
+			(at -0.48 0 90)
 			(size 0.56 0.62)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
@@ -90806,7 +90810,7 @@
 			(uuid "f0691428-16c6-4396-9efe-03d5f247d363")
 		)
 		(pad "2" smd roundrect
-			(at 0.48 0 180)
+			(at 0.48 0 90)
 			(size 0.56 0.62)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
@@ -91085,7 +91089,7 @@
 	(footprint "Resistor_SMD:R_0402_1005Metric"
 		(layer "B.Cu")
 		(uuid "dcdd62fd-70dd-46c9-a2f9-3272359fddc3")
-		(at 121.35 130.38 180)
+		(at 139.2000 84.2000)
 		(descr "Resistor SMD 0402 (1005 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "resistor")
 		(property "Reference" "R17"
@@ -91230,7 +91234,7 @@
 			)
 		)
 		(pad "1" smd roundrect
-			(at -0.51 0 180)
+			(at -0.51 0)
 			(size 0.54 0.64)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
@@ -91239,7 +91243,7 @@
 			(uuid "ccaa2619-4442-49ed-8de7-5e9c18d7ac78")
 		)
 		(pad "2" smd roundrect
-			(at 0.51 0 180)
+			(at 0.51 0)
 			(size 0.54 0.64)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
@@ -91518,7 +91522,7 @@
 	(footprint "TestPoint:TestPoint_Pad_D1.5mm"
 		(layer "B.Cu")
 		(uuid "dd2af8ed-0acc-4db7-b5d9-5840e17fb47e")
-		(at 117.32 113.82 180)
+		(at 160.5000 88.8000)
 		(descr "SMD pad as test Point, diameter 1.5mm")
 		(tags "test point SMD pad")
 		(property "Reference" "TP3"
@@ -91633,7 +91637,7 @@
 			)
 		)
 		(pad "1" smd circle
-			(at 0 0 180)
+			(at 0 0)
 			(size 1.5 1.5)
 			(layers "B.Cu" "B.Mask")
 			(net "/5V_LED")
@@ -91646,7 +91650,7 @@
 	(footprint "Resistor_SMD:R_0402_1005Metric"
 		(layer "B.Cu")
 		(uuid "df0e4fbd-0c62-43c7-a371-ccc64359e7a2")
-		(at 118.44 122.42 180)
+		(at 160.8000 76.0000)
 		(descr "Resistor SMD 0402 (1005 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "resistor")
 		(property "Reference" "R20"
@@ -91791,7 +91795,7 @@
 			)
 		)
 		(pad "1" smd roundrect
-			(at -0.51 0 180)
+			(at -0.51 0)
 			(size 0.54 0.64)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
@@ -91800,7 +91804,7 @@
 			(uuid "c1afdeee-c2a2-447b-ba42-1ba049f34d30")
 		)
 		(pad "2" smd roundrect
-			(at 0.51 0 180)
+			(at 0.51 0)
 			(size 0.54 0.64)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
@@ -91824,7 +91828,7 @@
 	(footprint "kb60:RES-ARRAY-SMD_0603-8P-L3.2-W1.6-BL"
 		(layer "B.Cu")
 		(uuid "df8dfd0a-600d-41cb-a4b8-2dba063b089e")
-		(at 126.155 115.255 180)
+		(at 117.5000 76.5000)
 		(descr "4.7KΩ (472) ±5%")
 		(property "Reference" "RN3"
 			(at 0 4.8 0)
@@ -92050,7 +92054,7 @@
 			)
 		)
 		(pad "1" smd rect
-			(at -1.2 -0.8 180)
+			(at -1.2 -0.8)
 			(size 0.65 0.8)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "/COL8")
@@ -92059,7 +92063,7 @@
 			(uuid "f65d57ec-456b-4d1a-9a33-b6d6e466e044")
 		)
 		(pad "2" smd rect
-			(at -0.4 -0.8 180)
+			(at -0.4 -0.8)
 			(size 0.5 0.8)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "/COL9")
@@ -92068,7 +92072,7 @@
 			(uuid "d823f658-8699-48f8-b360-b6383326d3a4")
 		)
 		(pad "3" smd rect
-			(at 0.4 -0.8 180)
+			(at 0.4 -0.8)
 			(size 0.5 0.8)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "/COL10")
@@ -92077,7 +92081,7 @@
 			(uuid "adb8bdb8-73a1-49e9-bade-bd91f9e6f24e")
 		)
 		(pad "4" smd rect
-			(at 1.2 -0.8 180)
+			(at 1.2 -0.8)
 			(size 0.65 0.8)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "/COL11")
@@ -92086,7 +92090,7 @@
 			(uuid "8e45d75d-317c-4745-94e8-2f698bbc1895")
 		)
 		(pad "5" smd rect
-			(at 1.2 0.8 180)
+			(at 1.2 0.8)
 			(size 0.65 0.8)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "3V3")
@@ -92095,7 +92099,7 @@
 			(uuid "715c1425-3c6f-4993-ac7c-e65de99b0f59")
 		)
 		(pad "6" smd rect
-			(at 0.4 0.8 180)
+			(at 0.4 0.8)
 			(size 0.5 0.8)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "3V3")
@@ -92104,7 +92108,7 @@
 			(uuid "9820e9a3-bd8f-48c9-b735-2251f0491578")
 		)
 		(pad "7" smd rect
-			(at -0.4 0.8 180)
+			(at -0.4 0.8)
 			(size 0.5 0.8)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "3V3")
@@ -92113,7 +92117,7 @@
 			(uuid "73008b2d-6bc5-497b-ba9f-50e4156eb586")
 		)
 		(pad "8" smd rect
-			(at -1.2 0.8 180)
+			(at -1.2 0.8)
 			(size 0.65 0.8)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "3V3")
@@ -92137,7 +92141,7 @@
 	(footprint "Capacitor_SMD:C_0402_1005Metric"
 		(layer "B.Cu")
 		(uuid "e3deaea5-3b76-4130-872f-9fd0750beaed")
-		(at 111.24 107.9 180)
+		(at 92.2500 81.5000 90)
 		(descr "Capacitor SMD 0402 (1005 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "capacitor")
 		(property "Reference" "C14"
@@ -92282,7 +92286,7 @@
 			)
 		)
 		(pad "1" smd roundrect
-			(at -0.48 0 180)
+			(at -0.48 0 90)
 			(size 0.56 0.62)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
@@ -92291,7 +92295,7 @@
 			(uuid "e11f0e2a-f1a1-49cd-afd4-583bd0096934")
 		)
 		(pad "2" smd roundrect
-			(at 0.48 0 180)
+			(at 0.48 0 90)
 			(size 0.56 0.62)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
@@ -92315,7 +92319,7 @@
 	(footprint "Capacitor_SMD:C_0402_1005Metric"
 		(layer "B.Cu")
 		(uuid "e73ec4b0-35be-4432-aa3f-0edf4a3d7d68")
-		(at 114.11 111.84 180)
+		(at 159.0000 81.2000)
 		(descr "Capacitor SMD 0402 (1005 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "capacitor")
 		(property "Reference" "C7"
@@ -92460,7 +92464,7 @@
 			)
 		)
 		(pad "1" smd roundrect
-			(at -0.48 0 180)
+			(at -0.48 0)
 			(size 0.56 0.62)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
@@ -92469,7 +92473,7 @@
 			(uuid "efa5d5a9-ca5c-4435-a844-96e7532b4993")
 		)
 		(pad "2" smd roundrect
-			(at 0.48 0 180)
+			(at 0.48 0)
 			(size 0.56 0.62)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
@@ -93870,7 +93874,7 @@
 	(footprint "kb60:F1206"
 		(layer "B.Cu")
 		(uuid "efcf83cc-4454-4006-8faa-3faa8d65a1cd")
-		(at 99.37 116.16 180)
+		(at 19.0000 18.8000)
 		(property "Reference" "F1"
 			(at 0 4 0)
 			(layer "B.SilkS")
@@ -94117,7 +94121,7 @@
 			)
 		)
 		(pad "1" smd rect
-			(at -1.45 0 180)
+			(at -1.45 0)
 			(size 1.19 1.728)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "VBUS")
@@ -94126,7 +94130,7 @@
 			(uuid "14820533-fc94-4405-82de-1ef107c8d374")
 		)
 		(pad "2" smd rect
-			(at 1.45 0 180)
+			(at 1.45 0)
 			(size 1.19 1.728)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "5V_SYS")
@@ -94694,7 +94698,7 @@
 	(footprint "Capacitor_SMD:C_0402_1005Metric"
 		(layer "B.Cu")
 		(uuid "f3dc2322-0d7c-4618-b97c-71c32a91c05c")
-		(at 114.11 113.81 180)
+		(at 93.5000 76.2000 90)
 		(descr "Capacitor SMD 0402 (1005 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "capacitor")
 		(property "Reference" "C10"
@@ -94839,7 +94843,7 @@
 			)
 		)
 		(pad "1" smd roundrect
-			(at -0.48 0 180)
+			(at -0.48 0 90)
 			(size 0.56 0.62)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
@@ -94848,7 +94852,7 @@
 			(uuid "1bc97444-282f-428a-a898-ccb21a506763")
 		)
 		(pad "2" smd roundrect
-			(at 0.48 0 180)
+			(at 0.48 0 90)
 			(size 0.56 0.62)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
@@ -96793,7 +96797,7 @@
 	(footprint "Capacitor_SMD:C_0402_1005Metric"
 		(layer "B.Cu")
 		(uuid "f9b93a2e-bd70-4734-aab4-aaf750c42c0f")
-		(at 111.24 115.78 180)
+		(at 138.7500 85.5000)
 		(descr "Capacitor SMD 0402 (1005 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "capacitor")
 		(property "Reference" "C20"
@@ -96938,7 +96942,7 @@
 			)
 		)
 		(pad "1" smd roundrect
-			(at -0.48 0 180)
+			(at -0.48 0)
 			(size 0.56 0.62)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
@@ -96947,7 +96951,7 @@
 			(uuid "933833c4-596e-457f-aec9-808f30a46ec0")
 		)
 		(pad "2" smd roundrect
-			(at 0.48 0 180)
+			(at 0.48 0)
 			(size 0.56 0.62)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
