@@ -52,6 +52,7 @@ Thumbs.db
 desktop.ini
 .DS_Store
 
-# Python 缓存
+# Python 缓存与本地编译动态库
 __pycache__/
 *.pyc
+tools/astar_core.dll

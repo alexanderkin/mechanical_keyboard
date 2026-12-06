@@ -403,9 +403,9 @@ def gen_hole_fp_sexp(ref, x, y, pw, ph, dw, dh, plated=False, gnd_net_id=0):
         pad_head = f'(pad "1" thru_hole {shape}'
         layers = '(layers "*.Cu" "*.Mask")'
         if gnd_net_id > 0:
-            net_line = f'\n\t\t\t(net {gnd_net_id} "GND")'
+            net_line = f'\n\t\t\t(net {gnd_net_id} "GND")\n\t\t\t(zone_connect 2)'
         else:
-            net_line = '\n\t\t\t(net "GND")'
+            net_line = '\n\t\t\t(net "GND")\n\t\t\t(zone_connect 2)'
     else:
         pad_head = f'(pad "" np_thru_hole {shape}'
         layers = '(layers "*.Cu" "*.Mask")'
@@ -434,7 +434,9 @@ def gen_hole_fp_sexp(ref, x, y, pw, ph, dw, dh, plated=False, gnd_net_id=0):
 def gen_all_holes_sexp(gnd_net_id):
     out = []
     for ref, x, y in TRAY_HOLES:
-        out.append(gen_hole_fp_sexp(ref, x, y, 7.0, 4.5, 5.0, 2.5, plated=True, gnd_net_id=gnd_net_id))
+        # MH2 位于 G/H 键之间，缩小铜环至 5.6x3.1 (保留 5.0x2.5 椭圆槽 + 0.30mm 镀铜环) 以彻底避让 K34 焊盘 1 与定位孔
+        pw, ph = (5.6, 3.1) if ref == "MH2" else (7.0, 4.5)
+        out.append(gen_hole_fp_sexp(ref, x, y, pw, ph, 5.0, 2.5, plated=True, gnd_net_id=gnd_net_id))
     idx = 1
     for kx, ky, dx, has_large in STAB_HOLES:
         for sx in (-1, 1):
