@@ -2,5 +2,4 @@
 	(version 7)
 	(lib (name "kb60") (type "KiCad") (uri "${KIPRJMOD}/lib/kb60.pretty") (options "") (descr ""))
 	(lib (name "Switch_Keyboard_Hotswap_Kailh") (type "KiCad") (uri "${KIPRJMOD}/lib/Switch_Keyboard_Hotswap_Kailh.pretty") (options "") (descr ""))
-	(lib (name "Switch_Keyboard_Hotswap_Kailh") (type "KiCad") (uri "${KIPRJMOD}/lib/Switch_Keyboard_Hotswap_Kailh.pretty") (options "") (descr ""))
 )

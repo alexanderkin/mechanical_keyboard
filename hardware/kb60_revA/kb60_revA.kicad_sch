@@ -24338,7 +24338,7 @@
 		)
 		(uuid "1d075414-4dfb-4d3e-95a7-399c538d34dd")
 	)
-	(label "USB_HS_DM"
+	(label "USB_HS_D-"
 		(at 289.56 104.14 0)
 		(effects
 			(font
@@ -24438,7 +24438,7 @@
 		)
 		(uuid "457b79c9-b0a1-4198-8f78-9e016efd23ab")
 	)
-	(label "USB_DM"
+	(label "USB_D-"
 		(at 383.54 116.84 0)
 		(effects
 			(font
@@ -24457,6 +24457,16 @@
 			(justify left bottom)
 		)
 		(uuid "46d62761-acdf-4352-b503-285742132363")
+	)
+	(label "5V_LED"
+		(at 81.28 143.51 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "499d3100-2929-4a71-88fa-4929eb658252")
 	)
 	(label "COL0"
 		(at 262.89 191.77 180)
@@ -24528,7 +24538,7 @@
 		)
 		(uuid "61f17b9d-ae61-48c8-ad26-fb22bc96380f")
 	)
-	(label "USB_DP"
+	(label "USB_D+"
 		(at 383.54 101.6 0)
 		(effects
 			(font
@@ -24628,7 +24638,7 @@
 		)
 		(uuid "89a71da6-4fe7-4ba3-9e21-e00543c10ccb")
 	)
-	(label "USB_HS_DP"
+	(label "USB_HS_D+"
 		(at 289.56 101.6 0)
 		(effects
 			(font
@@ -41452,7 +41462,7 @@
 				)
 			)
 		)
-		(property "Value" "RCTEL"
+		(property "Value" "RCTRL"
 			(at 92.71 515.874 90)
 			(show_name no)
 			(do_not_autoplace no)

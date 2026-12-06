@@ -6,7 +6,7 @@
 	(property "Reference" "REF**"
 		(at 0 -4 0)
 		(layer "F.SilkS")
-		(uuid "b2335676-ba0e-4e18-8de6-2cc65426a07a")
+		(uuid "46c41f70-aabb-41b1-9973-bf7f43178e30")
 		(effects
 			(font
 				(size 1 1)
@@ -17,7 +17,7 @@
 	(property "Value" "F1206"
 		(at 0 4 0)
 		(layer "F.Fab")
-		(uuid "9c8c0f84-9c5a-4a73-8fa6-84a34e0c75e4")
+		(uuid "8877f188-819a-428f-a40d-0c24e48040fd")
 		(effects
 			(font
 				(size 1 1)
@@ -29,7 +29,7 @@
 		(at 0 0 0)
 		(layer "F.Fab")
 		(hide yes)
-		(uuid "c404a929-1c5a-43ff-903f-25a3f2f82681")
+		(uuid "a1ca837c-63f6-495c-9c08-d58408663023")
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -40,7 +40,7 @@
 		(at 0 0 0)
 		(layer "F.Fab")
 		(hide yes)
-		(uuid "ce651687-fdae-4a8e-8aec-6dd9253e9596")
+		(uuid "d7bee74f-9207-4dff-9cc8-c6162275a0a7")
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -51,7 +51,7 @@
 		(at 0 0 0)
 		(layer "F.Fab")
 		(hide yes)
-		(uuid "59ef7256-58fd-47e1-bd95-78a19f447cdc")
+		(uuid "3aa37c09-e1ed-4ac9-8e1b-ae36634b733b")
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -68,7 +68,7 @@
 			(type solid)
 		)
 		(layer "F.SilkS")
-		(uuid "7b521792-1b61-4e4a-989b-d87945121ebf")
+		(uuid "d9e71b3b-86d3-4e6a-9cef-f29ddc0d1f12")
 	)
 	(fp_line
 		(start -2.12 1.09)
@@ -78,7 +78,7 @@
 			(type solid)
 		)
 		(layer "F.SilkS")
-		(uuid "84110c1f-cd32-4211-afd9-9c15aab319f3")
+		(uuid "5496d77c-399e-481f-a0c2-f04f6bd2153e")
 	)
 	(fp_line
 		(start -0.93 -1.09)
@@ -88,7 +88,7 @@
 			(type solid)
 		)
 		(layer "F.SilkS")
-		(uuid "6c114aff-a64a-4b04-996a-049e2fe636ef")
+		(uuid "8539cf99-f2f3-4265-9e1f-74cefb0ecfe4")
 	)
 	(fp_line
 		(start 0.93 -1.09)
@@ -98,7 +98,7 @@
 			(type solid)
 		)
 		(layer "F.SilkS")
-		(uuid "1369b32a-bc54-4a2d-b201-4a05f4b444fe")
+		(uuid "0f971a9f-0e3a-420a-8622-b6218c79c457")
 	)
 	(fp_line
 		(start 2.12 1.09)
@@ -108,7 +108,7 @@
 			(type solid)
 		)
 		(layer "F.SilkS")
-		(uuid "3419b210-fb49-4156-8e56-01152bbdd61d")
+		(uuid "e139df84-0bea-4acf-a461-c9e7e93af7fd")
 	)
 	(fp_line
 		(start 2.27 -0.94)
@@ -118,7 +118,7 @@
 			(type solid)
 		)
 		(layer "F.SilkS")
-		(uuid "5e4d2066-43b5-4322-9342-5f648d6cdd69")
+		(uuid "104d4d55-4c0b-477d-874d-0a3842b7c6d9")
 	)
 	(fp_arc
 		(start -0.001269 -0.002199)
@@ -129,7 +129,7 @@
 			(type solid)
 		)
 		(layer "F.SilkS")
-		(uuid "1e825760-208c-4494-b834-2d32c3421e0e")
+		(uuid "518b7962-fb3d-44c7-ba96-30ac1116dfa4")
 	)
 	(fp_arc
 		(start 0.001269 0.002199)
@@ -140,7 +140,7 @@
 			(type solid)
 		)
 		(layer "F.SilkS")
-		(uuid "cee1fd18-15bd-4ac0-a3f1-c783a146151c")
+		(uuid "17477969-4fcb-460a-9fc9-3a352dd446fd")
 	)
 	(fp_circle
 		(center -1.6 0.8)
@@ -151,7 +151,17 @@
 		)
 		(fill no)
 		(layer "F.SilkS")
-		(uuid "af9b595d-3374-4392-ac3c-98d97eb6bf93")
+		(uuid "b15cf4a9-80a1-4713-85cd-7cc520b2a267")
+	)
+	(fp_line
+		(start -1.6 -0.8)
+		(end -1.6 0.8)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "bf723e33-c38d-4c3c-93a0-73b46402a98e")
 	)
 	(fp_line
 		(start -1.6 0.8)
@@ -161,7 +171,7 @@
 			(type solid)
 		)
 		(layer "F.CrtYd")
-		(uuid "929960ed-f571-41be-8267-20ec98046aa0")
+		(uuid "da80e1e6-17f6-4be5-970c-fa15f4430758")
 	)
 	(fp_line
 		(start 1.6 -0.8)
@@ -171,7 +181,7 @@
 			(type solid)
 		)
 		(layer "F.CrtYd")
-		(uuid "d90a2980-2f9a-43a5-9734-4c8e0a11a54d")
+		(uuid "53cd9cb5-6303-427d-b18e-bebb0a2bdbe8")
 	)
 	(fp_line
 		(start 1.6 0.8)
@@ -181,12 +191,12 @@
 			(type solid)
 		)
 		(layer "F.CrtYd")
-		(uuid "c5fc2495-d875-444c-bf27-95ee96f357aa")
+		(uuid "571ffdee-07f9-4d38-bf6d-d810646e895a")
 	)
 	(fp_text user "${REFERENCE}"
 		(at 0 0 0)
 		(layer "F.Fab")
-		(uuid "9fade43a-d2db-4504-a924-282fbad48966")
+		(uuid "3c5208c4-9496-481e-8cdb-d50be780defd")
 		(effects
 			(font
 				(size 1 1)
@@ -198,13 +208,13 @@
 		(at -1.45 0)
 		(size 1.19 1.728)
 		(layers "F.Cu" "F.Mask" "F.Paste")
-		(uuid "4f646103-b94a-4ced-a920-a8e2dc4825b8")
+		(uuid "3389bc68-6b2b-4b67-9e31-bc015a7f2db6")
 	)
 	(pad "2" smd rect
 		(at 1.45 0)
 		(size 1.19 1.728)
 		(layers "F.Cu" "F.Mask" "F.Paste")
-		(uuid "d41109c4-11f6-40be-8753-e23abb2b387d")
+		(uuid "c119bddb-12c7-418a-85b9-3a1ed9342a4c")
 	)
 	(embedded_fonts no)
 	(model "hardware/kb60_revA/lib/kb60.3dshapes/F1206_L3.2-W1.7-H0.6.wrl"
