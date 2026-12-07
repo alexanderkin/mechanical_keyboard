@@ -104,9 +104,22 @@
 
 ---
 
-### 方式二：KiCad 10 CLI 命令行一键导出（PowerShell）
+### 方式二：一键导出脚本（推荐，直接运行）
 
-以下命令参数已针对本机 KiCad 10.0（`D:\Program Files\KiCad\10.0\bin\kicad-cli.exe`）实测校验，直接在项目根目录执行即可：
+项目已在 `tools/export_fab.py` 封装好全流程一键导出脚本，**一行命令**即可完成「KiCad 10 官方 DRC 前置门禁 → 10 层 Gerber 导出 → PTH/NPTH 分离钻孔导出 → ZIP 打包 → 双面坐标导出并自动校正 `K1–K61` 热插拔座中心 → 复制 BOM 至同一输出目录 → 导出文件自动校验」：
+
+```powershell
+python tools/export_fab.py
+```
+
+运行成功后，直接上传 `hardware/kb60_revA/fab/` 下的 3 个文件即可：
+- `kb60_revA_gerber.zip`（PCB 打板压缩包）
+- `BOM_RevA_JLCPCB.csv`（SMT 贴片 BOM，自动从 `hardware/bom/` 同步复制）
+- `CPL_RevA_JLCPCB.csv`（SMT 贴片坐标，含 243 颗背面贴片件）
+
+*(常用可选参数：`--skip-drc` 跳过前置 DRC；`--no-u1` 若不交嘉立创客供代贴 MCU 则从坐标中剔除 `U1`；`--kicad-cli <路径>` 手动指定 KiCad CLI 路径。)*
+
+**手动分步参考命令（`tools/export_fab.py` 内部等价执行的 KiCad 10 CLI 命令）：**
 
 ```powershell
 $kicad = "D:\Program Files\KiCad\10.0\bin\kicad-cli.exe"
