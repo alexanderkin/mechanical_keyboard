@@ -3,8 +3,8 @@
 Exports and verifies all 3 files needed for JLCPCB 4-layer PCB + single-sided
 Bottom SMT ordering into `hardware/kb60_revA/fab/`:
   1. kb60_revA_gerber.zip  — 10 Protel-extension Gerbers + PTH/NPTH Excellon drills
-  2. CPL_RevA_JLCPCB.csv   — JLCPCB Bottom-side pick-and-place (243 parts = BOM + U1,
-                             with K1..K61 automatically centered on their SMD socket pads)
+  2. CPL_RevA_JLCPCB.csv   — JLCPCB Bottom-side pick-and-place (242 parts matching BOM,
+                             excluding hand-soldered U1 by default; K1..K61 centered on SMD pads)
   3. BOM_RevA_JLCPCB.csv   — Copied from `hardware/bom/BOM_RevA_JLCPCB.csv` for convenience
 
 Also runs a pre-export KiCad 10 DRC gate (0 electrical errors, 0 unconnected,
@@ -293,12 +293,12 @@ def main() -> None:
     ap.add_argument("--out", type=Path, default=DEFAULT_OUT, help="Output directory (default: hardware/kb60_revA/fab)")
     ap.add_argument("--kicad-cli", type=str, default=None, help="Path to kicad-cli.exe")
     ap.add_argument("--skip-drc", action="store_true", help="Skip KiCad 10 official DRC pre-export gate")
-    ap.add_argument("--no-u1", action="store_true", help="Exclude customer-supplied MCU U1 from CPL")
+    ap.add_argument("--include-u1", action="store_true", help="Include MCU U1 in CPL (only for JLCPCB consigned SMT)")
     args = ap.parse_args()
 
     kicad = find_kicad_cli(args.kicad_cli)
     args.out.mkdir(parents=True, exist_ok=True)
-    extra_refs = set() if args.no_u1 else {"U1"}
+    extra_refs = {"U1"} if args.include_u1 else set()
 
     print(f"Using kicad-cli: {kicad}")
     print(f"Input PCB      : {args.pcb}")

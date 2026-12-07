@@ -98060,6 +98060,42 @@
 		(layer "Edge.Cuts")
 		(uuid "9e3ecb81-3f17-4e0d-966b-d9db3e9404a3")
 	)
+	(gr_text "KB60"
+		(at 275.8 63.8 0)
+		(layer "B.SilkS")
+		(uuid "d1a4b7e2-60a1-4c9f-9b01-202612070001")
+		(effects
+			(font
+				(size 1.6 1.6)
+				(thickness 0.22)
+			)
+			(justify mirror)
+		)
+	)
+	(gr_text "Rev A"
+		(at 275.8 66.5 0)
+		(layer "B.SilkS")
+		(uuid "d1a4b7e2-60a1-4c9f-9b01-202612070002")
+		(effects
+			(font
+				(size 1.2 1.2)
+				(thickness 0.18)
+			)
+			(justify mirror)
+		)
+	)
+	(gr_text "2026-12 Kin"
+		(at 275.8 69 0)
+		(layer "B.SilkS")
+		(uuid "d1a4b7e2-60a1-4c9f-9b01-202612070003")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+			(justify mirror)
+		)
+	)
 	(segment
 		(start 205.385 6)
 		(end 200.67 6)

@@ -17,11 +17,11 @@
 | **仅打 PCB 裸板（必交）** | **Gerber + 钻孔压缩包**（如 `kb60_revA_gerber.zip`） | `.zip`（内含各层 Gerber + PTH/NPTH 钻孔文件） | 从 KiCad 10 导出 |
 | **加做 SMT 贴片（增交 1）** | **贴片 BOM 表** | `.csv`（含 `Comment, Designator, Footprint, LCSC Part #`） | 项目已有 `hardware/bom/BOM_RevA_JLCPCB.csv`（由 `tools/bom.py` 生成） |
 | **加做 SMT 贴片（增交 2）** | **贴片坐标文件（CPL / POS）** | `.csv`（含 `Designator, Mid X, Mid Y, Layer, Rotation`） | 从 KiCad 10 导出背面坐标并按表头格式化 |
-| **客供料代贴（可选）** | 自购主控 **MCU `U1`（AT32F408RET7-7）** | 实物寄送至嘉立创 SMT 仓库 | 按嘉立创客供料指引寄料并关联 BOM |
+| **自焊器件（不交嘉立创）** | 主控 **MCU `U1`（AT32F408RET7-7）** | 用户自购，收板后自行手焊 | 默认已从 BOM 与 CPL 中排除 |
 
 > [!NOTE]
 > 本板为**纯单面背面贴片**（`F.Paste = 0`，`B.Paste = 792`），正面（`F.Cu`）没有任何贴片元件。
-> 默认 **不贴** 的器件（已在 `BOM_RevA_JLCPCB.csv` 中排除）：`J2`（SWD 排针，高 4.3 mm 调试时手焊）、`U7` / `R22–R24` / `C31`（QSPI Flash 预留）；`U1`（MCU）为自购客供料。
+> 默认 **不贴** 的器件（已在 `BOM_RevA_JLCPCB.csv` 与 `CPL_RevA_JLCPCB.csv` 中排除）：`U1`（MCU，用户自购收板后自行手焊）、`J2`（SWD 排针，高 4.3 mm 调试时手焊）、`U7` / `R22–R24` / `C31`（QSPI Flash 预留）。
 
 ---
 
@@ -115,9 +115,9 @@ python tools/export_fab.py
 运行成功后，直接上传 `hardware/kb60_revA/fab/` 下的 3 个文件即可：
 - `kb60_revA_gerber.zip`（PCB 打板压缩包）
 - `BOM_RevA_JLCPCB.csv`（SMT 贴片 BOM，自动从 `hardware/bom/` 同步复制）
-- `CPL_RevA_JLCPCB.csv`（SMT 贴片坐标，含 243 颗背面贴片件）
+- `CPL_RevA_JLCPCB.csv`（SMT 贴片坐标，含 242 颗背面贴片件，不含自焊 `U1`）
 
-*(常用可选参数：`--skip-drc` 跳过前置 DRC；`--no-u1` 若不交嘉立创客供代贴 MCU 则从坐标中剔除 `U1`；`--kicad-cli <路径>` 手动指定 KiCad CLI 路径。)*
+*(常用可选参数：`--skip-drc` 跳过前置 DRC；`--include-u1` 若改为交嘉立创客供代贴 MCU 则在坐标中加入 `U1`；`--kicad-cli <路径>` 手动指定 KiCad CLI 路径。)*
 
 **手动分步参考命令（`tools/export_fab.py` 内部等价执行的 KiCad 10 CLI 命令）：**
 
@@ -164,10 +164,10 @@ Compress-Archive -Path "$gerb\*.g*", "$gerb\*.drl" -DestinationPath "$out\kb60_r
   $pcb
 ```
 
-**将导出的坐标转为嘉立创标准 CPL 格式（自动按 `BOM_RevA_JLCPCB.csv` + `U1` 过滤 243 颗贴片件，统一 `Bottom`，并把 `K1–K61` 坐标从轴心偏移校正到热插拔座中心）：**
+**将导出的坐标转为嘉立创标准 CPL 格式（自动按 `BOM_RevA_JLCPCB.csv` 过滤 242 颗贴片件，不含自焊 `U1`，统一 `Bottom`，并把 `K1–K61` 坐标从轴心偏移校正到热插拔座中心）：**
 
 ```powershell
-python -c "import csv, re; bom={r.strip() for row in csv.DictReader(open(r'hardware\bom\BOM_RevA_JLCPCB.csv',encoding='utf-8-sig')) for r in row['Designator'].split(',') if r.strip()} | {'U1'}; raw=list(csv.DictReader(open(r'hardware\kb60_revA\fab\kb60_revA_CPL_raw.csv',encoding='utf-8-sig'))); w=csv.writer(open(r'hardware\kb60_revA\fab\CPL_RevA_JLCPCB.csv','w',newline='',encoding='utf-8')); w.writerow(['Designator','Mid X','Mid Y','Layer','Rotation']); [w.writerow([x['Ref'], f\"{float(x['PosX'])+(0.6215 if x['Ref'].startswith('K') else 0):.4f}mm\", f\"{float(x['PosY'])+(-3.8100 if x['Ref'].startswith('K') else 0):.4f}mm\", 'Bottom', f\"{float(x['Rot']):.2f}\"]) for x in raw if x['Ref'] in bom]"
+python -c "import csv; bom={r.strip() for row in csv.DictReader(open(r'hardware\bom\BOM_RevA_JLCPCB.csv',encoding='utf-8-sig')) for r in row['Designator'].split(',') if r.strip()}; raw=list(csv.DictReader(open(r'hardware\kb60_revA\fab\kb60_revA_CPL_raw.csv',encoding='utf-8-sig'))); w=csv.writer(open(r'hardware\kb60_revA\fab\CPL_RevA_JLCPCB.csv','w',newline='',encoding='utf-8')); w.writerow(['Designator','Mid X','Mid Y','Layer','Rotation']); [w.writerow([x['Ref'], f\"{float(x['PosX'])+(0.6215 if x['Ref'].startswith('K') else 0):.4f}mm\", f\"{float(x['PosY'])+(-3.8100 if x['Ref'].startswith('K') else 0):.4f}mm\", 'Bottom', f\"{float(x['Rot']):.2f}\"]) for x in raw if x['Ref'] in bom]"
 ```
 
 **刷新贴片 BOM 表（如有修改器件清单才需要运行）：**
@@ -194,7 +194,7 @@ python tools/bom.py
   - [ ] 确认 `U2` 料号为 **`C500795`（`AP7361C-33E-13`，非 `R` 后缀）**；
   - [ ] 确认 `U5` 料号为 **`C7385556`（`AW20216SQNR` SPI 版）**；
   - [ ] 确认 `J2`、`U7`、`R22–R24`、`C31` 未在贴片 BOM 中；
-  - [ ] 确认 `U1`（`AT32F408RET7-7`）按需求决定是**客供料代贴**（在嘉立创 BOM 核对页手动补充 `U1` 关联客供料，并确认 CPL 里包含 `U1`）还是**收板后自行手焊**。
+  - [ ] 确认 `U1`（`AT32F408RET7-7`）不在 BOM 和 CPL 中（收板后自行手焊；嘉立创做 SMT 钢网时会自动跳过未贴片器件，使 `U1` 保持平整沉金裸焊盘方便拖焊）。
 
 ---
 
@@ -232,11 +232,11 @@ python tools/bom.py
    - BOM 文件：上传 `hardware/bom/BOM_RevA_JLCPCB.csv`
    - 坐标文件：上传 `hardware/kb60_revA/fab/CPL_RevA_JLCPCB.csv`
 5. **物料匹配核对**：
-   - 核对全部 243 颗贴片件（不含 MCU）均正确匹配到立创料号、库存充足（重点留意 `U5: C7385556`、`K1–K61: C41430893`、`LED1–65: C409782`、`U2: C500795`）；
-   - 如 `U1 (AT32F408RET7-7)` 交嘉立创客供代贴，按系统提示关联客供料编号并寄送芯片（建议多寄 1–2 片备损）。
+   - 核对全部 **242 颗**贴片件（不含自焊 `U1`）均正确匹配到立创料号、库存充足（重点留意 `U5: C7385556`、`K1–K61: C41430893`、`LED1–65: C409782`、`U2: C500795`）；
+   - `U1`（`AT32F408RET7-7`）留空不贴，嘉立创 PCBA 工程默认不会对不贴片位号刷锡膏，收板后直接用平整沉金焊盘拖焊即可。
 6. **嘉立创 2D/3D 贴片预览人工必检（⚠️ 最关键一步！）**：
    KiCad 封装原点/0° 旋转定义偶尔与嘉立创元件库相差 90°/180°/270°，**提交订单前必须在嘉立创 3D/2D 贴片预览界面逐一核对以下有极性/方向器件的 1 脚朝向**：
-   - [ ] **`U1`（AT32F408 LQFP-64）**：1 脚圆点是否与 PCB 1 脚标识重合
+   - [ ] **`U1`（AT32F408 LQFP-64）**：确认处于**空位不贴片**状态（留待收板后手焊）
    - [ ] **`U5`（AW20216SQNR QFN-44）**：1 脚圆点朝向是否正确（本板 `U5` 旋转 180°）
    - [ ] **`U2`（AP7361C SOT-223）**：大散热片（Tab 4）与 Pin 1/2/3 方向是否对齐焊盘
    - [ ] **`U3`（USBLC6 SOT-23-6）**、**`U4`（SY6280 SOT-23-5）**、**`U6`（AT24C256 SOIC-8）**：1 脚朝向逐一确认
