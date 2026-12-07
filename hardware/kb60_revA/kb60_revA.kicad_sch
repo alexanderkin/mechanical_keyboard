@@ -25001,7 +25001,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "10kΩ"
+		(property "Value" "10k"
 			(at 272.796 137.16 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -25225,7 +25225,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "1kΩ"
+		(property "Value" "1k"
 			(at 251.46 46.9899 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -31732,7 +31732,7 @@
 				)
 			)
 		)
-		(property "Value" "0Ω"
+		(property "Value" "0"
 			(at 410.21 130.81 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -33136,7 +33136,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "5.1kΩ"
+		(property "Value" "5.1k"
 			(at 387.35 119.3799 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -33640,7 +33640,7 @@
 				(justify right)
 			)
 		)
-		(property "Value" "49.9Ω"
+		(property "Value" "49.9"
 			(at 133.604 182.626 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -33957,7 +33957,7 @@
 				)
 			)
 		)
-		(property "Value" "10kΩ"
+		(property "Value" "10k"
 			(at 245.11 49.53 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -36359,7 +36359,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "10kΩ"
+		(property "Value" "10k"
 			(at 299.212 136.906 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -37892,7 +37892,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "4.7kΩ"
+		(property "Value" "4.7k"
 			(at 265.43 30.4799 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -38566,7 +38566,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "4.7kΩ"
+		(property "Value" "4.7k"
 			(at 275.59 31.7499 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -38829,7 +38829,7 @@
 				(justify right)
 			)
 		)
-		(property "Value" "49.9Ω"
+		(property "Value" "49.9"
 			(at 98.044 214.63 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -42913,7 +42913,7 @@
 				(justify right)
 			)
 		)
-		(property "Value" "49.9Ω"
+		(property "Value" "49.9"
 			(at 98.044 204.216 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -45627,7 +45627,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "10kΩ"
+		(property "Value" "10k"
 			(at 304.546 140.97 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -45965,7 +45965,7 @@
 				(justify right)
 			)
 		)
-		(property "Value" "49.9Ω"
+		(property "Value" "49.9"
 			(at 133.858 192.786 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -48410,7 +48410,7 @@
 				(justify right)
 			)
 		)
-		(property "Value" "49.9Ω"
+		(property "Value" "49.9"
 			(at 98.044 221.996 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -49571,7 +49571,7 @@
 				(justify right)
 			)
 		)
-		(property "Value" "20kΩ"
+		(property "Value" "20k"
 			(at 130.556 203.2 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -51086,7 +51086,7 @@
 				(justify right)
 			)
 		)
-		(property "Value" "49.9Ω"
+		(property "Value" "49.9"
 			(at 133.604 175.006 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -51628,7 +51628,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "5.1kΩ"
+		(property "Value" "5.1k"
 			(at 393.7 121.9199 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -52433,7 +52433,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "12kΩ"
+		(property "Value" "12k"
 			(at 293.37 111.7599 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -53043,7 +53043,7 @@
 				(justify right)
 			)
 		)
-		(property "Value" "10kΩ"
+		(property "Value" "10k"
 			(at 105.41 143.5099 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -54224,7 +54224,7 @@
 				(justify right)
 			)
 		)
-		(property "Value" "100kΩ"
+		(property "Value" "100k"
 			(at 134.62 143.5099 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -56507,7 +56507,7 @@
 				(justify right)
 			)
 		)
-		(property "Value" "10kΩ"
+		(property "Value" "10k"
 			(at 137.16 215.8999 0)
 			(show_name no)
 			(do_not_autoplace no)

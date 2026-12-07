@@ -47864,7 +47864,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Value" "5.1kΩ"
+		(property "Value" "5.1k"
 			(at 0 -1.17 0)
 			(layer "B.Fab")
 			(hide yes)
@@ -48768,7 +48768,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Value" "4.7kΩ"
+		(property "Value" "4.7k"
 			(at 0 -1.17 0)
 			(layer "B.Fab")
 			(hide yes)
@@ -54997,7 +54997,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Value" "49.9Ω"
+		(property "Value" "49.9"
 			(at 0 -1.17 0)
 			(layer "B.Fab")
 			(hide yes)
@@ -55176,7 +55176,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Value" "10kΩ"
+		(property "Value" "10k"
 			(at 0 -1.17 0)
 			(layer "B.Fab")
 			(hide yes)
@@ -57803,7 +57803,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Value" "100kΩ"
+		(property "Value" "100k"
 			(at 0 -1.17 0)
 			(layer "B.Fab")
 			(hide yes)
@@ -60863,7 +60863,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Value" "1kΩ"
+		(property "Value" "1k"
 			(at 0 -1.17 0)
 			(layer "B.Fab")
 			(hide yes)
@@ -61866,7 +61866,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Value" "0Ω"
+		(property "Value" "0"
 			(at 0 -1.43 0)
 			(layer "B.Fab")
 			(hide yes)
@@ -63084,7 +63084,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Value" "12kΩ"
+		(property "Value" "12k"
 			(at 0 -1.17 0)
 			(layer "B.Fab")
 			(hide yes)
@@ -65225,7 +65225,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Value" "5.1kΩ"
+		(property "Value" "5.1k"
 			(at 0 -1.17 0)
 			(layer "B.Fab")
 			(hide yes)
@@ -65404,7 +65404,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Value" "49.9Ω"
+		(property "Value" "49.9"
 			(at 0 -1.17 0)
 			(layer "B.Fab")
 			(hide yes)
@@ -65583,7 +65583,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Value" "10kΩ"
+		(property "Value" "10k"
 			(at 0 -1.17 0)
 			(layer "B.Fab")
 			(hide yes)
@@ -66308,7 +66308,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Value" "49.9Ω"
+		(property "Value" "49.9"
 			(at 0 -1.17 0)
 			(layer "B.Fab")
 			(hide yes)
@@ -66743,7 +66743,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Value" "10kΩ"
+		(property "Value" "10k"
 			(at 0 -1.17 0)
 			(layer "B.Fab")
 			(hide yes)
@@ -70622,7 +70622,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Value" "49.9Ω"
+		(property "Value" "49.9"
 			(at 0 -1.17 0)
 			(layer "B.Fab")
 			(hide yes)
@@ -74942,7 +74942,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Value" "10kΩ"
+		(property "Value" "10k"
 			(at 0 -1.17 0)
 			(layer "B.Fab")
 			(hide yes)
@@ -82318,7 +82318,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Value" "20kΩ"
+		(property "Value" "20k"
 			(at 0 -1.17 0)
 			(layer "B.Fab")
 			(hide yes)
@@ -84979,7 +84979,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Value" "49.9Ω"
+		(property "Value" "49.9"
 			(at 0 -1.17 0)
 			(layer "B.Fab")
 			(hide yes)
@@ -85414,7 +85414,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Value" "49.9Ω"
+		(property "Value" "49.9"
 			(at 0 -1.17 0)
 			(layer "B.Fab")
 			(hide yes)
@@ -89374,7 +89374,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Value" "10kΩ"
+		(property "Value" "10k"
 			(at 0 -1.17 0)
 			(layer "B.Fab")
 			(hide yes)
@@ -91360,7 +91360,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Value" "10kΩ"
+		(property "Value" "10k"
 			(at 0 -1.17 0)
 			(layer "B.Fab")
 			(hide yes)
@@ -91924,7 +91924,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Value" "4.7kΩ"
+		(property "Value" "4.7k"
 			(at 0 -1.17 0)
 			(layer "B.Fab")
 			(hide yes)
@@ -144197,6 +144197,14 @@
 		(uuid "058e18c2-44b1-401b-adb6-05e2af1890de")
 	)
 	(segment
+		(start 121.007 88.1)
+		(end 121.7 87.407)
+		(width 0.15)
+		(layer "In1.Cu")
+		(net "/LED_CS18")
+		(uuid "066c8d43-3cd5-4bd5-90fc-be39eebd353e")
+	)
+	(segment
 		(start 120.5 25.2)
 		(end 122.1 23.6)
 		(width 0.15)
@@ -144221,12 +144229,12 @@
 		(uuid "134845c8-25d4-49b2-87ec-542d6a8a6097")
 	)
 	(segment
-		(start 121.007 88.1)
-		(end 121.7 87.407)
+		(start 121 86.35)
+		(end 121 85.1)
 		(width 0.15)
 		(layer "In1.Cu")
 		(net "/LED_CS18")
-		(uuid "14953d04-6024-441d-997a-a22ac06bba7a")
+		(uuid "16ddcce0-8d4d-41e9-be61-021965168f2f")
 	)
 	(segment
 		(start 131.9 1.9)
@@ -144259,14 +144267,6 @@
 		(layer "In1.Cu")
 		(net "/LED_CS18")
 		(uuid "229fe28a-4ff8-499b-be0e-0cda15513b00")
-	)
-	(segment
-		(start 126 82.4)
-		(end 125.6 82)
-		(width 0.15)
-		(layer "In1.Cu")
-		(net "/LED_CS18")
-		(uuid "232f260d-a1d4-4d5f-a8eb-8cdb92dbcf23")
 	)
 	(segment
 		(start 130.4 67.2)
@@ -144349,14 +144349,6 @@
 		(uuid "52c65648-74a8-4d6f-941a-3424597bc5e7")
 	)
 	(segment
-		(start 134.2 82.4)
-		(end 126 82.4)
-		(width 0.15)
-		(layer "In1.Cu")
-		(net "/LED_CS18")
-		(uuid "56d043fe-23b8-4d97-a54e-e37f3fee9ce7")
-	)
-	(segment
 		(start 236.1537 42.2)
 		(end 235.5 41.8226)
 		(width 0.15)
@@ -144413,12 +144405,12 @@
 		(uuid "6cfa39df-d477-4635-b567-189b6e0a2689")
 	)
 	(segment
-		(start 121.7 87.05)
-		(end 121.7 87.407)
+		(start 125.6 82)
+		(end 126 82.4)
 		(width 0.15)
 		(layer "In1.Cu")
 		(net "/LED_CS18")
-		(uuid "727a660f-dd88-4843-93f1-1ee524e0fa9a")
+		(uuid "70e291b2-8e79-4c7e-9583-aeae2ee4a10b")
 	)
 	(segment
 		(start 230.5 29.3)
@@ -144453,6 +144445,14 @@
 		(uuid "82da498a-cff2-4c5a-a481-6c2612597ee7")
 	)
 	(segment
+		(start 126 82.4)
+		(end 134.2 82.4)
+		(width 0.15)
+		(layer "In1.Cu")
+		(net "/LED_CS18")
+		(uuid "82edbf9b-2933-4c40-9739-0f22248d483a")
+	)
+	(segment
 		(start 140.3 69.5)
 		(end 138.1 71.7)
 		(width 0.15)
@@ -144475,14 +144475,6 @@
 		(layer "In1.Cu")
 		(net "/LED_CS18")
 		(uuid "8acd5cc5-d7d2-4d0b-bf8d-1e2af69ae922")
-	)
-	(segment
-		(start 113.4 88.1)
-		(end 121.007 88.1)
-		(width 0.15)
-		(layer "In1.Cu")
-		(net "/LED_CS18")
-		(uuid "8ed8ff81-d3df-4ec0-bda2-b59da29f8da3")
 	)
 	(segment
 		(start 124.9 61.7)
@@ -144523,22 +144515,6 @@
 		(layer "In1.Cu")
 		(net "/LED_CS18")
 		(uuid "a52d0e2a-d45e-4785-8777-63de3d9b0510")
-	)
-	(segment
-		(start 121.7 87.05)
-		(end 120.5 85.85)
-		(width 0.15)
-		(layer "In1.Cu")
-		(net "/LED_CS18")
-		(uuid "a63ffb92-ca3c-4abb-a333-fe4be4916df8")
-	)
-	(segment
-		(start 120.5 85.85)
-		(end 120.5 85.6)
-		(width 0.15)
-		(layer "In1.Cu")
-		(net "/LED_CS18")
-		(uuid "a63ffb92-ca3c-4abb-a333-fe4be4916df9")
 	)
 	(segment
 		(start 234.5 42.4)
@@ -144661,6 +144637,14 @@
 		(uuid "c44c0c4e-d990-4115-9d2b-bccae8d63e15")
 	)
 	(segment
+		(start 121.7 87.05)
+		(end 121 86.35)
+		(width 0.15)
+		(layer "In1.Cu")
+		(net "/LED_CS18")
+		(uuid "c7bf44fe-3647-46d8-a12e-d4fe447ce5df")
+	)
+	(segment
 		(start 164 2.1757)
 		(end 163.5757 2.1757)
 		(width 0.15)
@@ -144701,12 +144685,12 @@
 		(uuid "d2b06432-a06d-41fb-84c4-6f3c1eedc295")
 	)
 	(segment
-		(start 125.6 82)
-		(end 124.1 82)
+		(start 113.4 88.1)
+		(end 121.007 88.1)
 		(width 0.15)
 		(layer "In1.Cu")
 		(net "/LED_CS18")
-		(uuid "d4ae1dae-d3e2-4b8b-9ca3-7cba37e62eae")
+		(uuid "d5c4cc1b-5b3c-4f3e-a1d2-ae6ad8ab3d24")
 	)
 	(segment
 		(start 146.1 89.9)
@@ -144715,6 +144699,14 @@
 		(layer "In1.Cu")
 		(net "/LED_CS18")
 		(uuid "d833f9ce-69d4-4b74-9567-fc959b5f721b")
+	)
+	(segment
+		(start 121.7 87.407)
+		(end 121.7 87.05)
+		(width 0.15)
+		(layer "In1.Cu")
+		(net "/LED_CS18")
+		(uuid "e16b7b72-c076-457c-8753-6d397499b945")
 	)
 	(segment
 		(start 150.275 74.625)
@@ -144733,12 +144725,12 @@
 		(uuid "e7c5a177-cd43-49df-83f5-f03db7b92e85")
 	)
 	(segment
-		(start 120.5 85.6)
-		(end 124.1 82)
+		(start 124.1 82)
+		(end 125.6 82)
 		(width 0.15)
 		(layer "In1.Cu")
 		(net "/LED_CS18")
-		(uuid "ed46b442-26e7-4cce-9e8c-9044c6e0c190")
+		(uuid "ea3f50e9-f5df-4b28-a0d7-9ee446cd9625")
 	)
 	(segment
 		(start 130 64.6)
@@ -144763,6 +144755,14 @@
 		(layer "In1.Cu")
 		(net "/LED_CS18")
 		(uuid "f6c644ac-95a2-41ce-bf31-f71188f052a3")
+	)
+	(segment
+		(start 121 85.1)
+		(end 124.1 82)
+		(width 0.15)
+		(layer "In1.Cu")
+		(net "/LED_CS18")
+		(uuid "f73b0e49-4441-4d61-a51c-ba5c178af30e")
 	)
 	(segment
 		(start 143.8 69.1)
