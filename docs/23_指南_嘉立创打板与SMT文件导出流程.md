@@ -85,7 +85,7 @@
 
 1. **输出目录**：`hardware/kb60_revA/fab/`。
 2. **格式**：**CSV**；**单位**：**毫米（Millimeters）**。
-3. **文件**：选 **顶部和底部各自一个文件（Separate files for front and back）**（本板只需上传背面 `-bottom.csv`）。
+3. **文件**：选 **合并为单个文件（Single file for board）**（⚠️ **重要**：凯华热插拔轴座 `K1–K61` 封装锚点挂在正面 `F.Cu`，但焊盘在背面 `B.Cu`；若只导背面会漏掉全部 61 颗热插拔轴座！必须双面一起导出后再过滤出贴片器件，并将 `K1–K61` 的层改为 `Bottom`、坐标校正为两个贴片焊盘中点，即相对轴心原点偏移 `(+0.6215 mm, -3.8100 mm)`）。
 4. **选项**：
    - [ ] 仅包括 SMD 封装：**取消勾选**（⚠️ 关键：`J1` Type-C 和部分热插拔座带通孔定位脚，若勾选此项可能会把 `J1` 或 `K1–K61` 过滤掉！）
    - [ ] 排除通孔封装：**取消勾选**（原因同上）
@@ -142,19 +142,19 @@ New-Item -ItemType Directory -Force -Path $gerb | Out-Null
 Remove-Item "$out\kb60_revA_gerber.zip" -ErrorAction SilentlyContinue
 Compress-Archive -Path "$gerb\*.g*", "$gerb\*.drl" -DestinationPath "$out\kb60_revA_gerber.zip"
 
-# 4. 导出背面贴片坐标 CSV（不滤混合封装、不取负 X）
+# 4. 导出全板贴片坐标 CSV（必须用 --side both，否则会漏掉挂在 F.Cu 的 K1-K61 热插拔轴座！）
 & $kicad pcb export pos `
   --output "$out\kb60_revA_CPL_raw.csv" `
-  --side back `
+  --side both `
   --format csv `
   --units mm `
   $pcb
 ```
 
-**将导出的坐标转为嘉立创标准 CPL 格式（一行 Python）：**
+**将导出的坐标转为嘉立创标准 CPL 格式（自动按 `BOM_RevA_JLCPCB.csv` + `U1` 过滤 243 颗贴片件，统一 `Bottom`，并把 `K1–K61` 坐标从轴心偏移校正到热插拔座中心）：**
 
 ```powershell
-python -c "import csv; r=csv.DictReader(open(r'hardware\kb60_revA\fab\kb60_revA_CPL_raw.csv', encoding='utf-8')); w=csv.writer(open(r'hardware\kb60_revA\fab\CPL_RevA_JLCPCB.csv','w',newline='',encoding='utf-8')); w.writerow(['Designator','Mid X','Mid Y','Layer','Rotation']); [w.writerow([x['Ref'], x['PosX']+'mm', x['PosY']+'mm', 'Bottom', x['Rot']]) for x in r if not x['Ref'].startswith(('MH','STAB','TOOL','TP'))]"
+python -c "import csv, re; bom={r.strip() for row in csv.DictReader(open(r'hardware\bom\BOM_RevA_JLCPCB.csv',encoding='utf-8-sig')) for r in row['Designator'].split(',') if r.strip()} | {'U1'}; raw=list(csv.DictReader(open(r'hardware\kb60_revA\fab\kb60_revA_CPL_raw.csv',encoding='utf-8-sig'))); w=csv.writer(open(r'hardware\kb60_revA\fab\CPL_RevA_JLCPCB.csv','w',newline='',encoding='utf-8')); w.writerow(['Designator','Mid X','Mid Y','Layer','Rotation']); [w.writerow([x['Ref'], f\"{float(x['PosX'])+(0.6215 if x['Ref'].startswith('K') else 0):.4f}mm\", f\"{float(x['PosY'])+(-3.8100 if x['Ref'].startswith('K') else 0):.4f}mm\", 'Bottom', f\"{float(x['Rot']):.2f}\"]) for x in raw if x['Ref'] in bom]"
 ```
 
 **刷新贴片 BOM 表（如有修改器件清单才需要运行）：**
