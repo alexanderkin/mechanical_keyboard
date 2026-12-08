@@ -1,0 +1,22 @@
+(version 1)
+
+# Mechanical footprint-internal clearances only (never relaxes routed tracks/vias)
+(rule "J1_internal_pads"
+  (constraint clearance (min 0.095mm))
+  (condition "A.Reference == 'J1' && B.Reference == 'J1'")
+)
+
+(rule "J1_edge_mounting_pins"
+  (constraint edge_clearance (min 0.04mm))
+  (condition "A.Reference == 'J1' && (A.Pad_Number == '2' || A.Pad_Number == '3')")
+)
+
+(rule "U5_internal_pads"
+  (constraint clearance (min 0.145mm))
+  (condition "A.Reference == 'U5' && B.Reference == 'U5'")
+)
+
+(rule "U5_qfn44_pad_breakout"
+  (constraint clearance (min 0.145mm))
+  (condition "A.Reference == 'U5' && B.Type == 'Track'")
+)
